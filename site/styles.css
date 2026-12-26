@@ -5,7 +5,7 @@
 /* -------------------------------------------------------------------------- */
 /* Font: Lexend Deca (Google Fonts). @import must stay above all other rules.  */
 /* -------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200..700&display=swap");
 
 :root {
   --site-font: "Lexend Deca", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -17,6 +17,22 @@ h1, h2, h3, h4, h5, h6,
 .sidebar,
 button, input, select, textarea {
   font-family: var(--site-font);
+}
+
+/* Body text: ExtraLight (200). Bold text needs its own weight, because the     */
+/* browser default ("bolder") gives only 400 when the text around it is 200.    */
+body {
+  font-weight: 300;
+}
+strong, b, th {
+  font-weight: 600;
+}
+
+/* Small text stays Regular (400), so that it is easy to read.                  */
+.navbar,
+#TOC,
+.leaflet-container {
+  font-weight: 400;
 }
 
 /* Leaflet sets its own font on map labels, legends and controls. The zoom     */
