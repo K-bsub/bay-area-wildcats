@@ -10,11 +10,11 @@
 #   PART 0 — package + API report (leastcostpath / gdistance). REPORT ONLY.
 #   PART 1 — core habitat patches from the CPAD∪CCED union (Decision 19):
 #            validity-guard -> dissolve (fork A) -> measure. Prints the patch-area
-#            distribution + endpoint-floor scan. NO snap step: the sub-100 m² dust
+#            distribution + endpoint-cutoff scan. NO snap step: the sub-100 m² dust
 #            from the Decision-19 st_difference erase is removed for free by the
-#            endpoint floor, which sits orders of magnitude above it. One
+#            endpoint cutoff, which sits orders of magnitude above it. One
 #            threshold, one justification (Decision 32).
-#   PART 2 — apply Decision 32 (5 km² core floor), label the named ranges, and
+#   PART 2 — apply Decision 32 (5 km² core cutoff), label the named ranges, and
 #            write the core-patch + stepping-stone layers.
 #
 # Inputs (EPSG:3310):
@@ -90,8 +90,8 @@ message("gdistance needed only if API is the <2.0 transition-based one.\n")
 # st_union cannot close, and st_cast then splits them into sub-100 m² "dust".
 # A prior st_snap(union, union, tol) attempt hung (all-pairs, O(n²) on 3,773
 # features). It is unnecessary: the dust holds 0.0002% of protected area and sits
-# ~5 orders of magnitude below any defensible core-patch floor, so the endpoint
-# floor (Decision 32) removes it for free. Clean, fast, and one threshold instead
+# ~5 orders of magnitude below any defensible core-patch cutoff, so the endpoint
+# cutoff (Decision 32) removes it for free. Clean, fast, and one threshold instead
 # of two.
 # =============================================================================
 f_union  <- file.path(PATH$interim, "protected_union_bayarea_3310.gpkg")
@@ -122,7 +122,7 @@ dissolve_to_patches <- function(x_sf) {
 }
 patches_sf <- dissolve_to_patches(union_sf)
 message(sprintf("Dissolved (fork A) into %d contiguous patches "  , nrow(patches_sf)),
-        sprintf("(includes sub-100 m² dust — removed by the endpoint floor below)"))
+        sprintf("(includes sub-100 m² dust — removed by the endpoint cutoff below)"))
 
 # ---- 1c. Re-attach tenure tally per patch (Decision 19 caveat kept) ----------
 # Descriptive fee/easement split. st_intersection is spatially indexed (seconds
@@ -143,7 +143,7 @@ for (col in c("area_fee", "area_easement")) {
   patches_sf[[col]][is.na(patches_sf[[col]])] <- 0
 }
 
-# ---- 1d. Patch-area distribution + endpoint-floor scan ----------------------
+# ---- 1d. Patch-area distribution + endpoint-cutoff scan ----------------------
 areas <- sort(patches_sf$area_km2, decreasing = TRUE)
 dist_tbl <- data.frame(
   n_patches  = length(areas),
@@ -159,10 +159,10 @@ dist_tbl <- data.frame(
 message("== PART 1: patch-area distribution (km²) ==")
 print(dist_tbl, row.names = FALSE)
 
-message("\n-- Endpoint-floor scan (Decision 32 was read from here) --")
+message("\n-- Endpoint-cutoff scan (supporting evidence for Decision 32) --")
 for (thr in c(0.01, 0.1, 0.5, 1, 2, 5, 10)) {
   keep <- patches_sf$area_km2 >= thr
-  message(sprintf("floor %6.2f km²: %4d patches kept as endpoints, ", thr, sum(keep)),
+  message(sprintf("cutoff %6.2f km²: %4d patches kept as endpoints, ", thr, sum(keep)),
           sprintf("%.1f%% of protected area retained",
                   100 * sum(patches_sf$area_km2[keep]) / sum(patches_sf$area_km2)))
 }
@@ -172,7 +172,7 @@ png(file.path(PATH$figures, "fig_17_patch_area_loghist.png"),
 hist(log10(areas), breaks = 40, col = "grey70", border = "white",
      main = "Puma core-patch area (log10 km²) — dissolved, pre-threshold",
      xlab = "log10(patch area, km²)")
-abline(v = log10(5), col = "red", lwd = 2, lty = 2)   # Decision 32 core floor
+abline(v = log10(5), col = "red", lwd = 2, lty = 2)   # Decision 32 core cutoff
 dev.off()
 message("\nWrote outputs/figures/fig_17_patch_area_loghist.png")
 write.csv(dist_tbl, file.path(PATH$tables, "tbl_17_patch_area_distribution.csv"),
@@ -182,7 +182,7 @@ message("Wrote outputs/tables/tbl_17_patch_area_distribution.csv")
 # =============================================================================
 # PART 2 — Apply Decision 32: classify patches, label named ranges, write layers
 # -----------------------------------------------------------------------------
-# Decision 32 (2026-08-18): core-patch floor = 5 km². A patch below 5 km² cannot
+# Decision 32 (2026-08-18): core-patch cutoff = 5 km². A patch below 5 km² cannot
 # hold a meaningful fraction of a puma home range (home-range prior 5 km,
 # Decision 28; Hansen et al. 2025 ranges span tens–hundreds of km²), so it is a
 # stepping-stone, not a corridor ENDPOINT. Anchored on the home-range scale, NOT
@@ -197,20 +197,20 @@ message("Wrote outputs/tables/tbl_17_patch_area_distribution.csv")
 # from BOTH layers — it is topological noise, not habitat. That 1e-4 bound is the
 # dust cutoff justified earlier, not a second ecological threshold.
 #
-# This floor drops patches from the ENDPOINT set only. It does NOT alter the
+# This cutoff drops patches from the ENDPOINT set only. It does NOT alter the
 # resistance raster — least-cost movement still crosses stepping-stones and matrix.
 # =============================================================================
-CORE_FLOOR_KM2 <- 5      # Decision 32 — home-range anchored
-DUST_FLOOR_KM2 <- 1e-4   # sub-100 m² = st_difference dust (excluded from both layers)
+CORE_CUTOFF_KM2 <- 5      # Decision 32 — home-range anchored
+DUST_CUTOFF_KM2 <- 1e-4   # sub-100 m² = st_difference dust (excluded from both layers)
 
 patches_sf$patch_class <- dplyr::case_when(
-  patches_sf$area_km2 >= CORE_FLOOR_KM2                                  ~ "core",
-  patches_sf$area_km2 >= DUST_FLOOR_KM2                                  ~ "stepping_stone",
+  patches_sf$area_km2 >= CORE_CUTOFF_KM2                                 ~ "core",
+  patches_sf$area_km2 >= DUST_CUTOFF_KM2                                 ~ "stepping_stone",
   TRUE                                                                    ~ "dust"
 )
 class_tally <- as.data.frame(table(patches_sf$patch_class))
 names(class_tally) <- c("patch_class", "n")
-message("\n== PART 2: patch classification (Decision 32, floor = 5 km²) ==")
+message("\n== PART 2: patch classification (Decision 32, cutoff = 5 km²) ==")
 print(class_tally, row.names = FALSE)
 message(sprintf("Core patches (endpoints): %d | stepping-stones (retained): %d | dust (dropped): %d",
                 sum(patches_sf$patch_class == "core"),
@@ -237,7 +237,7 @@ patches_sf$range_name[patches_sf$patch_id == ID_DIABLO]  <- "Diablo Range (south
 patches_sf$linkage_role[patches_sf$patch_id == ID_SC_MTNS] <- "primary_west"
 patches_sf$linkage_role[patches_sf$patch_id == ID_DIABLO]  <- "primary_east"
 
-# Confirm both endpoints survived the 5 km² floor and are cores.
+# Confirm both endpoints survived the 5 km² cutoff and are cores.
 stopifnot(all(c(ID_SC_MTNS, ID_DIABLO) %in%
                 patches_sf$patch_id[patches_sf$patch_class == "core"]))
 message(sprintf("Endpoints locked: SC Mtns = patch %d (%.1f km²), Diablo(S) = patch %d (%.1f km²)",
@@ -448,7 +448,7 @@ message(sprintf("min = %.2f | median = %.2f | max = %.2f | n land cells = %d",
                 min(ccv), stats::median(ccv), max(ccv), length(ccv)))
 
 # how many cells / km² fall under each candidate low-cost band — this is the
-# swath-size trade-off, same shape as the patch-floor scan.
+# swath-size trade-off, same shape as the patch-cutoff scan.
 message("\n-- Swath-size scan: cells (and km²) at/below each cost quantile --")
 cell_km2 <- prod(terra::res(costcorr_r)) / 1e6      # 1 km grid -> 1 km²/cell
 for (p in c(0.01, 0.02, 0.05, 0.075, 0.10, 0.15, 0.20)) {
