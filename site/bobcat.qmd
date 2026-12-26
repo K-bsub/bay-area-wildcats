@@ -1,5 +1,5 @@
 ---
-title: "Where Bobcats Are, and Why?"
+title: "Bobcat Distribution"
 subtitle: "Question 2 — Bobcat"
 ---
 
@@ -7,56 +7,63 @@ The bobcat (*Lynx rufus*) is a mid-sized wild cat, about twice the weight of a
 large house cat, with a short "bobbed" tail, tufted ears, and a spotted coat. It
 is the most common wild cat in North America and ranges across most of the
 continent. Bobcats are adaptable: they live in forest, chaparral, farmland, and
-the green edges of cities, and they hunt mostly rabbits and rodents. In the Bay
-Area they move through parks, watershed land, and suburban open space, which is
-why their records are plenty and their occupancy is the question to ask:
-How much of the apparent pattern is bobcats and how much is people with cameras
-and phones? The occupancy model is built to separate the two.
+the green edges of cities, and they hunt mostly rabbits and rodents. In the Bay Area, 
+they use parks, watershed land, and suburban open space, where people often see 
+and record them. More records can mean more bobcats, or only more people looking. 
+The occupancy model helps to tell the two apart.
 
 ![A bobcat (*Lynx rufus*) in Bay Area open space. Photo: Don DeBold, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Calero_Creek_Trail_Bobcat.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0). Illustrative only — not a study record.](media/images/lynx_rufus1.jpg){fig-alt="A bobcat standing in dry grass, side view" width="70%"}
 
 ## Occupancy
 
-A raw map of bobcat sightings shows where people looked as much as where bobcats
-are. An occupancy model separates those two. It treats each open-space unit as a
+An occupancy model treats each open-space unit as a
 site visited repeatedly, models the chance of *detecting* a bobcat given that it
-is present, and from that estimates the chance the unit is *occupied* at all. The
-detection part absorbs the effort; the occupancy part is what's left.
+is present, and from that estimates the chance the unit is *occupied* at all. 
+The detection part accounts for differences in recording effort. 
+The occupancy part then estimates where bobcats are.
 
-The fit is a single-species occupancy model over 845 open-space units, built in a
-fixed two-stage order: the detection sub-model first, then occupancy with the
-detection structure held fixed. The covariate sets and the selection rule were
-written down before any fitted number was looked at, so the result
-is a test of a pre-registered model, not a search for one that fit.
+The model is a single-species occupancy model that covers 845 open-space units. 
+It was built in two steps: first the detection part, then the occupancy part, 
+with the detection part kept the same. The landscape variables and the rule for 
+choosing the best model were set before any results were seen, so the model was 
+not chosen to fit a preferred result.
 
-## Detection is effort
+## Detection and effort
 
-The detection result is blunt. The single covariate is a per-visit record-count
-effort proxy, and it dominates: more recording effort, far higher detection. 
-Against a no-effort null the effort model is better by an AICc gap of 408.
+Recording effort is measured as the number of records of other mammals in each 
+open-space unit each year. It has a strong effect: where people record more, the 
+model is much more likely to detect a bobcat that is there. A model that includes 
+effort fits the data far better than one that does not (AICc difference of 408).
 
-This is the whole reason the occupancy model exists. A sightings map would read
-that effort as bobcat distribution. The model reads it as effort and sets it
-aside, so the occupancy surface underneath is not just a map of where people were
-looking.
+This is why the project uses an occupancy model. A map of raw sightings can show 
+high effort as if it were high bobcat numbers. The occupancy model corrects for 
+effort, so its map is a better guide to where bobcats are.
 
-## What explains occupancy
+## Landscape Variables
 
-With effort handled, three landscape parameters shape where bobcats are. The pattern
-needs all three parts together — terrain, land cover, and human footprint. The
-model that keeps only one of them falls far behind: a human-footprint-only or a
-land-cover-only model is more than 40 AICc units below the full model, while the
-full model and its near-twin carry 85% of the weight between them.
+After the model corrects for effort, three groups of landscape variables help explain 
+where bobcats are: terrain, land cover, and human footprint. The best model uses all 
+three. Terrain matters most: a model with only terrain is close to the best model 
+(AICc difference of 4). Models with only human footprint or only land cover fit much 
+worse (AICc differences of 42 and 52).
 
 ```{r}
 #| label: fig-bobc-coef
+#| dev: ragg_png
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Bobcat occupancy coefficients (logit scale, top model m_full), with 95% confidence intervals. Points right of the zero line raise the modelled chance a unit is occupied; points left lower it. Elevation is the strongest parameter (positive); human modification (gHM) is the clearest negative. Tree cover leans positive but its interval touches zero. Terrain aspect, slope, grass, and housing density do not separate from zero."
-#| fig-alt: "A coefficient plot with nine occupancy terms on the vertical axis and effect size on the logit horizontal axis, a dashed line at zero. Mean elevation sits well to the right at about +1.4 with an interval clear of zero. Human modification sits to the left at about -0.56 with an interval clear of zero. Tree cover is positive at about +0.62 with an interval just touching zero. Grass, northerly and easterly aspect, slope, and housing density all sit near zero with intervals crossing it."
+#| fig-cap: "Bobcat occupancy coefficients (logit scale, top model m_full), with 95% confidence intervals. Points right of the zero line increase the predicted chance a unit is occupied; points left lower it. Elevation is the strongest parameter (positive); human modification (gHM) is the clearest negative. Tree cover leans positive but its interval includes zero. Terrain aspect, slope, grass, and housing density do not separate from zero."
+#| fig-alt: "A coefficient plot with eight occupancy terms on the vertical axis and effect size on the logit horizontal axis, a dashed line at zero. Mean elevation sits well to the right at about +1.4 with an interval clear of zero. Human modification sits to the left at about -0.56 with an interval clear of zero. Tree cover is positive at about +0.62 with an interval just including zero. Grass, northerly and easterly aspect, slope, and housing density all sit near zero with intervals crossing it."
 
 library(ggplot2)
+
+# Lexend Deca, to match the site font. The font files are in site/fonts/.
+systemfonts::register_font(
+  name  = "Lexend Deca Site",
+  plain = "fonts/LexendDeca-Regular.ttf",
+  bold  = "fonts/LexendDeca-Bold.ttf"
+)
 
 # Occupancy (psi) coefficients from the top model m_full (Decision 31 fit).
 # Estimates and SEs inlined from summary(mod); CI = estimate +/- 1.96*SE.
@@ -70,7 +77,7 @@ co <- data.frame(
 co$lo <- co$est - 1.96 * co$se
 co$hi <- co$est + 1.96 * co$se
 
-# Significance at the conventional 0.05 level drives colour, not the story —
+# Significance at the conventional 0.05 level drives color, not the story —
 # the caption states the directions in words.
 co$sig <- ifelse(co$lo > 0 | co$hi < 0, "clear", "unresolved")
 
@@ -79,7 +86,7 @@ co$term <- factor(co$term, levels = co$term[order(co$est)])
 
 col_pos <- "#2f6b3a"  # forest green — raises occupancy
 col_neg <- "#9a4a2f"  # rust — lowers occupancy
-col_nul <- "#8a8f9a"  # grey — interval crosses zero
+col_nul <- "#8a8f9a"  # gray — interval crosses zero
 
 co$col <- ifelse(co$sig == "unresolved", col_nul,
                  ifelse(co$est > 0, col_pos, col_neg))
@@ -93,7 +100,7 @@ ggplot(co, aes(x = est, y = term, color = col)) +
     x = "Effect on occupancy (logit scale)",
     y = NULL
   ) +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = 12, base_family = "Lexend Deca Site") +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major.y = element_blank(),
@@ -104,32 +111,26 @@ ggplot(co, aes(x = est, y = term, color = col)) +
   )
 ```
 
-**Elevation is the strongest parameter, and it is positive.** Bobcat occupancy rises
-with mean unit elevation — the higher, less-developed units of the Coast Ranges
-and Diablo are the strongholds. **Human modification is the clearest negative.**
-As the gHM index rises, modelled occupancy falls: this is the coexistence limit
-showing up directly in the numbers. **Tree cover leans positive** but its interval
-just touches zero, so it reads as a lean, not a firm effect. Grass cover, slope,
-terrain aspect, and housing density do not separate from zero in this fit.
+**Elevation has the strongest effect, and it is positive.** Predicted occupancy 
+is higher in units at higher elevation. **Human modification has a clear negative effect.**
+Where the gHM index is higher, predicted occupancy is lower. **Tree cover may have a 
+positive effect,** but its confidence interval just includes zero, so the result is not 
+certain. Grass cover, slope, aspect, and housing density show no clear effect.
 
-Housing density enters positive but
-unresolved, while gHM enters clearly negative. The two are correlated, and the
-project lets gHM carry the human-pressure axis. Overall, the human parameters in bobcat occupancy are real and negative.
+The housing data places homes outside protected land, so it measures housing around each unit.
 
-### The occupancy surface
+### Predicted Occupancy
 
-The map below is the model-corrected result: predicted occupancy for each
-open-space unit, after detection effort has been modelled out. It is the layer to
-trust for distribution — not the raw sightings, and not the kernel density and hotspot that
-follow.
+The map shows predicted occupancy for each open-space unit, corrected for recording
+effort. Use this map to see where bobcats are likely to be.
 
 ```{r}
 #| label: fig-bobc-psi
-#| fig-alt: "Choropleth map of Bay Area open-space units shaded from pale to dark green by predicted bobcat occupancy, with unmodelled units in flat grey."
+#| fig-alt: "Choropleth map of Bay Area open-space units shaded from pale to dark green by predicted bobcat occupancy, with unmodeled units in flat gray."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Predicted bobcat occupancy (ψ) by open-space unit, from the model-averaged occupancy fit. Darker green is higher predicted occupancy. Grey units are not modelled — they lack covariate coverage, so no prediction exists. The surface covers the 845 fitted units; the 284 grey units carry geometry only. Detection effort has been modelled out of this surface, which is what separates it from the raw record maps below."
+#| fig-cap: "Predicted bobcat occupancy (ψ) by open-space unit, from the model-averaged occupancy fit. Darker green is higher predicted occupancy. Gray units are not modeled — they have no recorded survey effort. The surface covers the 845 fitted units; the 284 gray units carry geometry only. Detection effort has been corrected for in this map."
 
 library(sf)
 library(leaflet)
@@ -167,14 +168,14 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   addTiles(
     urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
   ) |>
-  # not-modelled units first, underneath, in flat grey
+  # not-modeled units first, underneath, in flat gray
   addPolygons(
     data = notmodel,
     fillColor = "#cfccc4", fillOpacity = 0.55,
     color = "#9a978f", weight = 0.5, opacity = 0.8,
-    label = ~paste0(unit_label, " — not modelled (no covariate coverage)")
+    label = ~paste0(unit_label, " — not modeled (no survey effort recorded)")
   ) |>
-  # modelled units on top, green scale
+  # modeled units on top, green scale
   addPolygons(
     data = modelled,
     fillColor = ~pal(psi_pred), fillOpacity = 0.8,
@@ -188,8 +189,8 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ) |>
   addControl(
     "<div style='font-size:11px;line-height:1.3;max-width:200px'>
-     Grey = not modelled (no covariate coverage), <b>not</b> low occupancy.
-     Effort is modelled out of this surface.</div>",
+     Gray = not modeled (no survey effort recorded), <b>not</b> low occupancy.
+     Effort is modeled out of this surface.</div>",
     position = "topright"
   ) |>
   # Responsive fit (ported from landscape.qmd): waits for the container to have a
@@ -227,23 +228,19 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ")
 ```
 
-This surface is where the effort correction pays off. A raw sightings map would
-put the darkest color wherever recording is densest — near trailheads, near
-cities. The occupancy model moves the results to where the *landscape* supports
-bobcats: up in elevation, away from human modification. Where the two disagree is
-the effort bias made visible, and it is the heart of Question 5.
+A map of raw sightings would be darkest where people record the most. The occupancy
+map is darkest where the landscape is more suitable: at higher elevation and with less
+human modification. Question 5 compares the two patterns.
 
 ## Kernel Density and Hot Spots
 
-The occupancy surface is the model-corrected view. Two descriptive layers sit
-alongside it, and both carry the effort problem the occupancy model was built to
-mitigate.
+The next two maps describe the records.
 
-**Kernel density.** A smoothed surface of where bobcat records fall. The smoothing
-scale — the bandwidth — is set by a pre-registered rule, because the default bandwidth collapses toward a tiny bandwidth
-that just maps the densest clusters of *effort*. Even with the rule,
-a kernel-density surface of opportunistic records maps detection effort as much as
-bobcat density. It is shown as a descriptive layer, not as an abundance estimate.
+**Kernel density.** This map shows where bobcat records are concentrated. The
+smoothing distance (bandwidth) was chosen by a pre-registered rule. A common automatic
+method gave only 37 m, which mostly shows where people record. The rule selected about
+1,110 m. The map still reflects effort as well as bobcats, so it is not an estimate of
+abundance.
 
 ```{r}
 #| label: fig-bobc-kde
@@ -251,7 +248,7 @@ bobcat density. It is shown as a descriptive layer, not as an abundance estimate
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Kernel-density surface of bobcat records (500 m, precise records only). Darker green is higher record density. The colour follows a square-root stretch, not a linear one: density is heavily right-skewed, so a linear scale would show only a few peak cells and wash out the rest — the stretch makes the pattern visible but visually lifts the low values, so read colour as relative pattern, not absolute density. Masked and out-of-study cells are transparent, not zero."
+#| fig-cap: "Kernel-density surface of bobcat records (500 m, precise records only). Darker green is higher record density. The color palette follows a square-root stretch: density is heavily right-skewed, so a linear scale would show only a few peak cells and wash out the rest — the stretch makes the pattern visible but visually lifts the low values. Masked and out-of-study cells are transparent."
 
 library(terra)
 library(leaflet)
@@ -331,27 +328,23 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ")
 ```
 
-**Hot spots.** A Getis-Ord Gi\* analysis flags units with significantly high or low
-record counts relative to their neighbours. A raw-count hot spot is partly an observer-effort hot spot. So
-each hot unit is cross-read against the effort surface and labelled — TRUSTED
-where the cluster is not explained by effort, EFFORT-FLAGGED where it is. The map
-shows the label, not just the count.
+**Hot spots.** The Getis-Ord Gi\* test finds units where record counts are
+significantly high or low compared with the study area, with neighboring units
+included. A hot spot can also come from high recording effort, so each one is compared
+with an effort map. It is marked TRUSTED if effort is not also high there, and
+EFFORT-SUSPECT if it is.
 
-The result here is mostly an absence. After
-false-discovery-rate correction, only **six units** are significant hot spots out
-of more than eleven hundred, against **224** significant cold spots. Bobcat
-records barely cluster into strong hotspots at all once the 
-correction is applied. And of the six hot units, the effort cross-read trusts only
-**four** — the other two coincide with recording-effort hotspots and are flagged
-as suspect.
+After correction for multiple tests, only **six** of 1,129 units are hot spots, and
+**224** are cold spots. Four hot spots are trusted, and two are suspect. Bobcat records
+show few strong clusters.
 
 ```{r}
 #| label: fig-bobc-gistar
-#| fig-alt: "Map of open-space units with a small number of red hot-spot units and many purple cold-spot units for bobcat records; most units are faint grey and not significant."
+#| fig-alt: "Map of open-space units with a small number of red hot spot units and many purple cold spot units for bobcat records; most units are faint gray and not significant."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Getis-Ord Gi* hot- and cold-spot units for bobcat records, FDR-corrected. Red units are significant hotspots, purple units significant cold spots, faint grey not significant. Solid red is a TRUSTED hotspot; hollow red is a hotspot that coincides with a recording-effort hotspot and is flagged as effort-SUSPECT. Only six units are hot (four trusted, two suspect) against 224 cold — the weakness of the clustering is itself the result, and every count behind it reflects recording effort as much as bobcat presence. Source: sfdep Gi* with the Q5 effort cross-read."
+#| fig-cap: "Getis-Ord Gi* hot spot and cold spot units for bobcat records, FDR-corrected. Red units are significant hot spots, purple units significant cold spots, faint gray not significant. Solid red is a TRUSTED hot spot; hollow red is a hot spot that coincides with a recording-effort hot spot and is flagged as EFFORT-SUSPECT. Only six units are hot (four trusted, two suspect) against 224 cold. All counts reflect recording effort as well as bobcat presence. Source: sfdep Gi* with the Q5 effort cross-read."
 
 library(sf)
 library(leaflet)
@@ -360,7 +353,7 @@ library(dplyr)
 hot <- st_read("../data/processed/hot_bobc_gistar_unit_3310.gpkg", quiet = TRUE) |>
   st_transform(4326)
 
-# Tiger-site palette: hottest red, coldest purple, neutral grey.
+# Tiger-site palette: hottest red, coldest purple, neutral gray.
 col_hot <- "#B30000"
 col_cold <- "#3F007D"
 col_ns  <- "#CCCCCC"
@@ -406,14 +399,14 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     data = hot_trust,
     fillColor = col_hot, fillOpacity = 0.85,
     color = "#7a0000", weight = 1.0, opacity = 0.9,
-    label = lab_common(hot_trust, "TRUSTED hotspot (not explained by effort)")
+    label = lab_common(hot_trust, "TRUSTED hot spot (not explained by effort)")
   ) |>
   # suspect hot — hollow red (effort-flagged)
   addPolygons(
     data = hot_susp,
     fillColor = col_hot, fillOpacity = 0.12,
     color = col_hot, weight = 1.6, opacity = 0.95, dashArray = "4 3",
-    label = lab_common(hot_susp, "EFFORT-SUSPECT hotspot (coincides with an effort hotspot)")
+    label = lab_common(hot_susp, "EFFORT-SUSPECT hot spot (coincides with an effort hot spot)")
   ) |>
   addControl(
     position = "bottomleft",
@@ -424,10 +417,10 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
          <div style='font-weight:600;margin-bottom:5px;'>Gi* (FDR-corrected)</div>
          <div style='display:flex;align-items:center;gap:7px;'>
            <span style='width:15px;height:13px;background:%s;border:1px solid #7a0000;
-                        display:inline-block;flex:none;'></span>Hotspot &mdash; trusted</div>
+                        display:inline-block;flex:none;'></span>Hot spot &mdash; trusted</div>
          <div style='display:flex;align-items:center;gap:7px;'>
            <span style='width:15px;height:13px;background:%s22;border:1.6px dashed %s;
-                        display:inline-block;flex:none;'></span>Hotspot &mdash; effort-suspect</div>
+                        display:inline-block;flex:none;'></span>Hot spot &mdash; effort-suspect</div>
          <div style='display:flex;align-items:center;gap:7px;'>
            <span style='width:15px;height:13px;background:%s;border:1px solid #2a0057;
                         display:inline-block;flex:none;'></span>Cold spot</div>
@@ -475,9 +468,6 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
 
 ## Summary
 
-The bobcat occupancy
-model *corrects* for effort and, where it does, its picture diverges from the raw
-kernel density. The puma corridors in the next section do not depend on effort at
-all — they are built from landscape resistance, not from sightings — so they
-converge with the density surface for a different reason. Same region, two species,
-two entirely different relationships between what was recorded and what is there.
+The bobcat occupancy model corrects for recording effort, and its map is different from
+the map of raw record density. The puma corridors in the next section use landscape
+data, so recording effort does not affect them directly.

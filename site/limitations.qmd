@@ -2,95 +2,75 @@
 title: "Limitations"
 ---
 
-This page collects the limits that apply to the maps on this site.
-The limitations fall into two kinds: what the **corridor** can and cannot show, and
-what the **descriptive maps** (density, hot spots) can and cannot indicate. A short note
-on the data inputs follows.
+This page lists the limits of the maps on this site: first the **corridor**, then the
+**density and hot spot maps**, and then the input data.
 
-## The corridor is a hypothesis
+## Corridor
 
-- **No animal was tracked.** The corridor is built entirely from the landscape —
-  land cover, human modification, slope, and traffic. This project has **no GPS-collar
-  or telemetry data** of its own. So the corridor is a *modelled hypothesis* about
-  where movement is cheapest. Strong
-  validation would need collar data showing animals using the route.
-- **The route is weighted by author-set priors.** The resistance surface blends its
-  inputs on weights chosen by the analyst (45% human modification, 40% land cover,
-  15% slope), with directions and the traffic transform taken from published
-  Santa Cruz Mountains puma work. The weights are sourced and reasonable, but they
-  are priors, not fitted values — this project has no local movement data to fit them
-  against.
+- **No animal was tracked.** The corridor is built only from land cover, human
+  modification, slope, and traffic. This project has **no GPS-collar or telemetry data** of
+  its own. So the corridor is a *hypothesis* about where movement is easiest. Collar data
+  would be necessary to test it fully.
+- **The author chose the weights.** The resistance surface uses 45% human modification, 40%
+  land cover, and 15% slope. The effect directions and the traffic method come from
+  published work on Santa Cruz Mountains pumas. The weights were not fitted to data, because
+  this project has no local movement data.
 
-### How much the route can move: about 1.5 km
+### Route Uncertainty
 
-The corridor's **location is stable**; its **exact centre-line is not.** When the
-gHM/land-cover weight was perturbed by ±10%, the
-broad corridor barely changed — the worst-case overlap of the wide context band
-stayed very high (IoU 0.941). But the single least-cost line shifted, and under
-gHM-heavy weighting, the path shortened from 37.2 km to 35.6 km, 
-**about 1.5 km**.
+The corridor's **location is stable**, but its **exact route is not.** The weights for human
+modification and land cover were changed by 10% in each direction. The wide corridor stayed
+almost the same (overlap IoU 0.975). But with more weight on human modification, the
+least-cost path moved by **1.3 km on average and 3.2 km at most**, and its length changed
+from 37.2 km to 35.6 km. Across all sensitivity tests, the lowest overlap was 0.916 for the
+core band and 0.941 for the wide band.
 
-### The core-connectivity network has a cross-bay artifact
+### Cross-Bay Links
 
-A second connectivity product — the network graph linking large habitat cores —
-carries a specific, named artifact.
+The habitat network uses a **Gabriel graph**, which links neighboring cores. In the central
+Bay, this makes links across the Bay and its urban edge, which a puma is very unlikely to
+cross. So the longest cross-bay links are **not possible corridors**. They show that the
+habitat on the two sides is *disconnected*.
 
-- The network is built with a **Gabriel graph**, which connects cores that are
-  geometric neighbours. Across the central Bay, that forces edges **over the water**,
-  which is an impassable barrier for a puma. So the longest cross-bay links in the
-  network are **not candidate corridors** — but that those clusters are
-  *disconnected*.
-- The **ranking** of links by cost is valid within the
-  graph, the **two-subnetwork finding** (the central Bay splits a Peninsula /
-  Santa Cruz Mountains subnetwork from an East Bay / Diablo one, joined efficiently
-  only at the south) matches known Santa Cruz Mountains puma isolation.
+The order of the links by cost is still useful. The network separates into two parts,
+Peninsula / Santa Cruz Mountains and East Bay / Diablo Range, which connect at low cost only
+in the south. This agrees with the known isolation of Santa Cruz Mountains pumas.
 
-## The descriptive maps are shaped by where people looked
+## Density and Hot Spot Maps
 
-The density (KDE) and hot-spot (Gi\*) maps describe **records**, and records are made
-by people, unevenly. This is the effort problem, and it is the subject of its own
-page.
+These maps show **records**, and people do not record evenly. The effort page explains this
+problem.
 
-- **Every descriptive surface is effort-shaped.** A warm density zone or a red hot
-  spot can mean "many animals" or "many observers." The two analyses handle this
-  differently — the bobcat occupancy model removes the effort signal, so it
-  *diverges* from the raw density; the puma corridor never contains an effort layer,
-  so its *convergence* with the raw density is informative.
-- **The puma hot-spot map is about half effort.** Of the puma record hot-spots, only
-  a minority survive the effort cross-check as trusted.
-- **The convergence is corroboration, not proof.** Where the corridor and the record
-  density agree, part of that agreement is structural — both rest on the same
-  land-cover and human-modification gradient.
+- **All of these maps reflect recording effort.** A high value can mean many animals or many
+  observers. The bobcat occupancy model corrects for effort, and its map does not match raw
+  record density. The puma corridor does not use records, so its agreement with record
+  density is useful evidence.
+- **About half of the puma hot spots may come from effort.** Of 47 puma hot spots, 25 are
+  also effort hot spots, and 22 are trusted.
+- **Agreement is not proof.** The corridor and the record density are both linked to the same
+  land cover and human modification, so some agreement is expected.
 
-## Data-input limits
+## Input Data
 
-These are smaller, but each shapes a specific result.
+- **Chaparral is under-mapped, but this does not change the corridor.** The land cover data
+  (ESA WorldCover) misses much of California's chaparral, which is good cat habitat. In a
+  pre-registered test, shrubland was given the same low resistance as forest. The corridor
+  stayed almost the same (overlap IoU 1.000 for the core band and 0.998 for the wide band).
+- **Traffic is probably too high on local roads.** Measured traffic covers state highways.
+  Other roads use the nearest measured value or a typical value for the road type. About 45%
+  of major road segments use a typical value. Count stations are mostly on busy roads, so
+  estimates from them are often too high. A sensitivity test showed only small changes to
+  the corridor. Each road segment is marked with its data source.
 
-- **Chaparral is under-mapped — but it does not move the corridor.** The land-cover
-  source (ESA WorldCover) badly under-maps California chaparral, prime cat habitat.
-  This *sounds* serious for a habitat model. A pre-registered sensitivity test bounded
-  it: rebuilding the resistance surface with chaparral treated as good habitat changed
-  the corridor essentially not at all (overlap IoU 1.000 / 0.998). So the under-mapping
-  is **immaterial to connectivity**.
-- **Traffic counts are biased upward off the highways.** Measured traffic covers state
-  highways; local and arterial roads are filled in from the nearest measured segment
-  or a class-based floor (about 19,851 segments spatially filled, and roughly 45% on a
-  modelled floor). Because count stations cluster on busy roads, that fill runs
-  high. The effect is compressed by the log-inverse traffic transform and bounded by a
-  sensitivity check, but it is a real property of the data, tracked with a source flag
-  on every segment.
+## Open Questions
 
-## Two questions left open
-
-- **Road mortality is incomplete.** The wildlife–vehicle collision question is
-  currently answered as a risk-overlap proxy, because record-level roadkill data is
-  still pending.
+- **Road mortality is not known yet.** Roadkill records are still pending, so the collision
+  page uses a substitute: busy roads inside the core corridor.
 - **No population trend is possible.** There is no repeated regional census of either
-  species. A one-time statewide puma estimate exists as context; no statewide bobcat
-  estimate exists at all.
+  species. Recent statewide estimates exist for pumas and for bobcats, but each is
+  one-time context.
 
 ---
 
-Every limitation above is recorded in full, with its sensitivity test and its
-figures, in
+Every limitation above is recorded in full, with its tests and figures, in
 [`docs/methodology.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/methodology.md).

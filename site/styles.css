@@ -3,6 +3,47 @@
 /* css reference in _quarto.yml resolves during render. */
 
 /* -------------------------------------------------------------------------- */
+/* Font: Lexend Deca (Google Fonts). @import must stay above all other rules.  */
+/* -------------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300..700&display=swap");
+
+:root {
+  --site-font: "Lexend Deca", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+.navbar,
+.sidebar,
+button, input, select, textarea {
+  font-family: var(--site-font);
+}
+
+/* Leaflet sets its own font on map labels, legends and controls. The zoom     */
+/* buttons (+ / -) keep the Leaflet font, so that the symbols stay centered.   */
+.leaflet-container,
+.leaflet-container .info,
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-tooltip,
+.leaflet-container .leaflet-control-layers,
+.leaflet-container .leaflet-control-attribution {
+  font-family: var(--site-font) !important;
+}
+
+/* Small laptops: Lexend Deca is wide, so keep each menu item on one line.      */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .navbar .nav-link {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  .navbar .navbar-title {
+    font-size: 1.05rem;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Page layout: readable text pulled left, wide maps, responsive on all sizes  */
 /* -------------------------------------------------------------------------- */
 /* Works WITH Quarto's page-layout: full grid rather than against it.          */

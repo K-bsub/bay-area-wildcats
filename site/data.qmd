@@ -3,54 +3,50 @@ title: "Data & references"
 ---
 
 Every map on this site is built from public, open-source data. This page describes what
-those datasets are, where they come from, and how they are licensed, and then lists
-the literature the analysis and narrative rest on. The full version
-— version strings, file paths, record counts, access dates, and known issues — is
-in [`docs/data-sources.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md).
+those datasets are, where they come from, and how they are licensed. It then lists the
+literature that supports the analysis. Versions, file paths, record counts, access dates,
+and known issues are in [`docs/data-sources.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md).
 
-Two principles govern the data on this project. First, **Phase 1 uses open data
-only** — no partner or restricted data is used or published. Second, **no precise
+This project follows two data rules. First, **Phase 1 uses open data
+only**. Second, **no precise
 puma location is ever published** (see the note at the foot of this page).
 
 All associated files — code, analysis scripts, documentation, and data-acquisition
 steps — are in the project repository at
 [github.com/K-bsub/bay-area-wildcats](https://github.com/K-bsub/bay-area-wildcats).
 
-## The data
+## Datasets
 
-### Where animals were recorded
+### Animal Records
 
 - **GBIF** (Global Biodiversity Information Facility) — the main occurrence source,
-  pulled as a citable, DOI-stamped download, so the exact
-  record set is reproducible. Records carry a coordinate-uncertainty value that the
-  analysis respects when snapping points to units.
+  downloaded with a DOI, so the exact record set can be reproduced. Each record has a
+  coordinate-uncertainty value, which is used when points are assigned to units.
 - **iNaturalist** — community wildlife observations.
   iNaturalist obscures many sensitive species by default, but **not** mountain lions
-  in California, which is exactly why the sensitive-data handling on this project is strict.
-- **GBIF target-group background** — for the bobcat occupancy model, a second, much
-  larger GBIF pull of *all* vertebrate records across the region stands in for
-  "where did people look at all," which is what lets the model separate effort from
-  presence.
+  in California, so this project has strict rules for sensitive data.
+- **GBIF background records** — a second GBIF download of vertebrate records across the
+  region. The bobcat occupancy model uses the *mammal* records from it, without bobcats, to
+  measure recording effort.
 
-### Where habitat is protected
+### Protected Land
 
 - **CPAD** (California Protected Areas Database) — parks, preserves, watershed lands
-  and other fee-owned open space, with the unit hierarchy the occupancy site
-  definition needs.
+  and other fee-owned open space, with the units that the occupancy model uses as
+  sites.
 - **CCED** (California Conservation Easement Database) — conservation easements on
   otherwise private land, held as a separate layer and combined with CPAD for total
   protected coverage.
 - **TIGER/Line county boundaries** (US Census, via `tigris`) — the ten-county study
   frame.
 
-### What the landscape is made of?
+### Landscape
 
 - **ESA WorldCover 2021** — 10 m land cover (trees, shrub, built-up, cropland, and
-  so on), the base habitat layer. A known trade-off: WorldCover
-  under-maps California chaparral badly compared with older US products, which is why
-  urban-intensity comes from human modification instead.
+  so on), the base habitat layer. It misses much of California's chaparral compared
+  with older US products.
 - **Global Human Modification (gHM) v3, 2022** (Theobald et al. 2024) — a 0–1 index
-  of how heavily each area is modified by people; the dominant term in the puma
+  of how much people have modified each area. It has the largest weight in the puma
   resistance surface.
 - **SILVIS housing density** — block-level housing as a second human-footprint
   source.
@@ -58,37 +54,38 @@ steps — are in the project repository at
   The tiles blend several public elevation sources at roughly 30 m effective
   resolution here.
 
-### Roads and traffic
+### Roads and Traffic
 
 - **OpenStreetMap roads** (Geofabrik NorCal extract) — the road network, classified
-  by type. Because roads are a barrier only when busy, road presence alone is not
-  enough.
-- **Caltrans AADT** — annual average daily traffic counts, which turn "a road is
-  here" into "how much traffic crosses here." A structural caveat: traffic count stations cluster on busy roads, so any spatial fill of the
-  gaps has a built-in upward bias, handled with a source flag.
+  by type. Busy roads are a stronger barrier than quiet roads, so traffic data
+  is also necessary.
+- **Caltrans AADT** — annual average daily traffic counts. Count stations are mostly on busy
+  roads, so estimates for other roads are often too high. Each road segment is marked with
+  its data source.
 
-### Road mortality (pending)
+### Road Mortality (Pending)
 
 - **CROS** (California Roadkill Observation System) / **UC Davis Road Ecology
   Center** — the intended wildlife–vehicle collision source. Record-level access is
-  still pending, so the collision-risk question is currently answered as a
-  risk-overlap proxy, not as a mortality point layer.
+  still pending, so the collision-risk page uses a substitute: busy roads inside the core
+  corridor.
 
-### Population context
+### Population Context
 
-There is **no** repeated regional census of Bay Area pumas or bobcats — nothing like
-the national tiger census that anchors the sister project. A single statewide puma
+There is **no** repeated regional census of Bay Area pumas or bobcats, unlike
+the national tiger census in the sister project. A single statewide puma
 abundance estimate exists (the California Mountain Lion Project, roughly 3,200–4,500
-statewide) and is cited only as one-time context. **No statewide
-bobcat abundance estimate exists at all**.
+statewide) and is cited only as one-time context. A single recent
+statewide bobcat estimate also exists (CDFW, 2026: about 62,000 animals; 95% CI
+49,672–78,454), and it is also cited only as one-time context.
 
-## Licences
+## Licenses
 
-Every dataset is used within its licence, with attribution where required. 
+Every dataset is used within its license, with attribution where required. 
 [`docs/data-sources.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md) §7,
 holds the full terms.
 
-| Dataset | Licence | Attribution | Redistribution |
+| Dataset | License | Attribution | Redistribution |
 |---|---|---|---|
 | CPAD / CCED | Open (CC-BY; "no restrictions on public use") | Yes | Allowed |
 | GBIF | CC0 / CC-BY (varies per record) | Yes | Check per record |
@@ -97,20 +94,20 @@ holds the full terms.
 | AWS Terrain / TIGER | Public domain | No | Allowed |
 | ESA WorldCover | CC-BY 4.0 | Yes | Allowed |
 | gHM v3 (Theobald 2024) | CC-BY 4.0 | Yes | Allowed |
-| SILVIS housing | USDA FS / SILVIS (acknowledgement requested) | Yes | Allowed |
+| SILVIS housing | USDA FS / SILVIS (acknowledgment requested) | Yes | Allowed |
 | OpenStreetMap | ODbL | Yes | Share-alike |
 | Caltrans AADT | California public data | Yes | Informational |
 
 Dataset citations (the datasets themselves, with DOIs and access dates) are in
 `docs/data-sources.md`. The literature the analysis and narrative reference is below.
 
-## Image credits
+## Image Credits
 
 The photographs on this site are illustrative. They are not study data and show
-no analysis result. Each is used within its Wikimedia Commons licence, with
+no analysis result. Each is used within its Wikimedia Commons license, with
 attribution. EXIF metadata was removed from every file before publication.
 
-| Image | Page | Author | Source | Licence |
+| Image | Page | Author | Source | License |
 |---|---|---|---|---|
 | Puma (*Puma concolor*) | Story, Puma | Charles J. Sharp | [Commons](https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_Leona_Amarga_3.jpg) · [Commons](https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_Leona_Amarga_6.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Bobcat (*Lynx rufus*) | Bobcat | Don DeBold | [Commons](https://commons.wikimedia.org/wiki/File:Calero_Creek_Trail_Bobcat.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
@@ -118,12 +115,11 @@ attribution. EXIF metadata was removed from every file before publication.
 | Santa Cruz Mountains foothills | Landscape | Agne27 | [Commons](https://commons.wikimedia.org/wiki/File:Fog_in_the_foothills_of_the_Santa_Cruz_Mountain_AVA_near_Ridge.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 No image was cropped or altered. Under CC BY-SA, any future crop or edit must be
-noted here and keep the same licence.
+noted here and keep the same license.
 
 ## References
 
-The list is grouped by role. It is author–date; a `.bib` conversion is planned if
-the site moves to Quarto citation handling.
+The list is grouped by role.
 
 ### Population and status
 
@@ -137,17 +133,20 @@ the site moves to Quarto citation handling.
   Southern California / Central Coast ESU of Mountain Lion in California.* December
   2025 (CDFW document portal, DocumentID 239679 / 239696) — the review the Fish and
   Game Commission relied on.
+- California Department of Fish and Wildlife (2026). *California Bobcat Conservation
+  and Management Plan.* Draft, September 2026.
+  [CDFW document portal, DocumentID 247441](https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247441).
+  — source for the statewide bobcat abundance estimate.
 - California Fish and Game Commission (2026). Vote to list the Southern California /
   Central Coast Distinct Population Segment of mountain lion (*Puma concolor*) as
-  **threatened** under CESA, February 12, 2026. Cite the date of the vote; the formal
-  findings and regulatory effective date follow at a later meeting.
+  **threatened** under CESA, February 12, 2026.
 
 ::: {.callout-note title="On the puma listing"}
 The Santa Cruz Mountains population — the one anchoring this project's connectivity
-story — falls within the listed DPS. The listing is recent and post-dates the
-project's model training; it was verified against the primary Commission notice.
+story — falls within the listed DPS. The listing is recent;
+it was verified against the primary Commission notice.
 Because the formal effective date follows the vote, this site cites the **February
-12, 2026 vote**, not an effective date, and points to the primary Commission notice
+12, 2026 vote**, and points to the primary Commission notice
 for the adopted findings.
 :::
 
@@ -165,16 +164,16 @@ for the adopted findings.
 - Nisi, A.C., Benson, J.F., King, R., & Wilmers, C.C. (2023). Habitat fragmentation
   reduces survival and drives source–sink dynamics for a large carnivore. *Ecological
   Applications*, 33(4), e2822. — basis for weighting roads and traffic as a barrier.
-- Felidae Conservation Fund / Bay Area Puma Project publications — relevant to the
-  deferred partner data and the coexistence framing.
+- Serieys, L.E.K., & Wilmers, C.C. (2019). *Coyote Valley Bobcat Habitat Preference
+  and Connectivity Report.* University of California, Santa Cruz. Prepared for
+  Peninsula Open Space Trust and Santa Clara Valley Open Space Authority.
+  [PDF](https://www.openspaceauthority.org/sites/default/files/2024-11/COVA_FinalReport_05072019_sm.pdf).
+  — source for the bobcat home range scale.
 
 ### Road ecology
 
 - UC Davis Road Ecology Center (Shilling et al.) — annual California
-  wildlife–vehicle collision hotspot reports; the published-hotspot fallback if
-  record-level CROS access is not granted.
-- Comparative analysis of puma road-crossing locations versus roadkill hotspots for
-  siting crossings and fencing.
+  wildlife–vehicle collision hotspot reports.
 
 ### Methods — occupancy
 
@@ -211,7 +210,7 @@ for the adopted findings.
 - Ord, J.K., & Getis, A. (1995). Local spatial autocorrelation statistics:
   distributional issues and an application. *Geographical Analysis*, 27(4), 286–306.
 - Parry, J. *sfdep: Spatial Dependence for Simple Features* [R package]. CRAN. —
-  `local_gstar_perm` and neighbour construction.
+  `local_gstar_perm` and neighbor construction.
 - Bivand, R.S., & Wong, D.W.S. (2018). Comparing implementations of global and local
   indicators of spatial association. *TEST*, 27(3), 716–748. DOI:
   10.1007/s11749-018-0599-x.
@@ -254,22 +253,21 @@ for the adopted findings.
 - Csárdi, G., & Nepusz, T. (2006). The igraph software package for complex network
   research. *InterJournal Complex Systems*, 1695.
 
-### Corridor corroboration (grey literature)
+### Corridor corroboration (gray literature)
 
 - Bay Area Critical Linkages / Conservation Lands Network — Santa Cruz Mountains and
   Coyote Valley linkage assessments. Open Space Authority of Santa Clara Valley,
   *Coyote Valley Landscape Linkage*; Santa Cruz Mountains Linkage *Conceptual Area
-  Protection Plan*. Cited as field corroboration of the modelled corridor, not as
+  Protection Plan*. Cited as field corroboration of the modeled corridor, not as
   method.
 
-## Sensitive data
+## Sensitive Data
 
 ::: {.callout-important title="No precise puma locations are published"}
 iNaturalist does not obscure mountain lions in California, so this project holds
 precise puma records that could expose real animals if published as points.
-Published puma outputs are therefore always generalised — continuous surfaces at a
-1 km grain, or summaries at the open-space-unit level — never point maps, camera
-locations, den sites, or kill sites. Bobcat data, lower-sensitivity, is published at
+Published puma outputs are therefore always generalized — continuous surfaces at a
+1 km grain, or summaries at the open-space-unit level. Bobcat data, lower-sensitivity, is published at
 finer resolution but reviewed under the same process. The full policy is in
 [`docs/sensitive-data-policy.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/sensitive-data-policy.md).
 :::

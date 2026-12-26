@@ -2,123 +2,104 @@
 title: "Methods"
 ---
 
-This page explains the four main methods behind the maps on this site. 
-The full processing log,
-every parameter value, and the numbered decisions are in
+This page explains the four main methods behind the maps on this site. The full processing
+log, every parameter value, and the numbered decisions are in
 [`docs/methodology.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/methodology.md).
 
-One idea runs through all four: **a record
-is not the animal.** Every method here starts from points that people reported —
-where a puma or a bobcat was seen or photographed. People do not look everywhere
-equally. So each method is, in part, a way to deal with that unevenness. Two of the
-methods below describe the records; one tries to remove the effort from them; one
-does not use the records at all.
+**A record is not the same as an animal.** People do not look everywhere equally, so
+records show where people looked as well as where animals are. Two of the methods below
+describe the records. One corrects for recording effort. One does not use records.
 
 ---
 
-## Kernel density Estimation (KDE)
+## Kernel Density Estimation (KDE)
 
-**What it is.** Kernel density turns a scatter of points into a smooth surface. At
-every place on the map it asks: how many records are near here, and how near? Close
-records count for more than far ones. The result is a heat surface — warm where
-records cluster, cool where they are sparse.
+**What it is.** Kernel density changes separate points into a smooth surface. For each
+place on the map, it counts the records nearby. Close records count more than far ones.
+The values are high where there are many records and low where there are few.
 
 ![A worked kernel-density surface. The green circles are the raw point records. The
-grey bands are the density surface built from them — darker where points are dense,
+gray bands are the density surface built from them — darker where points are dense,
 fading outward. Two dense cores are joined by a lower-density bridge, with a small
 outlying blob below. The bandwidth sets how far each point's influence spreads, and
 so how much the cores merge or stay separate.](media/images/kde_method.png){#fig-kde-method
-fig-alt="Green point records over grey nested density contours, two dense cores linked by a lighter bridge" width="70%"}
+fig-alt="Green point records over gray nested density contours, two dense cores linked by a lighter bridge" width="70%"}
 
 *Illustration from [Spatial Analysis Online](https://www.spatialanalysisonline.com/HTML/density__kernels_and_occupancy.htm)
 (de Smith, Goodchild & Longley).*
 
-**The one setting that matters: bandwidth.** Bandwidth is the width of the smoothing.
-A narrow bandwidth hugs each point tightly and gives a spiky surface; a wide
-bandwidth blurs the points together into broad zones. The choice changes the map, so
-it must be made on a rule, not by eye.
+**The main setting: bandwidth.** Bandwidth is the distance over which records are smoothed.
+A small bandwidth shows many small peaks. A large bandwidth shows a few broad areas. The
+choice changes the map, so it must follow a rule set in advance.
 
 ::: {.callout-tip title="Worked example — the two cats used different bandwidths"}
-For **bobcat**, an automatic selector (`bw.ppl`) passed the pre-set rule and chose a
-bandwidth of about **1,110 m**. Bobcat records are dense, so a tight smoothing still
-gives a stable surface.
+For **bobcat**, an automatic method (`bw.ppl`) passed the pre-set rule and gave a bandwidth
+of about **1,110 m**.
 
-For **puma**, the same automatic selectors failed the rule — they returned values so
-small (as low as 49 m) that the surface would have been a scatter of pinpricks, not a
-density. So the bandwidth was set from biology instead: about **5,000 m**.
-This is why the puma density map shows broad warm regions,
-not sharp spots.
+For **puma**, the automatic methods did not pass the rule. Their values were too small
+(49 m and 1,458 m) and would mostly show recording effort. So the bandwidth was set from
+puma biology: **5,000 m**. This is why the puma density map shows broad areas, not small
+peaks.
 :::
 
-**What it can and cannot tell you.** KDE shows where records concentrate. It does
-**not** show where animals are, because the records are effort-shaped — warm can mean
-"many pumas" or "many observers." On this site the KDE surfaces are always read with
-that caveat, and the puma KDE is used only as a cross-check, never as a distribution
-result.
+**What it can and cannot tell you.** KDE shows where records are concentrated. It does
+**not** show where animals are, because a high value can mean many animals or many
+observers. The puma KDE is used only to compare with the corridor.
 
 ---
 
-## Hot spots (Getis-Ord Gi\*)
+## Hot Spots (Getis-Ord Gi\*)
 
-**What it is.** A hot-spot statistic asks a sharper question than KDE: is the
-clustering here **more than you would expect by chance?** For each open-space unit,
-Gi\* compares that unit **and its neighbours** against the whole study area. A unit
-with a high count, surrounded by other high-count units, becomes a statistically
-significant **hot spot**. The reverse — low counts among low counts — is a **cold
-spot**.
+**What it is.** A hot spot test asks if high or low record counts are grouped **more than
+expected by chance.** For each open-space unit, Gi\* compares that unit **and its neighbors**
+with the whole study area. A unit with a high count, near other units with high counts, is a
+**hot spot**. A unit with a low count, near other units with low counts, is a **cold spot**.
 
-**"Neighbours" has to be defined.** A unit's Gi\* score depends on which units count
-as its neighbours. Here, neighbours are units within a set distance (about
-**6,342 m**), with a floor so that even a remote unit still has some neighbours to
-compare against.
+**Neighbors.** Neighbors are units within a set distance (**6,342 m**). Units with fewer
+than eight neighbors in that distance use their eight nearest units.
 
-**Why the correction matters.** Testing over a thousand units at once means some will
-look "significant" by pure luck. A false-discovery-rate correction
-(Benjamini-Hochberg) tightens the bar so the surviving hot spots are ones you can
-trust are real clustering, not chance.
+**Correction for multiple tests.** The method tests more than a thousand units at the same
+time, so some will look significant only by chance. A false-discovery-rate correction
+(Benjamini-Hochberg) reduces these false results.
 
 ![The Getis-Ord Gi\* flow, panel by panel. **Input data** — a value per unit (here
-median income, a generic example). **Z-scores** — each unit scored on how far its
-neighbourhood sum sits from the study-area average; strong positive (brown) and
-strong negative (purple) stand out. **P-values** — how likely each score is by
-chance. **Hot spots** — the final map, keeping only units that pass the
-significance bar: red are hot (high-value clusters), blue are cold (low-value
+median income, a generic example). **Z-scores** — how far each unit and its
+neighbors are from the study-area average; strong positive is brown and strong negative
+is purple. **P-values** — how likely each score is by
+chance. **Hot spots** — the final map, with only the significant
+units: red are hot (high-value clusters), blue are cold (low-value
 clusters), pale is not significant.](media/images/hotspot_method.png){#fig-gistar-method
-fig-alt="Four-panel Getis-Ord Gi* workflow: input data, Z-scores, P-values, and final hot-spot map" width="85%"}
+fig-alt="Four-panel Getis-Ord Gi* workflow: input data, Z-scores, P-values, and final hot spot map" width="85%"}
 
 *Illustration from the [UCGIS GIS&T Body of Knowledge](https://gistbok-ltb.ucgis.org/current/concept/AM-03-058)
-(Hot Spots and Getis-Ord Gi\* Analysis). The example maps income, not wildlife — the
-method is the same.*
+(Hot Spots and Getis-Ord Gi\* Analysis). The example maps income — the
+method is the same for wildlife observations.*
 
 ::: {.callout-tip title="Worked example — the effort check on top"}
-A record hot spot has two possible causes: real animals, or hard surveying. So each
-hot spot is cross-read against a **map of survey effort**. If a unit is a record hot
-spot **and** an effort hot spot, it is flagged **suspect** — it may just be where
-people looked. If it is a record hot spot but **not** an effort hot spot, it is
-**trusted**. On the Effort page you can see this split drawn directly: solid units are
-trusted, dashed units are suspect.
+A record hot spot can come from more animals or from more recording effort. So each hot
+spot is compared with a **map of recording effort**. If the unit is also an effort hot spot,
+it is marked **suspect**. If it is not, it is marked **trusted**. The bobcat and effort pages
+show the two groups on their maps.
 :::
 
-**What it can and cannot tell you.** Gi\* tells you where clustering is stronger than
-chance, and — with the effort check — how much of that is likely real. It still
-rests on the same effort-shaped records, so the effort flag is part of the result.
+**What it can and cannot tell you.** Gi\* shows where records are grouped more than expected
+by chance. The effort check shows which hot spots are less certain. It does not remove the
+effect of effort.
 
 ---
 
-## Occupancy modelling
+## Occupancy Modeling
 
-**What it is.** Occupancy modelling is the one method here that tries to **remove**
-the effort problem instead of just flagging it. It splits the question into two
-parts and fits them in order:
+**What it is.** Occupancy modeling is the only method here that **corrects** for recording
+effort. It has two parts, which are fitted in order:
 
-1. **Detection.** Given that a bobcat is present in a unit, how likely was it to be
-   *recorded*, given how much people surveyed there? This is fitted first, with
-   presence held constant, so the model learns the shape of the effort curve.
-2. **Occupancy.** With the detection part fixed, the model then estimates the
-   probability the animal is actually **present**, corrected for that effort.
+1. **Detection.** If a bobcat is present in a unit, how likely is it that someone *records*
+   it, given how much people survey there? This part is fitted first.
+2. **Occupancy.** With the detection part kept the same, the model estimates the probability
+   that the animal is **present**.
 
-The output is a presence surface that has the survey effort taken out — which is why
-it can, and does, disagree with the raw record density.
+The result is a map of predicted occupancy, corrected for effort. This is why it can be
+different from the map of raw record density.
 
 The two parts are two linked equations. For a unit $i$ and a visit $j$:
 
@@ -131,94 +112,84 @@ $$
 - $\psi_i$ is the probability the unit is **occupied** — what we want.
 - $p_{ij}$ is the probability of **recording** the animal on a visit, *given* it is
   present. This is where survey effort enters.
-- $z_i$ is the true (hidden) presence, 0 or 1. The term $z_i\,p_{ij}$ encodes the
-  key rule: **you can only detect what is there** — if $z_i = 0$, no record is
-  possible, and a non-record where $z_i = 1$ is a *missed* detection, not an
-  absence.
+- $z_i$ is the true (hidden) presence, 0 or 1. The term $z_i\,p_{ij}$ means that
+  an animal can be recorded only where it is present. If $z_i = 0$, no record is possible.
+  If $z_i = 1$ and there is no record, the animal was *missed*, not absent.
 
-Each side is modelled on covariates through a logit link — occupancy on habitat
-($\text{logit}(\psi_i) = \beta_0 + \beta_1 x_{i}$) and detection on effort
-($\text{logit}(p_{ij}) = \alpha_0 + \alpha_1 \, \text{effort}_{ij}$). Fitting the
-detection side first is what lets the model tell "the animal was absent" apart from
-"nobody looked."
+Each part uses a logit link: occupancy depends on habitat
+($\text{logit}(\psi_i) = \beta_0 + \beta_1 x_{i}$) and detection depends on effort
+($\text{logit}(p_{ij}) = \alpha_0 + \alpha_1 \, \text{effort}_{ij}$). Repeated
+visits to the same units help the model separate "the animal was absent" from "the animal
+was present but not recorded."
 
 ::: {.callout-tip title="Worked example — bobcat"}
-The bobcat detection part was fitted first. A term for recording effort (the number
-of prior records in a unit) beat a no-effort model by a wide margin (about 408 AICc
-units — a very strong preference), confirming effort really does shape the raw
-records. With that fixed, the presence model was fitted over **845** open-space
-units. The result is the ψ (psi) surface on the Bobcat page — and it barely
-correlates with the raw density map (r = 0.075), because the model pulled the effort
-curve out.
+The bobcat detection part was fitted first. Recording effort was measured as the number of
+records of other mammals in each unit each year. The model with effort was much better than
+the model without it (AICc difference of 408). The occupancy part was then fitted over
+**845** open-space units. The predicted occupancy (ψ, psi) on the Bobcat page has almost no
+correlation with raw record density (r = 0.075).
 :::
 
-**Why puma does not get this.** Occupancy modelling needs enough repeat records per
-unit to separate detection from presence. Puma records are too few and too obscured
-for a defensible fit, so the puma track uses connectivity (below) instead.
+**Why it is not used for puma.** Occupancy modeling needs enough repeated records in each
+unit. There are too few puma records, and many have obscured locations. So the puma work
+uses connectivity instead.
 
-**What it can and cannot tell you.** Occupancy gives the cleanest presence estimate
-on the site, but only for bobcat, and only where enough units had repeat surveys —
-284 units could not be modelled and are drawn as a distinct grey, never as "low
-occupancy."
+**What it can and cannot tell you.** Occupancy gives the best estimate on this site of where
+bobcats are, but only for units with survey records. For 284 units, no survey effort was
+recorded, so the model gives no prediction. The map shows them in gray. Gray does not mean
+low occupancy.
 
 ---
 
-## Cost-corridor (puma connectivity)
+## Puma Connectivity
 
-**What it is.** The puma corridor is built from the **landscape**, not from records.
-It answers a movement question: if a puma travels between two large habitat cores,
-which route costs it the least? "Cost" here means difficulty of movement — open
-built-up land and busy roads are expensive to cross; forest and shrub are cheap.
+**What it is.** The puma corridor is built from the **landscape**. It asks
+which route between two large habitat cores is the easiest for a puma. "Cost" means how
+difficult it is to move: built-up land and busy roads have a high cost, and forest and
+shrub have a low cost.
 
-It is a three-step process, and the map below shows all three.
+The method has three steps, and the map below shows all three.
 
-1. **Resistance surface (the input).** Every 1 km cell is scored 1–100 for how hard
-   it is to move through. The score is a weighted blend: **45% human modification,
-   40% land cover, 15% slope**, with busy roads overriding the blend where they
-   cross. 1 is freely permeable (good forest); 100 is a wall (dense city, a major
-   freeway).
-2. **Cost-corridor surface (the output).** From the resistance surface, the model
-   accumulates the total cost of routing between the two cores, in both directions.
-   Low values trace the preferential route; high values are off-route.
+1. **Resistance surface (the input).** Each 1 km cell has a score from 1 (easy to cross) to 
+   100 (almost impossible to cross). The score is **45% human modification, 40% land cover, 
+   and 15% slope**. If a busy road crosses the cell, the road gets its own score, and the cell 
+   uses the higher of the two scores.
+2. **Cost-corridor surface (the output).** From the resistance surface, the model calculates
+   the total cost of a route between the two cores through each cell. Low values show the
+   easiest routes.
 
    ::: {.callout-note title="What 'least-cost' actually means"}
-   Think of the resistance surface as terrain where every 1 km step has a price —
-   cheap through forest, costly across a freeway. The **least-cost path** is the
-   route between the two cores whose **total price is lowest**, the same idea as a
-   sat-nav finding the shortest drive, except the "distance" is movement difficulty,
-   not kilometres.
+   Each 1 km step has a cost: low in forest, high across a freeway. The **least-cost path**
+   is the route between the two cores with the **lowest total cost**. It is not always the
+   shortest route.
 
-   The algorithm works outward from a core, giving every cell its *cumulative* cost —
-   the cheapest running total to reach it from the core. Do this from **both** cores
-   and add the two surfaces, and each cell then holds the cost of the best route
-   *through* it from core to core. That summed surface is the cost-corridor. The
-   single cheapest line through it is the least-cost path; the low-cost **slice**
-   around that line is the swath. A swath is used, because the
-   exact line is a fragile artifact — shift one weight slightly and it hops a cell —
-   while the slice is stable.
+   The model calculates the lowest total cost to reach each cell from the first core, and
+   then from the second core. It adds the two values. The result is the cost of the best
+   route *through* that cell. The cells with the lowest values form the swath.
+
+   A swath is used because the exact path is sensitive: a small change in the weights can
+   move it. The swath changes much less.
    :::
-3. **The swath (the published product).** The swath is simply the **lowest-cost
-   slice** of the cost-corridor surface — the cheapest ~5% of cells to move through
-   (a narrower core ~2% inside it). That slice, drawn as a band, is the corridor you
-   see on the Puma page.
+3. **Swath (the published result).** The swath is the **lowest-cost 5%** of cells in the
+   cost-corridor surface, with the lowest-cost 2% inside it as the core. This is the
+   corridor on the Puma page.
 
 ::: {.callout-note title="Why the corridor uses no records"}
-Because resistance is built only from land cover, human modification, slope, and
-traffic, the corridor never "sees" where pumas were reported. That is deliberate: it
-means when the corridor lands on the observed record density (the Effort page
-convergence finding), the agreement was not built in.
+The resistance surface uses only land cover, human modification, slope, and traffic. 
+So where the corridor agrees with record density, as the effort page
+shows, the records did not cause that agreement.
 :::
 
-The map below shows the chain. The resistance surface (the input) underneath, the
-cheapest-route cost-corridor over it, and the two-tier swath outline on top.
+The map below shows the three steps: the resistance surface at the bottom, the cost-corridor
+surface above it, and the two-part swath outline on top.
 
 ```{r}
 #| label: fig-cost-corridor
-#| fig-alt: "Three-layer methods map: a resistance surface base, a cost-corridor surface, and the two-tier swath outline of the lowest-cost route between two habitat cores."
+#| fig-alt: "Three-layer methods map: a resistance surface base, a cost-corridor surface, and the two-part swath outline of the lowest-cost route between two habitat cores."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "The puma connectivity method, in three layers. Base: the movement-resistance surface (1 = freely permeable, 100 = near-impassable), built from human modification, land cover, slope, and major roads. Middle: the cost-corridor surface, the accumulated least-cost of routing between the two habitat cores. Top: the two-tier swath outline — the lowest-cost slice of that surface (core ≤ q2%, context ≤ q5%), which is the corridor published on the Puma page."
+#| fig-cap: "The puma connectivity method, in three layers. Base: the movement-resistance surface (1 = freely permeable, 100 = near-impassable), built from human modification, land cover, slope, and major roads. Middle: the cost-corridor surface, the accumulated least-cost of routing between the two habitat cores. Top: the two-part swath outline — the lowest-cost cells of that surface (core 2%, context 5%), which is the corridor published on the Puma page."
 
 library(terra)
 library(sf)
@@ -337,17 +308,13 @@ leaflet(options = leafletOptions(minZoom = 7, zoomSnap = 0.1)) |>
   ")
 ```
 
-You can toggle the three layers with the control at top-right — turn the resistance
-base off to see the cheapest-route cost-corridor alone, or turn everything off but
-the swath to see the published corridor. The point of stacking them is to make the
-chain legible: the corridor is not drawn by hand, and it is not drawn from
-sightings; it falls out of the landscape, one step at a time.
+Use the control at top-right to show or hide each layer.
 
 ---
 
-## Where the detail lives
+## Full Documentation
 
-Every choice on this page — the bandwidth rule, the neighbour distance, the model
+Every choice on this page — the bandwidth rule, the neighbor distance, the model
 sets, the resistance weights and their sources, and the sensitivity checks that
 tested them — is recorded as a numbered decision in
 [`docs/methodology.md`](https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/methodology.md),

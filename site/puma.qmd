@@ -5,61 +5,51 @@ subtitle: "Question 3 — Puma connectivity"
 
 The puma (*Puma concolor*), also called mountain lion, cougar, or panther, is
 the large cat of the Bay Area. An adult male can weigh 60 kilograms and needs a
-very large home range — often more than 100 square kilometres. Pumas are solitary
-and hunt mostly deer. They avoid people and rarely stay near development. That
-large space requirement is the whole problem this section studies: a puma must
-cross roads and developed ground to move between habitat blocks, and the Bay Area
-is cut through with both. Where the landscape still lets an animal pass is the
-connectivity question.
+very large home range — often more than 100 square kilometers. Pumas are solitary
+and hunt mostly deer. They avoid people and rarely stay near development. To move
+between habitat blocks, a puma must cross roads and developed land, and the Bay Area
+has many of both. This section asks where the landscape still allows a puma to move.
 
 ![A puma (*Puma concolor*). Photo: Charles J. Sharp, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_Leona_Amarga_3.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Illustrative only — not a study record.](media/images/puma_concolor1.jpg){fig-alt="A puma standing on rocky ground, side view" width="70%"}
 
-The puma question is the opposite of the bobcat one. There are too few puma
-records to model where the animals are, and the precise locations that do exist
-are sensitive enough that publishing them would do harm. So this section does not
-map where pumas were seen. It maps where the landscape would let one move.
+There are too few puma records to model where the animals are, and publishing their
+precise locations could harm them. So this section maps where the landscape would allow a puma to move.
 
-## Built from resistance
+## Resistance Surface
 
-Every layer in this section rests on a resistance surface: a map of how costly
-each 1 km cell is for a puma to cross, high where the land is developed, steep, or
-busy with roads, low where it is protected open ground. The surface is assembled
-from land cover, terrain, human modification, and traffic.
+Every layer in this section is built from a resistance surface: a map of how difficult
+each 1 km cell is for a puma to cross. Resistance is high where the land is developed,
+steep, or busy with roads. It is low in forest and shrubland. The surface uses land
+cover, terrain, human modification, and traffic.
 
-The bobcat occupancy model had to *correct* for recording
-effort, because it was built from sightings. The puma corridors carry no effort
-term at all — there are no sightings in them to be biased. Where the puma corridors
-agree with a density surface, they agree for a structural reason. 
-This is explained more while answering Question 5.
+The puma corridors do not use sightings, so recording effort does not affect them
+directly. Question 5 compares the corridors with the puma records.
 
-## Why you see a band, not a line?
+## The Corridor
 
-The core result is a corridor between the two largest habitat blocks in the
-region: the Santa Cruz Mountains and the southern Diablo Range, linked across the
-south Bay through the Coyote Valley pinch where US-101 cuts the gap. The
-least-cost path between them runs 37.2 km and passes within 1.6 km of the verified
-Coyote Valley crossing.
+The main result is a corridor between two large habitat blocks: the Santa Cruz
+Mountains and the southern Diablo Range. It crosses the south Bay through Coyote
+Valley, where US-101 runs between them. The least-cost path is 37.2 km long and passes
+within 1.6 km of the verified Coyote Valley crossing.
 
-But the maps below show a **band**, not that line. A least-cost path is a single-cell-wide thread
-through a 1 km grid. It looks precise, and that precision is false: move the input
-weights a little and the line shifts by a kilometre or more. The actual result
-is the **swath** — the zone of low-cost cells around the path — shown in two tiers:
+The maps below show a **band**. The least-cost path is only one
+1 km cell wide, so it looks more exact than it is. A small change in the model weights
+can move it by more than a kilometer. The band, called a **swath**, shows the zone of
+low-cost cells around the path. It has two parts:
 
-- a **core** band (the lowest-cost 2% of corridor cells, 409 km²) — high-confidence corridor,
-- a **context** band (the lowest-cost 5%, 1,021 km²) — the permeable flanks around it.
+- a **core** band: the lowest-cost 2% of cells (409 km²), with higher confidence,
+- a **context** band: the lowest-cost 5% of cells (1,021 km²), with lower confidence.
 
-The swath shows that *the corridor runs through
-here, in this zone*, not *the corridor is this exact line*. The precise pinch at
-Coyote Valley is located separately, by road geometry in the crossing analysis
-below.
+The swath shows the zone where movement is easiest. The Coyote
+Valley crossing is located separately, from the road data below.
 
 ```{r}
 #| label: fig-puma-swath
-#| fig-alt: "Map of the south and east Bay showing a two-tier puma corridor swath, a dark narrow core band inside a lighter wider context band, linking two bold-outlined habitat blocks over faint green patches."
+#| fig-alt: "Map of the south and east Bay showing a two-part puma corridor swath, a dark narrow core band inside a lighter wider context band, linking two bold-outlined habitat blocks over faint green patches."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "The Santa Cruz Mountains ↔ southern Diablo Range puma corridor, shown as a two-tier swath over the protected core habitat it connects. The darker core band is the lowest-cost 2% of corridor cells (409 km²), a high-confidence corridor; the lighter context band is the lowest-cost 5% (1,021 km²), the permeable flanks around it. Faint green blocks are the 164 core habitat patches; the two bold-outlined blocks are the corridor endpoints — Santa Cruz Mountains and the southern Diablo Range. The corridor runs through this zone. The precise US-101 pinch at Coyote Valley is located by road geometry in the crossing map below."
+#| fig-cap: "The Santa Cruz Mountains ↔ southern Diablo Range puma corridor, shown as a two-part swath over the protected core habitat it connects. The darker core band is the lowest-cost 2% of corridor cells (409 km²), with higher confidence; the lighter context band is the lowest-cost 5% (1,021 km²), with lower confidence. Faint green blocks are the 164 core habitat patches; the two bold-outlined blocks are the corridor endpoints — Santa Cruz Mountains and the southern Diablo Range. The US-101 crossing at Coyote Valley is located from road data in the crossing map below."
 
 library(sf)
 library(leaflet)
@@ -110,7 +100,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     data = context_band,
     fillColor = col_context, fillOpacity = 0.45,
     color = col_context, weight = 0.5, opacity = 0.7,
-    label = "Context band — lowest-cost 5% (1,021 km²), permeable flanks"
+    label = "Context band — lowest-cost 5% (1,021 km²), lower confidence"
   ) |>
   # core corridor on top
   addPolygons(
@@ -179,33 +169,24 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ")
 ```
 
-## Where does the corridor meet the roads?
+## Road Crossings
 
-A corridor is only as good as its worst crossing. Where the swath meets a major
-road, the road is a barrier whose severity scales with traffic. So each
-crossing is ranked by traffic volume.
+A road is a barrier where it crosses the corridor, and more traffic makes it harder to
+cross. So each crossing is ranked by traffic volume.
 
-The top barrier is **US-101 at Coyote Valley, at 142,000 vehicles a day.** Getting
-that number right took a correction. An earlier version of the analysis, using a
-spatial traffic-data join, dropped US-101 here to a modelled floor of about 80,000
-— a 43% underestimate — and let a lower-traffic arterial outrank it. The fix
-referenced the traffic data along the highway route by postmile, recovered the
-real 142k, and re-ran the corridor analysis. US-101 is now correctly the
-top-ranked crossing.
+The top barrier is **US-101 at Coyote Valley, with 142,000 vehicles a day.** 
 
-Crossings are ranked *within* traffic-data
-confidence tiers, not on the raw number alone. A road whose volume is measured
-directly outranks one whose volume is filled in by name-matching, even when the
-filled-in number is close. This stops a lower-confidence estimate from
-masquerading as the top barrier.
+Some traffic volumes are measured, and others are estimated from nearby roads
+or road type. Crossings with measured traffic are ranked above crossings with estimated traffic, even when the
+estimate is higher. This prevents an uncertain estimate from ranking as the top barrier.
 
 ```{r}
 #| label: fig-puma-crossings
-#| fig-alt: "Zoomed south-Bay map of the puma corridor crossing roads, road lines coloured blue to magenta by traffic volume and thickened with volume, four named roads outlined and labelled."
+#| fig-alt: "Zoomed south-Bay map of the puma corridor crossing roads, road lines colored blue to magenta by traffic volume and thickened with volume, three named roads outlined and labeled."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Where the puma corridor crosses roads, ranked by traffic, zoomed to the crossing zone in the south Bay. All 290 crossing segments are shown where line thickness scales with traffic volume (AADT) and solid lines are directly-measured volumes while dashed lines are estimated (modeled, name-filled, or spatially filled — lower-confidence). The four named roads the corridor crosses are outlined and labelled; US-101 at Coyote Valley, at 142,000 vehicles a day, is the top barrier by a wide margin."
+#| fig-cap: "Where the puma corridor crosses roads, ranked by traffic, zoomed to the crossing zone in the south Bay. All 290 crossing segments are shown where line thickness scales with traffic volume (AADT) and solid lines are directly-measured volumes while dashed lines are estimated (modeled, name-filled, or spatially filled — lower-confidence). The three named roads the corridor crosses are outlined and labeled; US-101 at Coyote Valley, at 142,000 vehicles a day, is the top barrier."
 
 library(sf)
 library(leaflet)
@@ -228,8 +209,8 @@ cr$is_measured <- cr$aadt_source %in% measured_tiers
 # Line weight scales with traffic (sqrt so the 142k road doesn't dwarf everything).
 cr$wt <- 1.2 + 4.5 * sqrt(cr$aadt / max(cr$aadt, na.rm = TRUE))
 
-# Colour ramp by AADT — cool blue (quiet) to magenta (busy barrier), chosen to
-# stand clear of the warm orange/red road colours on the basemap.
+# Color ramp by AADT — cool blue (quiet) to magenta (busy barrier), chosen to
+# stand clear of the warm orange/red road colors on the basemap.
 pal <- colorNumeric(c("#3b8bc2", "#5e4fa2", "#8c2d8f", "#c31d6b"),
                     domain = c(0, max(cr$aadt, na.rm = TRUE)))
 
@@ -244,7 +225,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     attribution = "Tiles &copy; Esri"
   ) |>
-  # road overlay: grey roads + labels on the neutral base, no relief/colour
+  # road overlay: gray roads + labels on the neutral base, no relief/color
   addTiles(
     urlTemplate = "https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
     attribution = "Roads &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
@@ -332,49 +313,36 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ")
 ```
 
-## The network
+## Habitat Network
 
-Widening from the single corridor to the whole system of large habitat blocks —
-the 29 cores of at least 30 km² — gives a connectivity network: each core linked
-to its geometric neighbours, each link routed through the resistance surface. Two
-findings come out of it.
+The network looks at more than one corridor. It starts with the 44 core patches of at
+least 20 km², links neighboring cores, and calculates the cost of each link from the
+resistance surface. It gives these main findings.
 
-**Coyote Valley is the efficient link, and the traffic barrier — but not the
-structural weak point.** The cheapest connections in the network — the strongest
-links — run through the south Bay, between the cores on either side of the Coyote
-Valley gap. That is where the two halves of the region connect at low cost. Those
-south-Bay links are the *efficient* path; the cross-bay alternatives cost far more.
-So Coyote Valley matters twice — as the real, protectable connection, and as the
-142k traffic barrier astride it — but it is a strong link, not a weak one.
+**The south Bay link has a low cost.** The link across Coyote Valley has a movement cost 
+of about 59, compared with 729 to 1,063 for the three costliest links, which cross the central Bay.
+Coyote Valley is important for two reasons: it is a low-cost connection that can be
+protected, and US-101 crosses it with 142,000 vehicles a day.
 
-**The structural weak links are the cross-bay spans.** The costliest connections
-in the network are the long, high-resistance routes that would join the
-Peninsula / Santa Cruz cluster to the East-Bay / Diablo cluster *across the
-central urbanized Bay* — spans of 40 to 60 km with no stepping stones between them.
-The central Bay effectively splits the system into two subnetworks, joined
-efficiently only at the south end, through Coyote Valley. This matches what is
-already known: Santa Cruz Mountains pumas are famously isolated, connected to the
-Diablo Range mainly via the south Bay.
+**The weakest links cross the central Bay.** The three costliest links are 42 to 61 km
+long and cross the urban area around the Bay, with no stepping stones between them.
+The central Bay separates the network into two parts, which connect at low cost only in
+the south, through Coyote Valley. This agrees with what is already known: Santa Cruz
+Mountains pumas are isolated.
 
-To summarize, Coyote Valley is a traffic-mitigation priority — a real
-corridor with a dangerous road across it. The cross-bay gaps are a fragmentation
-finding — evidence of what is already disconnected.
-
-**And the cross-bay links are not corridors to build.** A 60 km least-cost path across the developed
-bayshore is at the edge of biological plausibility. The network method forces a
-route between geometric neighbours whether or not a real one exists, and the
-routing dutifully finds the least-bad line across an essentially impassable
-barrier. Those longest cross-bay links mean *these clusters are effectively
-disconnected*. The south-Bay connection, by contrast, is a real connection worth
-protecting.
+**The cross-bay links are not corridors to build.** The network method links
+neighboring cores even where no real route exists. A puma is very unlikely to cross
+60 km of developed land around the Bay. These links show that the two parts are
+effectively disconnected. The south Bay link is different: it is a real connection that
+is worth protecting.
 
 ```{r}
 #| label: fig-puma-network
-#| fig-alt: "Bay Area map of core habitat blocks joined by schematic straight links coloured green for cheap strong connections and red for costly weak ones, with red cross-bay weak-link swaths."
+#| fig-alt: "Bay Area map of core habitat blocks joined by schematic straight links colored green for cheap strong connections and red for costly weak ones, with red cross-bay weak-link swaths."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "The puma core-connectivity network over the core habitat it links. Faint green blocks are the core habitat patches. Links between cores are drawn as schematic lines coloured by cost — green links are cheap and strong (the efficient south-Bay connections), red links are costly and weak. The lines show connectivity topology, not exact routes: at a 1 km grain a single-cell path would imply false precision, so the lines say which cores connect and how cheaply. The three-to-five costliest links — the structural weak points — are shown instead as red swaths. The red cross-bay swaths are evidence of disconnection, not as corridors to protect."
+#| fig-cap: "The puma core-connectivity network over the core habitat it links. Faint green blocks are the core habitat patches. Links between cores are drawn as schematic lines colored by cost — green links are cheap and strong (such as the south Bay connections), red links are costly and weak. The lines show which cores connect and at what cost, not exact routes. The five costliest links are also shown as red swaths. The red swaths are evidence of disconnection."
 
 library(sf)
 library(leaflet)
@@ -385,7 +353,7 @@ net <- st_read("../data/processed/lcp_puma_network_3310.gpkg", quiet = TRUE) |>
 
 # Weak-link swaths — the honest band form for the fragile links (only these 5 were
 # swathed by the analysis; the other 33 edges have no swath, so they stay as
-# schematic lines). Decision 38: no labelled SC->Diablo chain.
+# schematic lines). Decision 38: no labeled SC->Diablo chain.
 ws <- st_read("../data/processed/lcp_puma_network_weaklinks_swath_3310.gpkg",
               quiet = TRUE) |>
   st_transform(4326)
@@ -414,7 +382,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     color = "#5a7d5a", weight = 0.4, opacity = 0.4,
     label = ~sprintf("Core habitat patch %s (%.0f km²)", patch_id, area_km2)
   ) |>
-  # all 38 links as schematic cost-coloured lines (topology, not precise routes)
+  # all 38 links as schematic cost-colored lines (topology, not precise routes)
   addPolylines(
     data = net,
     color = ~pal(cost_distance), weight = ~wt, opacity = 0.85,
@@ -488,16 +456,12 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
 
 ## Limitations
 
-These corridors are hypotheses about movement drawn from a landscape-cost model,
-not tracks from collared animals. Shifting the model's weights within a plausible
-range moves the corridor by up to about 1.5 km, so the routes are stable in
-location but not exact to the metre. They are the best structural estimate of where
-connectivity runs — a well-founded hypothesis, and the right basis for asking where
-to look and where to protect.
+These corridors come from a landscape model. They are
+hypotheses about movement. When the model weights were changed by 10%, the least-cost
+path moved by 1.3 km on average and 3.2 km at most, but the wider corridor stayed almost
+the same. The corridors show where to look and where protection may help, but they do not show exact routes.
 
-Every puma layer here is shown as generalised geometry — bands and routes. That is 
-deliberate and required: precise puma locations are a poaching and
-disturbance risk, so the project never publishes them. Nothing in this section is
-fine enough to reverse-engineer a den, a kill site, or a camera. The corridors are
-about where an animal *could* move, at the scale of the landscape, not about where
-any individual animal *is*.
+Every puma layer here is generalized to bands and routes. Precise puma locations can
+lead to poaching and disturbance, so the project never publishes them. No layer in this
+section is detailed enough to locate a den, a kill site, or a camera. The corridors show
+where an animal *could* move.

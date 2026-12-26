@@ -3,40 +3,34 @@ title: "The Roads"
 subtitle: "Question 4 — Collision risk"
 ---
 
-The question this section was meant to answer is where pumas are killed by
-vehicles. That question cannot be answered here yet, because the data that would
-answer it are not in hand. So this section does two things instead: it states
-what is missing, and it presents the best interim proxy — where the corridor and 
-dangerous roads coincide.
+This section was planned to show where vehicles kill pumas. The data for that question is
+not available yet. So this section explains what is missing, and then shows a
+temporary substitute: the places where busy roads cross the puma corridor.
 
-## What is missing?
+## Missing Data
 
-Direct roadkill records for the Bay Area are held in the California Roadkill
-Observation System (CROS), maintained by the UC Davis Road Ecology Center. A data
-request has been made with data pending. The project does not scrape or reconstruct those records —
-they are used with authorisation. Until the data has been shared, there is **no
-published mortality-point layer in this project**. When the CROS records are available, 
-they will overlay the risk surface below as a validation layer — confirming or correcting where the proxy points.
+Roadkill records for the Bay Area are held in the California Roadkill Observation System
+(CROS), which the UC Davis Road Ecology Center maintains. A data request has been made,
+and the project will use the records only with authorization. Until then, there is **no
+published mortality-point layer in this project**. When the records are available, they
+will be used to check the risk map below.
 
-## The interim proxy — where traffic meets the corridor
+## Interim Proxy
 
-What the analysis *can* say comes from combining two things: how
-busy each road is (traffic volume, from the crossing analysis in the connectivity
-section) and whether that road sits inside the **core** corridor, where a puma is
-most likely to actually move. Collision risk is highest where both are true.
+The proxy combines two facts about each road crossing: how much traffic it has, and
+whether it is inside the **core** corridor, where a puma is most likely to move. Collision
+risk is expected to be highest where both are true.
 
-The connectivity section ranked road
-crossings by traffic, and several busy roads appeared near the top. But most of
-those busy roads clip the corridor at its permeable edges, not through its core.
-When the core-corridor filter is applied, the risk narrows sharply.
+Most of the busy roads with measured traffic cross the corridor outside its core. When
+only the core corridor is used, few busy crossings remain.
 
 ```{r}
 #| label: fig-puma-risk
-#| fig-alt: "Zoomed south-Bay map of road crossings, those inside the core corridor coloured blue to magenta by traffic and those outside greyed, with US-101 at Coyote Valley standing out as high-traffic inside the corridor."
+#| fig-alt: "Zoomed south-Bay map of road crossings, those inside the core corridor colored blue to magenta by traffic and those outside grayed, with US-101 at Coyote Valley standing out as high-traffic inside the corridor."
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Collision-risk proxy: road crossings where traffic and the core corridor coincide. Crossings inside the core corridor are coloured by traffic volume (blue for quiet to magenta for busy); crossings outside the core are greyed — they are barriers, but not where a puma is most likely to cross. US-101 at Coyote Valley is the one crossing that is both high-traffic and inside the core corridor, which makes it the clear top collision risk."
+#| fig-cap: "Collision-risk proxy: road crossings where traffic and the core corridor coincide. Crossings inside the core corridor are colored by traffic volume (blue for quiet to magenta for busy); crossings outside the core are grayed. US-101 at Coyote Valley is the only crossing with high measured traffic inside the core corridor. Some other crossings in the core have estimated traffic, which is less certain."
 
 library(sf)
 library(leaflet)
@@ -46,7 +40,7 @@ cr <- st_read("../data/processed/lcp_puma_scmtns_to_diablo_crossings_3310.gpkg",
               quiet = TRUE) |>
   st_transform(4326)
 
-# In-core crossings carry the risk story; out-of-core are context (greyed).
+# In-core crossings carry the risk story; out-of-core are context (grayed).
 cr$core <- cr$in_core == 1 | cr$in_core == TRUE
 in_core  <- cr[cr$core, ]
 out_core <- cr[!cr$core, ]
@@ -66,7 +60,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     attribution = "Tiles &copy; Esri"
   ) |>
-  # road overlay: grey roads + labels on the neutral base, no relief/colour
+  # road overlay: gray roads + labels on the neutral base, no relief/color
   addTiles(
     urlTemplate = "https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
     attribution = "Roads &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
@@ -78,14 +72,14 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
     color = "#7d3f16", weight = 0.8, opacity = 0.4,
     label = "Core corridor (risk measured against this zone)"
   ) |>
-  # out-of-core crossings — greyed context, thin
+  # out-of-core crossings — grayed context, thin
   addPolylines(
     data = out_core,
     color = "#9aa0a6", weight = 1.5, opacity = 0.6,
     label = ~sprintf("%s — %s AADT — outside core (barrier, lower crossing risk)",
                      road_label, format(round(aadt), big.mark = ","))
   ) |>
-  # in-core crossings — the risk-relevant ones, coloured by traffic
+  # in-core crossings — the risk-relevant ones, colored by traffic
   addPolylines(
     data = in_core,
     color = ~pal(aadt), weight = ~wt, opacity = 0.95,
@@ -108,7 +102,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
          <div style='display:flex;align-items:center;gap:7px;'>
            <span style='width:20px;border-top:2.5px solid #9aa0a6;display:inline-block;'></span>outside core (context)</div>
          <div style='margin-top:5px;color:#5a6070;font-size:11px;'>
-           Coloured = busy road inside the core corridor = higher risk. Proxy, not mortality counts. No puma locations shown.</div>
+           Colored = busy road inside the core corridor = higher risk. Proxy, not mortality counts. No puma locations shown.</div>
        </div>"
     )
   ) |>
@@ -147,33 +141,28 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ")
 ```
 
-The map makes the filter visible. Most of the busy roads the corridor crosses are
-grey, because they clip the corridor outside its core. What is coloured — busy
-*and* in the core — is dominated by one road: **US-101 at Coyote Valley.** It is
-the single crossing that is both high-traffic and inside the core corridor, and so
-it is the clear top collision-risk location, not merely the top barrier.
+Most of the busy roads with measured traffic are gray, because they cross the corridor
+outside its core. **US-101 at Coyote Valley** is the only crossing with high measured
+traffic inside the core. It is the top collision-risk location in this proxy.
 
-## The risk ranking
+## Risk Ranking
 
-Ranking the crossings by the two factors together — traffic volume and
-core-corridor membership — puts US-101 alone at the top. The next-busiest roads
-fall away because they sit outside the core; the other in-core roads are quiet.
+The table shows examples of crossings with measured traffic, ranked with the other
+crossings by traffic and data confidence.
 
 | Road | Traffic (AADT) | In core corridor | Barrier rank |
 |------|---------------:|:----------------:|:------------:|
 | US-101 (Coyote Valley) | 142,000 | Yes | 1 |
-| Santa Cruz Highway | 64,900 | No | 8 |
-| Route 17 | 60,200 | No | 28 |
-| Big Basin Way | 7,200 | Yes | 62 |
-| Summit Road | 1,050 | Yes | 69 |
+| Route 17 (Santa Cruz Highway) | 64,900 | No | 8 |
+| Big Basin Way | 4,650 | Yes | 65 |
+| Summit Road | 1,050 | Yes | 70 |
 
-: Top road crossings by traffic and core-corridor overlap. Only US-101 is both
-high-traffic and in-core — the combination that defines collision risk. Traffic
-values are directly measured; see the connectivity section for the full
-confidence-tiered ranking. {.striped}
+: Example road crossings with measured traffic. The rank is out of 290 crossings. {.striped}
 
-The result: **one road
-carries most of the corridor's collision risk.** Santa Cruz Highway and Route 17
-are busy, but the corridor crosses them at its edges, not its core. Big Basin Way
-and Summit Road are in the core, but they are quiet mountain roads. US-101 is the
-only place where heavy traffic and the core corridor meet.
+Route 17 is busy, but it crosses the corridor outside its core.
+Big Basin Way and Summit Road cross the core, but they have little traffic.
+
+Some other roads in the core have high estimated traffic: Santa Teresa Boulevard
+(111,000), Skyline Boulevard (about 32,000), and Monterey Road (20,000). These numbers are
+not measured at the crossing, so they are less certain. The Santa Teresa Boulevard number
+in particular needs a check before it is used.

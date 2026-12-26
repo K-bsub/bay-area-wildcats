@@ -1,68 +1,56 @@
 ---
-title: "The Protected-Land"
+title: "Protected Land"
 subtitle: "Question 1 — Landscape"
 ---
 
-How much protected open space is there in the ten-county Bay Area, how is it held,
+How much protected open space is there in the ten-county Bay Area, how is it managed,
 and how does it break apart when you look at it the way a wide-ranging carnivore
-would — as a set of patches large enough to hold a home range, or not?
+would — as a set of patches large enough to anchor a home range, or not?
 
 ![Fog in the foothills of the Santa Cruz Mountains — one of the two large habitat blocks in the connectivity analysis. Photo: Agne27, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fog_in_the_foothills_of_the_Santa_Cruz_Mountain_AVA_near_Ridge.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Illustrative only — not a study record.](media/images/openspace_bayarea.jpg){fig-alt="Fog settling over forested and vineyard-covered foothills" width="85%"}
 
-## Two kinds of protection
+## Forms of Protected Land
 
-Protected land here comes in two forms, and the difference matters for a puma.
+Protected land here comes in two forms.
 Fee land is owned outright for conservation: the parks, watershed lands, and
 open-space preserves that most people picture. Easement land is private
-ground — often working ranchland — where the owner has sold or donated the right
+land — often working ranchland — where the owner has sold or donated the right
 to develop it, so it stays open. To a puma crossing it, an easement grazing
-parcel next to a fee preserve is one continuous piece of habitat. Tenure is a
-legal distinction, not an ecological one.
+parcel next to a fee preserve is one continuous piece of habitat. 
 
-The project keeps both. The connectivity track uses a union of the two sources:
+The project uses both. The connectivity track uses a union of the two sources:
 CPAD fee land and CCED conservation easements, merged into one protected-land
-layer, with fee taking precedence wherever the two map the same ground so no area
-is counted twice.
+layer, with fee taking precedence wherever the two overlap the same area.
 
-## How much, and how much is new
+## Protected Land Area
 
-The union holds **5,996.5 km²** of protected land across the ten counties. Fee
+The union of the two holds **5,996.5 km²** of protected land across the ten counties. Fee
 land accounts for **4,720.8 km²** of that, spread over 1,129 CPAD units. The
-easements add **1,275.7 km²** of genuinely new protected ground — a roughly 27%
-increase over the fee footprint alone — after removing 498.2 km² where easements
-overlapped land already protected in fee.
+easements add **1,275.7 km²** of new protected land — a roughly 27%
+increase over the fee footprint — after removing 498.2 km² of overlapped areas.
 
-Conservation easements are not a
-rounding error on the map of Bay Area protected land. More than a quarter of the
+About a fifth of the
 connectivity land — much of it working ranchland along the inner Coast Ranges —
 exists only because of easements. Leave them out and the protected-land picture
 looks substantially more fragmented than it is.
 
-One limit on this comes with the easement data. Where the easement layer has no
-record, that does not mean the land is unprotected — only that no easement is
-mapped there. The union labels tenure where the data exists; it does not fill
-gaps. Read the easement totals as a floor, not a full accounting.
+Note: Not every easement is recorded in the data. Land with no mapped easement is not necessarily 
+unprotected, and the actual easement area is probably larger than the total shown here.
 
-## From protected land to habitat patches
+## Habitat Patches
 
-A wide-ranging carnivore does not experience protected land as a legal inventory.
-It experiences it as patches — connected pieces of open ground it can settle in
-or move through. So the next step dissolves the union: fee and easement melt
-together wherever they touch, and the result is cut into distinct patches by
-physical contiguity, not by ownership.
+A wide-ranging carnivore experiences protected land as patches — connected pieces of open ground it can settle in
+or move through. So the next step dissolves the union: fee and easement land merge wherever they touch, and each connected piece becomes one patch.
 
 Most of those patches are small. The patch-area distribution is a smooth size
 continuum, from thousands of tiny fragments up to a handful of very large blocks,
-with no natural break to filter on. A break would let the data choose the threshold;
-there isn't one, so the threshold comes from the animal instead.
+with no natural break to filter on. The cutoff was instead chosen based on typical puma home ranges.
 
-A puma home range spans tens to hundreds of square kilometres. A protected patch
-smaller than about 5 km² cannot hold a meaningful fraction of even one such range,
-so it works as a stepping-stone at most, not as a place a resident animal lives.
-Setting that 5 km² floor 
-leaves **164 core patches** large enough to anchor a home range. The floor still
-retains 82.5% of all protected area, because the area that gets dropped sits in
-thousands of tiny fragments that together hold very little ground.
+A puma home range spans tens to hundreds of square kilometers. A protected patch
+smaller than about 5 km² cannot hold a meaningful part of a puma home range.
+It can only be a stepping-stone between larger patches.
+Setting that 5 km² cutoff leaves **164 core patches** large enough to anchor a home range. Together, these patches
+hold 82.5% of all protected area.
 
 The map below shows the whole dataset in three layers: the fee-owned CPAD land and
 the CCED easements underneath (each toggleable), and the 164 core patches drawn
@@ -76,7 +64,7 @@ ranchland — exists only because of easements.
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "The ten-county protected-land dataset in three layers. Fee-owned CPAD land (green) and CCED conservation easements (gold) form the protected base; toggle each with the control at top-right. The 164 core patches — protected blocks of at least 5 km², large enough to anchor a puma home range — are drawn in dark outline on top; hover any one for its name and area. The two named corridor endpoints (Santa Cruz Mountains, southern Diablo Range) are called out."
+#| fig-cap: "The ten-county protected-land dataset in three layers. Fee-owned CPAD land (green) and CCED conservation easements (gold) form the protected base; toggle each with the control at top-right. The 164 core patches — protected blocks of at least 5 km² — are drawn in dark outline on top; hover any one for its name and area. The two named corridor endpoints (Santa Cruz Mountains, southern Diablo Range) are called out."
 
 library(sf)
 library(leaflet)
@@ -161,7 +149,7 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   addPolygons(data = easement_wgs, fillColor = col_ease, fillOpacity = 0.5,
               stroke = TRUE, color = col_ease, weight = 0.3, opacity = 0.6,
               group = "Easement (CCED)") |>
-  # 164 core patches, prominent, one colour, hover labels
+  # 164 core patches, prominent, one color, hover labels
   addPolygons(data = core_wgs, fill = FALSE,
               color = col_core, weight = 1.4, opacity = 0.9,
               label = core_lab,
@@ -217,20 +205,26 @@ leaflet(options = leafletOptions(minZoom = 6, zoomSnap = 0.1)) |>
   ", fit_s, fit_w, fit_n, fit_e))
 ```
 
-Turn the easement layer off and the map opens up with gaps along the inner Coast
-Ranges — that missing ground is the 27% of the fabric that easements carry. Turn it
-back on and those gaps close. The two named cores, the Santa Cruz Mountains and the
+The two named cores, the Santa Cruz Mountains and the
 southern Diablo Range, are the endpoints the puma connectivity section links.
 
 ```{r}
 #| label: fig-floor-scan
+#| dev: ragg_png
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Patch count against the minimum-area floor. Each candidate floor is plotted with the number of patches that survive it; the amber point marks the chosen 5 km² floor, which keeps 164 patches and 82.5% of all protected area. The curve is a smooth continuum with no natural break, so the floor is set by the puma home-range scale rather than by a gap in the data."
-#| fig-alt: "A line chart on a log vertical axis showing the number of protected patches surviving each minimum-area floor from 0.01 to 10 square kilometres. The count falls smoothly from about 2,356 patches to 86 with no sharp break. The 5 square kilometre floor is marked with a point and label reading 164 patches, 82.5 percent area retained."
+#| fig-cap: "Patch count against the minimum-area cutoff. Each candidate cutoff is plotted with the number of patches that survive it; the amber point marks the chosen 5 km² cutoff, which keeps 164 patches and 82.5% of all protected area. The curve is a smooth continuum with no natural break, so the cutoff is set by the puma home-range scale."
+#| fig-alt: "A line chart with log scales on both axes showing the number of protected patches surviving each minimum-area cutoff from 0.01 to 10 square kilometers. The count falls smoothly from about 2,356 patches to 86 with no sharp break. The 5 square kilometer cutoff is marked with an amber point, at 164 patches."
 
 library(ggplot2)
+
+# Lexend Deca, to match the site font. The font files are in site/fonts/.
+systemfonts::register_font(
+  name  = "Lexend Deca Site",
+  plain = "fonts/LexendDeca-Regular.ttf",
+  bold  = "fonts/LexendDeca-Bold.ttf"
+)
 
 # Decision 32 floor scan (tbl_17) — inlined; no disk read, no geometry.
 floor_scan <- data.frame(
@@ -258,10 +252,10 @@ ggplot(floor_scan, aes(x = floor_km2, y = patches_kept)) +
     labels = scales::comma
   ) +
   labs(
-    x = "Minimum-patch-area floor (km², log scale)",
+    x = "Minimum-patch-area cutoff (km², log scale)",
     y = "Patches retained (log scale)"
   ) +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = 12, base_family = "Lexend Deca Site") +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major = element_line(color = "#edeae3"),
@@ -272,21 +266,20 @@ ggplot(floor_scan, aes(x = floor_km2, y = patches_kept)) +
 ```
 
 This plot shows how many patches
-survive each candidate threshold, and the 5 km² cut is not
-severe. Most of what the floor removes is thousands of tiny fragments; the
-protected area they hold barely moves the total.
+survive each candidate threshold, and the 5 km² cutoff is not
+severe. The cutoff removes about 3,500 patches, which together hold 17.5% of the protected area.
+Most of them are smaller than 1 km².
 
-This is the structural shape of the problem. Of nearly 4,000 protected patches,
+This is the structural shape of the problem. Of nearly 3,700 protected patches,
 only 164 are large enough to anchor a wide-ranging carnivore, and the habitat
 value concentrates in a small number of very large cores — the Santa Cruz
 Mountains block at 177 km², the southern Diablo Range at 500 km², and a short list
-of others. The rest of the protected fabric is stepping-stones and fragments
+of others. The rest of the protected land is stepping-stones and fragments
 between them.
 
-## What this section does not describe?
+## Connectivity
 
-This is a description of the protected land, built from protected-area boundaries
-alone. What it does not tell you is whether an animal can actually move between those 164
-cores. A patch being large is not the same as a patch being reachable. Two cores
-can sit a few kilometres apart on the map and be effectively cut off from each
-other by a freeway, a reservoir, or the developed bayshore.
+The map above does not show whether an animal can move between the 164 cores. 
+Two cores can sit a few kilometers apart on the map and be effectively cut 
+off from each other by a freeway, a reservoir, or the developed bayshore. 
+The [puma section](puma.qmd) looks at that question.
