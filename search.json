@@ -1,45 +1,66 @@
 [
   {
-    "objectID": "bobcat.html",
-    "href": "bobcat.html",
-    "title": "Bobcat Distribution",
+    "objectID": "roads.html",
+    "href": "roads.html",
+    "title": "The Roads",
     "section": "",
-    "text": "The bobcat (Lynx rufus) is a mid-sized wild cat, about twice the weight of a large house cat, with a short “bobbed” tail, tufted ears, and a spotted coat. It is the most common wild cat in North America and ranges across most of the continent. Bobcats are adaptable: they live in forest, chaparral, farmland, and the green edges of cities, and they hunt mostly rabbits and rodents. In the Bay Area, they use parks, watershed land, and suburban open space, where people often see and record them. More records can mean more bobcats, or only more people looking. The occupancy model helps to tell the two apart."
+    "text": "This section was planned to show where vehicles kill pumas. The data for that question is not available yet. So this section explains what is missing, and then shows a temporary substitute: the places where busy roads cross the puma corridor."
   },
   {
-    "objectID": "bobcat.html#occupancy",
-    "href": "bobcat.html#occupancy",
-    "title": "Bobcat Distribution",
-    "section": "Occupancy",
-    "text": "Occupancy\nAn occupancy model treats each open-space unit as a site visited repeatedly, models the chance of detecting a bobcat given that it is present, and from that estimates the chance the unit is occupied at all. The detection part accounts for differences in recording effort. The occupancy part then estimates where bobcats are.\nThe model is a single-species occupancy model that covers 845 open-space units. It was built in two steps: first the detection part, then the occupancy part, with the detection part kept the same. The landscape variables and the rule for choosing the best model were set before any results were seen, so the model was not chosen to fit a preferred result."
+    "objectID": "roads.html#missing-data",
+    "href": "roads.html#missing-data",
+    "title": "The Roads",
+    "section": "Missing Data",
+    "text": "Missing Data\nRoadkill records for the Bay Area are held in the California Roadkill Observation System (CROS), which the UC Davis Road Ecology Center maintains. A data request has been made, and the project will use the records only with authorization. Until then, there is no published mortality-point layer in this project. When the records are available, they will be used to check the risk map below."
   },
   {
-    "objectID": "bobcat.html#detection-and-effort",
-    "href": "bobcat.html#detection-and-effort",
-    "title": "Bobcat Distribution",
-    "section": "Detection and effort",
-    "text": "Detection and effort\nRecording effort is measured as the number of records of other mammals in each open-space unit each year. It has a strong effect: where people record more, the model is much more likely to detect a bobcat that is there. A model that includes effort fits the data far better than one that does not (AICc difference of 408).\nThis is why the project uses an occupancy model. A map of raw sightings can show high effort as if it were high bobcat numbers. The occupancy model corrects for effort, so its map is a better guide to where bobcats are."
+    "objectID": "roads.html#interim-proxy",
+    "href": "roads.html#interim-proxy",
+    "title": "The Roads",
+    "section": "Interim Proxy",
+    "text": "Interim Proxy\nThe proxy combines two facts about each road crossing: how much traffic it has, and whether it is inside the core corridor, where a puma is most likely to move. Collision risk is expected to be highest where both are true.\nMost of the busy roads with measured traffic cross the corridor outside its core. When only the core corridor is used, few busy crossings remain.\n\n\n\n\n\n\n\n\nFigure 1: Collision-risk proxy: road crossings where traffic and the core corridor coincide. Crossings inside the core corridor are colored by traffic volume (blue for quiet to magenta for busy); crossings outside the core are grayed. US-101 at Coyote Valley is the only crossing with high measured traffic inside the core corridor. Some other crossings in the core have estimated traffic, which is less certain.\n\n\n\n\nMost of the busy roads with measured traffic are gray, because they cross the corridor outside its core. US-101 at Coyote Valley is the only crossing with high measured traffic inside the core. It is the top collision-risk location in this proxy."
   },
   {
-    "objectID": "bobcat.html#landscape-variables",
-    "href": "bobcat.html#landscape-variables",
-    "title": "Bobcat Distribution",
-    "section": "Landscape Variables",
-    "text": "Landscape Variables\nAfter the model corrects for effort, three groups of landscape variables help explain where bobcats are: terrain, land cover, and human footprint. The best model uses all three. Terrain matters most: a model with only terrain is close to the best model (AICc difference of 4). Models with only human footprint or only land cover fit much worse (AICc differences of 42 and 52).\n\n\n\n\n\n\n\n\nFigure 1: Bobcat occupancy coefficients (logit scale, top model m_full), with 95% confidence intervals. Points right of the zero line increase the predicted chance a unit is occupied; points left lower it. Elevation is the strongest parameter (positive); human modification (gHM) is the clearest negative. Tree cover leans positive but its interval includes zero. Terrain aspect, slope, grass, and housing density do not separate from zero.\n\n\n\n\n\nElevation has the strongest effect, and it is positive. Predicted occupancy is higher in units at higher elevation. Human modification has a clear negative effect. Where the gHM index is higher, predicted occupancy is lower. Tree cover may have a positive effect, but its confidence interval just includes zero, so the result is not certain. Grass cover, slope, aspect, and housing density show no clear effect.\nThe housing data places homes outside protected land, so it measures housing around each unit.\n\nPredicted Occupancy\nThe map shows predicted occupancy for each open-space unit, corrected for recording effort. Use this map to see where bobcats are likely to be.\n\n\n\n\n\n\n\n\nFigure 2: Predicted bobcat occupancy (ψ) by open-space unit, from the model-averaged occupancy fit. Darker green is higher predicted occupancy. Gray units are not modeled — they have no recorded survey effort. The surface covers the 845 fitted units; the 284 gray units carry geometry only. Detection effort has been corrected for in this map.\n\n\n\n\nA map of raw sightings would be darkest where people record the most. The occupancy map is darkest where the landscape is more suitable: at higher elevation and with less human modification. Question 5 compares the two patterns."
+    "objectID": "roads.html#risk-ranking",
+    "href": "roads.html#risk-ranking",
+    "title": "The Roads",
+    "section": "Risk Ranking",
+    "text": "Risk Ranking\nThe table shows examples of crossings with measured traffic, ranked with the other crossings by traffic and data confidence.\n\nExample road crossings with measured traffic. The rank is out of 290 crossings.\n\n\nRoad\nTraffic (AADT)\nIn core corridor\nBarrier rank\n\n\n\n\nUS-101 (Coyote Valley)\n142,000\nYes\n1\n\n\nRoute 17 (Santa Cruz Highway)\n64,900\nNo\n8\n\n\nBig Basin Way\n4,650\nYes\n65\n\n\nSummit Road\n1,050\nYes\n70\n\n\n\nRoute 17 is busy, but it crosses the corridor outside its core. Big Basin Way and Summit Road cross the core, but they have little traffic.\nSome other roads in the core have high estimated traffic: Santa Teresa Boulevard (111,000), Skyline Boulevard (about 32,000), and Monterey Road (20,000). These numbers are not measured at the crossing, so they are less certain. The Santa Teresa Boulevard number in particular needs a check before it is used."
   },
   {
-    "objectID": "bobcat.html#kernel-density-and-hot-spots",
-    "href": "bobcat.html#kernel-density-and-hot-spots",
-    "title": "Bobcat Distribution",
-    "section": "Kernel Density and Hot Spots",
-    "text": "Kernel Density and Hot Spots\nThe next two maps describe the records.\nKernel density. This map shows where bobcat records are concentrated. The smoothing distance (bandwidth) was chosen by a pre-registered rule. A common automatic method gave only 37 m, which mostly shows where people record. The rule selected about 1,110 m. The map still reflects effort as well as bobcats, so it is not an estimate of abundance.\n\n\n\n\n\n\n\n\nFigure 3: Kernel-density surface of bobcat records (500 m, precise records only). Darker green is higher record density. The color palette follows a square-root stretch: density is heavily right-skewed, so a linear scale would show only a few peak cells and wash out the rest — the stretch makes the pattern visible but visually lifts the low values. Masked and out-of-study cells are transparent.\n\n\n\n\nHot spots. The Getis-Ord Gi* test finds units where record counts are significantly high or low compared with the study area, with neighboring units included. A hot spot can also come from high recording effort, so each one is compared with an effort map. It is marked TRUSTED if effort is not also high there, and EFFORT-SUSPECT if it is.\nAfter correction for multiple tests, only six of 1,129 units are hot spots, and 224 are cold spots. Four hot spots are trusted, and two are suspect. Bobcat records show few strong clusters.\n\n\n\n\n\n\n\n\nFigure 4: Getis-Ord Gi* hot spot and cold spot units for bobcat records, FDR-corrected. Red units are significant hot spots, purple units significant cold spots, faint gray not significant. Solid red is a TRUSTED hot spot; hollow red is a hot spot that coincides with a recording-effort hot spot and is flagged as EFFORT-SUSPECT. Only six units are hot (four trusted, two suspect) against 224 cold. All counts reflect recording effort as well as bobcat presence. Source: sfdep Gi* with the Q5 effort cross-read."
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Wild Cats at the Urban Edge",
+    "section": "",
+    "text": "Pumas and bobcats have lived in California for thousands of years. Both were hunted heavily after European settlement. California paid a bounty on pumas from 1907 to 1963, and more than 12,000 animals were killed under it. Bobcats were trapped for their fur. The state changed course in the 1960s and 1970s: the puma bounty ended in 1963, sport hunting of pumas stopped in 1972, and a 1990 ballot measure made the puma a specially protected species. Bobcat trapping for fur continued longer; California banned commercial bobcat trapping in 2015 and closed bobcat hunting in 2020. Today neither species is recovering from near-extinction. The conservation question in the Bay Area is different — how they keep moving and coexisting at the edge of a large city.\nThe two wild cats share the same ecosystem in the San Francisco Bay Area, and they present opposite analysis challenges. Bobcats are common and occurrence data are plentiful. Pumas are rare, wide-ranging, and their precise locations are a risk to publish. One landscape has two data situations that point in different directions. This project analyzes them separately."
   },
   {
-    "objectID": "bobcat.html#summary",
-    "href": "bobcat.html#summary",
-    "title": "Bobcat Distribution",
-    "section": "Summary",
-    "text": "Summary\nThe bobcat occupancy model corrects for recording effort, and its map is different from the map of raw record density. The puma corridors in the next section use landscape data, so recording effort does not affect them directly."
+    "objectID": "index.html#what-is-studied",
+    "href": "index.html#what-is-studied",
+    "title": "Wild Cats at the Urban Edge",
+    "section": "What is studied?",
+    "text": "What is studied?\nIdentifying Conservation Success Stories studied tiger recovery in select reserves in India. That study had a national census: five repeated survey rounds that made “population change over time” the question to ask.\nThe Bay Area has no equivalent for either species. There is one recent statewide abundance estimate for mountain lions and one for bobcats, but no repeated survey of the region.\nWhat the region does have is dense, well-kept open-source data on land protection, road mortality, and landscape structure. This project studies distribution and coexistence at the urban–wildland edge — where the animals are, how they move, and where their movement meets the roads."
+  },
+  {
+    "objectID": "index.html#study-area",
+    "href": "index.html#study-area",
+    "title": "Wild Cats at the Urban Edge",
+    "section": "Study Area",
+    "text": "Study Area\nThe study area is the ten-county San Francisco Bay Area: Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Santa Cruz, Solano, and Sonoma. Roughly eight million people live inside this frame, next to a patchwork of parks, watershed lands, ranch easements, and open-space preserves.\nPumas and bobcats persist here at the urban edge. The relevant questions are about movement, permeability, and coexistence."
+  },
+  {
+    "objectID": "index.html#two-species-two-analyses",
+    "href": "index.html#two-species-two-analyses",
+    "title": "Wild Cats at the Urban Edge",
+    "section": "Two species, two analyses",
+    "text": "Two species, two analyses\nThe two species are analyzed in parallel.\n\n\n\n\n\n\n\n\n\nPuma\nBobcat\n\n\n\n\nOccurrence records\nSparse\nAbundant\n\n\nLocation sensitivity\nHigh — coarsened on publish\nLow\n\n\nHome range\nVery large (100s of km²)\nSmall (typically &lt; 10 km²)\n\n\nPrimary story\nIsolation and connectivity\nOccupancy and distribution\n\n\nPrimary method\nLeast-cost paths and corridors\nOccupancy models, KDE, Gi*\n\n\n\nThe puma data has 1,028 precise, publicly shared occurrence points inside the study frame. That number is small for an animal that ranges over hundreds of square kilometers, so the puma work is built around connectivity: where the core habitat patches are, and how an animal could move between them. The precise points are never published — every puma map is generalized first.\nThe bobcat track is the opposite. Records are abundant, so the work is about distribution: which open-space units bobcats occupy, and which landscape characteristics best explain that pattern."
+  },
+  {
+    "objectID": "index.html#five-questions",
+    "href": "index.html#five-questions",
+    "title": "Wild Cats at the Urban Edge",
+    "section": "Five questions",
+    "text": "Five questions\nThe analysis is organized around five questions:\n\nLandscape. How is protected open space distributed across the ten counties, and how connected or fragmented is it from the view of a wide-ranging carnivore?\nBobcat. Where are bobcats present across open-space units, and which landscape characteristics best explain that pattern?\nPuma. Where are the likely movement corridors between core habitat patches, and where do those corridors cross major roads and high-traffic barriers?\nBoth. Where does wildlife–vehicle road mortality concentrate for each species, and does it coincide with modeled corridors and crossing points? Direct mortality records are pending, so puma corridor road crossings serve as the interim risk proxy.\nCross-cutting. How much of the apparent spatial pattern reflects true distribution, and how much reflects observer and detection effort?\n\nDetection effort shapes every descriptive layer in the project, and the analyses for the two species handle it in different ways: the bobcat occupancy model corrects for effort, while the puma corridors do not depend on it."
   },
   {
     "objectID": "puma.html",
@@ -84,6 +105,48 @@
     "text": "Limitations\nThese corridors come from a landscape model. They are hypotheses about movement. When the model weights were changed by 10%, the least-cost path moved by 1.3 km on average and 3.2 km at most, but the wider corridor stayed almost the same. The corridors show where to look and where protection may help, but they do not show exact routes.\nEvery puma layer here is generalized to bands and routes. Precise puma locations can lead to poaching and disturbance, so the project never publishes them. No layer in this section is detailed enough to locate a den, a kill site, or a camera. The corridors show where an animal could move."
   },
   {
+    "objectID": "bobcat.html",
+    "href": "bobcat.html",
+    "title": "Bobcat Distribution",
+    "section": "",
+    "text": "The bobcat (Lynx rufus) is a mid-sized wild cat, about twice the weight of a large house cat, with a short “bobbed” tail, tufted ears, and a spotted coat. It is the most common wild cat in North America and ranges across most of the continent. Bobcats are adaptable: they live in forest, chaparral, farmland, and the green edges of cities, and they hunt mostly rabbits and rodents. In the Bay Area, they use parks, watershed land, and suburban open space, where people often see and record them. More records can mean more bobcats, or only more people looking. The occupancy model helps to tell the two apart."
+  },
+  {
+    "objectID": "bobcat.html#occupancy",
+    "href": "bobcat.html#occupancy",
+    "title": "Bobcat Distribution",
+    "section": "Occupancy",
+    "text": "Occupancy\nAn occupancy model treats each open-space unit as a site visited repeatedly, models the chance of detecting a bobcat given that it is present, and from that estimates the chance the unit is occupied at all. The detection part accounts for differences in recording effort. The occupancy part then estimates where bobcats are.\nThe model is a single-species occupancy model that covers 845 open-space units. It was built in two steps: first the detection part, then the occupancy part, with the detection part kept the same. The landscape variables and the rule for choosing the best model were set before any results were seen, so the model was not chosen to fit a preferred result."
+  },
+  {
+    "objectID": "bobcat.html#detection-and-effort",
+    "href": "bobcat.html#detection-and-effort",
+    "title": "Bobcat Distribution",
+    "section": "Detection and effort",
+    "text": "Detection and effort\nRecording effort is measured as the number of records of other mammals in each open-space unit each year. It has a strong effect: where people record more, the model is much more likely to detect a bobcat that is there. A model that includes effort fits the data far better than one that does not (AICc difference of 408).\nThis is why the project uses an occupancy model. A map of raw sightings can show high effort as if it were high bobcat numbers. The occupancy model corrects for effort, so its map is a better guide to where bobcats are."
+  },
+  {
+    "objectID": "bobcat.html#landscape-variables",
+    "href": "bobcat.html#landscape-variables",
+    "title": "Bobcat Distribution",
+    "section": "Landscape Variables",
+    "text": "Landscape Variables\nAfter the model corrects for effort, three groups of landscape variables help explain where bobcats are: terrain, land cover, and human footprint. The best model uses all three. Terrain matters most: a model with only terrain is close to the best model (AICc difference of 4). Models with only human footprint or only land cover fit much worse (AICc differences of 42 and 52).\n\n\n\n\n\n\n\n\nFigure 1: Bobcat occupancy coefficients (logit scale, top model m_full), with 95% confidence intervals. Points right of the zero line increase the predicted chance a unit is occupied; points left lower it. Elevation is the strongest parameter (positive); human modification (gHM) is the clearest negative. Tree cover leans positive but its interval includes zero. Terrain aspect, slope, grass, and housing density do not separate from zero.\n\n\n\n\n\nElevation has the strongest effect, and it is positive. Predicted occupancy is higher in units at higher elevation. Human modification has a clear negative effect. Where the gHM index is higher, predicted occupancy is lower. Tree cover may have a positive effect, but its confidence interval just includes zero, so the result is not certain. Grass cover, slope, aspect, and housing density show no clear effect.\nThe housing data places homes outside protected land, so it measures housing around each unit.\n\nPredicted Occupancy\nThe map shows predicted occupancy for each open-space unit, corrected for recording effort. Use this map to see where bobcats are likely to be.\n\n\n\n\n\n\n\n\nFigure 2: Predicted bobcat occupancy (ψ) by open-space unit, from the model-averaged occupancy fit. Darker green is higher predicted occupancy. Gray units are not modeled — they have no recorded survey effort. The surface covers the 845 fitted units; the 284 gray units carry geometry only. Detection effort has been corrected for in this map.\n\n\n\n\nA map of raw sightings would be darkest where people record the most. The occupancy map is darkest where the landscape is more suitable: at higher elevation and with less human modification. Question 5 compares the two patterns."
+  },
+  {
+    "objectID": "bobcat.html#kernel-density-and-hot-spots",
+    "href": "bobcat.html#kernel-density-and-hot-spots",
+    "title": "Bobcat Distribution",
+    "section": "Kernel Density and Hot Spots",
+    "text": "Kernel Density and Hot Spots\nThe next two maps describe the records.\nKernel density. This map shows where bobcat records are concentrated. The smoothing distance (bandwidth) was chosen by a pre-registered rule. A common automatic method gave only 37 m, which mostly shows where people record. The rule selected about 1,110 m. The map still reflects effort as well as bobcats, so it is not an estimate of abundance.\n\n\n\n\n\n\n\n\nFigure 3: Kernel-density surface of bobcat records (500 m, precise records only). Darker green is higher record density. The color palette follows a square-root stretch: density is heavily right-skewed, so a linear scale would show only a few peak cells and wash out the rest — the stretch makes the pattern visible but visually lifts the low values. Masked and out-of-study cells are transparent.\n\n\n\n\nHot spots. The Getis-Ord Gi* test finds units where record counts are significantly high or low compared with the study area, with neighboring units included. A hot spot can also come from high recording effort, so each one is compared with an effort map. It is marked TRUSTED if effort is not also high there, and EFFORT-SUSPECT if it is.\nAfter correction for multiple tests, only six of 1,129 units are hot spots, and 224 are cold spots. Four hot spots are trusted, and two are suspect. Bobcat records show few strong clusters.\n\n\n\n\n\n\n\n\nFigure 4: Getis-Ord Gi* hot spot and cold spot units for bobcat records, FDR-corrected. Red units are significant hot spots, purple units significant cold spots, faint gray not significant. Solid red is a TRUSTED hot spot; hollow red is a hot spot that coincides with a recording-effort hot spot and is flagged as EFFORT-SUSPECT. Only six units are hot (four trusted, two suspect) against 224 cold. All counts reflect recording effort as well as bobcat presence. Source: sfdep Gi* with the Q5 effort cross-read."
+  },
+  {
+    "objectID": "bobcat.html#summary",
+    "href": "bobcat.html#summary",
+    "title": "Bobcat Distribution",
+    "section": "Summary",
+    "text": "Summary\nThe bobcat occupancy model corrects for recording effort, and its map is different from the map of raw record density. The puma corridors in the next section use landscape data, so recording effort does not affect them directly."
+  },
+  {
     "objectID": "limitations.html",
     "href": "limitations.html",
     "title": "Limitations",
@@ -119,6 +182,41 @@
     "text": "Open Questions\n\nRoad mortality is not known yet. Roadkill records are still pending, so the collision page uses a substitute: busy roads inside the core corridor.\nNo population trend is possible. There is no repeated regional census of either species. Recent statewide estimates exist for pumas and for bobcats, but each is one-time context.\n\n\nEvery limitation above is recorded in full, with its tests and figures, in docs/methodology.md."
   },
   {
+    "objectID": "landscape.html",
+    "href": "landscape.html",
+    "title": "Protected Land",
+    "section": "",
+    "text": "How much protected open space is there in the ten-county Bay Area, how is it managed, and how does it break apart when you look at it the way a wide-ranging carnivore would — as a set of patches large enough to anchor a home range, or not?"
+  },
+  {
+    "objectID": "landscape.html#forms-of-protected-land",
+    "href": "landscape.html#forms-of-protected-land",
+    "title": "Protected Land",
+    "section": "Forms of Protected Land",
+    "text": "Forms of Protected Land\nProtected land here comes in two forms. Fee land is owned outright for conservation: the parks, watershed lands, and open-space preserves that most people picture. Easement land is private land — often working ranchland — where the owner has sold or donated the right to develop it, so it stays open. To a puma crossing it, an easement grazing parcel next to a fee preserve is one continuous piece of habitat.\nThe project uses both. The connectivity track uses a union of the two sources: CPAD fee land and CCED conservation easements, merged into one protected-land layer, with fee taking precedence wherever the two overlap the same area."
+  },
+  {
+    "objectID": "landscape.html#protected-land-area",
+    "href": "landscape.html#protected-land-area",
+    "title": "Protected Land",
+    "section": "Protected Land Area",
+    "text": "Protected Land Area\nThe union of the two holds 5,996.5 km² of protected land across the ten counties. Fee land accounts for 4,720.8 km² of that, spread over 1,129 CPAD units. The easements add 1,275.7 km² of new protected land — a roughly 27% increase over the fee footprint — after removing 498.2 km² of overlapped areas.\nAbout a fifth of the connectivity land — much of it working ranchland along the inner Coast Ranges — exists only because of easements. Leave them out and the protected-land picture looks substantially more fragmented than it is.\nNote: Not every easement is recorded in the data. Land with no mapped easement is not necessarily unprotected, and the actual easement area is probably larger than the total shown here."
+  },
+  {
+    "objectID": "landscape.html#habitat-patches",
+    "href": "landscape.html#habitat-patches",
+    "title": "Protected Land",
+    "section": "Habitat Patches",
+    "text": "Habitat Patches\nA wide-ranging carnivore experiences protected land as patches — connected pieces of open ground it can settle in or move through. So the next step dissolves the union: fee and easement land merge wherever they touch, and each connected piece becomes one patch.\nMost of those patches are small. The patch-area distribution is a smooth size continuum, from thousands of tiny fragments up to a handful of very large blocks, with no natural break to filter on. The cutoff was instead chosen based on typical puma home ranges.\nA puma home range spans tens to hundreds of square kilometers. A protected patch smaller than about 5 km² cannot hold a meaningful part of a puma home range. It can only be a stepping-stone between larger patches. Setting that 5 km² cutoff leaves 164 core patches large enough to anchor a home range. Together, these patches hold 82.5% of all protected area.\nThe map below shows the whole dataset in three layers: the fee-owned CPAD land and the CCED easements underneath (each toggleable), and the 164 core patches drawn prominently on top. Hover any core patch for its name and area. Toggle the two tenure layers to see how much of the connectivity land — much of it inner-Coast-Range ranchland — exists only because of easements.\n\n\n\n\n\n\n\n\nFigure 1: The ten-county protected-land dataset in three layers. Fee-owned CPAD land (green) and CCED conservation easements (gold) form the protected base; toggle each with the control at top-right. The 164 core patches — protected blocks of at least 5 km² — are drawn in dark outline on top; hover any one for its name and area. The two named corridor endpoints (Santa Cruz Mountains, southern Diablo Range) are called out.\n\n\n\n\nThe two named cores, the Santa Cruz Mountains and the southern Diablo Range, are the endpoints the puma connectivity section links.\n\n\n\n\n\n\n\n\nFigure 2: Patch count against the minimum-area cutoff. Each candidate cutoff is plotted with the number of patches that survive it; the amber point marks the chosen 5 km² cutoff, which keeps 164 patches and 82.5% of all protected area. The curve is a smooth continuum with no natural break, so the cutoff is set by the puma home-range scale.\n\n\n\n\n\nThis plot shows how many patches survive each candidate threshold, and the 5 km² cutoff is not severe. The cutoff removes about 3,500 patches, which together hold 17.5% of the protected area. Most of them are smaller than 1 km².\nThis is the structural shape of the problem. Of nearly 3,700 protected patches, only 164 are large enough to anchor a wide-ranging carnivore, and the habitat value concentrates in a small number of very large cores — the Santa Cruz Mountains block at 177 km², the southern Diablo Range at 500 km², and a short list of others. The rest of the protected land is stepping-stones and fragments between them."
+  },
+  {
+    "objectID": "landscape.html#connectivity",
+    "href": "landscape.html#connectivity",
+    "title": "Protected Land",
+    "section": "Connectivity",
+    "text": "Connectivity\nThe map above does not show whether an animal can move between the 164 cores. Two cores can sit a few kilometers apart on the map and be effectively cut off from each other by a freeway, a reservoir, or the developed bayshore. The puma section looks at that question."
+  },
+  {
     "objectID": "q5.html",
     "href": "q5.html",
     "title": "Recording Effort",
@@ -152,34 +250,6 @@
     "title": "Recording Effort",
     "section": "Puma Hot Spots",
     "text": "Puma Hot Spots\nA hot spot map marks open-space units where record counts are significantly high compared with the study area, with neighboring units included. A hot spot can come from more pumas or from more recording effort:\n\nTrusted — a record hot spot that is not an effort hot spot. It is less likely to come from effort.\nSuspect — a record hot spot that is also an effort hot spot. It may only show where people looked.\n\nOn the map, trusted units are solid and suspect units have dashed outlines. For pumas, 25 of the 47 hot spots are suspect, compared with 2 of 6 for bobcats.\n\n\n\n\n\n\n\n\nFigure 2: Getis-Ord Gi* hot spot units for puma records, FDR-corrected. Solid red is a TRUSTED hot spot; hollow dashed red is a hot spot that also coincides with a recording-effort hot spot, flagged EFFORT-SUSPECT.\n\n\n\n\n\n\nAny hot spot with fewer than three precise records is drawn without a hover label.\n\n\n\n\n\n\nNoteSensitive-data note (puma)\n\n\n\nPrecise puma locations are withheld. iNaturalist does not automatically obscure mountain lions in California, so publishing precise records could expose real animals. The density surface on this page is published only at a 1 km grain, which is too coarse to show a precise location. No puma points, den sites, or kill sites appear anywhere on this site."
-  },
-  {
-    "objectID": "roads.html",
-    "href": "roads.html",
-    "title": "The Roads",
-    "section": "",
-    "text": "This section was planned to show where vehicles kill pumas. The data for that question is not available yet. So this section explains what is missing, and then shows a temporary substitute: the places where busy roads cross the puma corridor."
-  },
-  {
-    "objectID": "roads.html#missing-data",
-    "href": "roads.html#missing-data",
-    "title": "The Roads",
-    "section": "Missing Data",
-    "text": "Missing Data\nRoadkill records for the Bay Area are held in the California Roadkill Observation System (CROS), which the UC Davis Road Ecology Center maintains. A data request has been made, and the project will use the records only with authorization. Until then, there is no published mortality-point layer in this project. When the records are available, they will be used to check the risk map below."
-  },
-  {
-    "objectID": "roads.html#interim-proxy",
-    "href": "roads.html#interim-proxy",
-    "title": "The Roads",
-    "section": "Interim Proxy",
-    "text": "Interim Proxy\nThe proxy combines two facts about each road crossing: how much traffic it has, and whether it is inside the core corridor, where a puma is most likely to move. Collision risk is expected to be highest where both are true.\nMost of the busy roads with measured traffic cross the corridor outside its core. When only the core corridor is used, few busy crossings remain.\n\n\n\n\n\n\n\n\nFigure 1: Collision-risk proxy: road crossings where traffic and the core corridor coincide. Crossings inside the core corridor are colored by traffic volume (blue for quiet to magenta for busy); crossings outside the core are grayed. US-101 at Coyote Valley is the only crossing with high measured traffic inside the core corridor. Some other crossings in the core have estimated traffic, which is less certain.\n\n\n\n\nMost of the busy roads with measured traffic are gray, because they cross the corridor outside its core. US-101 at Coyote Valley is the only crossing with high measured traffic inside the core. It is the top collision-risk location in this proxy."
-  },
-  {
-    "objectID": "roads.html#risk-ranking",
-    "href": "roads.html#risk-ranking",
-    "title": "The Roads",
-    "section": "Risk Ranking",
-    "text": "Risk Ranking\nThe table shows examples of crossings with measured traffic, ranked with the other crossings by traffic and data confidence.\n\nExample road crossings with measured traffic. The rank is out of 290 crossings.\n\n\nRoad\nTraffic (AADT)\nIn core corridor\nBarrier rank\n\n\n\n\nUS-101 (Coyote Valley)\n142,000\nYes\n1\n\n\nRoute 17 (Santa Cruz Highway)\n64,900\nNo\n8\n\n\nBig Basin Way\n4,650\nYes\n65\n\n\nSummit Road\n1,050\nYes\n70\n\n\n\nRoute 17 is busy, but it crosses the corridor outside its core. Big Basin Way and Summit Road cross the core, but they have little traffic.\nSome other roads in the core have high estimated traffic: Santa Teresa Boulevard (111,000), Skyline Boulevard (about 32,000), and Monterey Road (20,000). These numbers are not measured at the crossing, so they are less certain. The Santa Teresa Boulevard number in particular needs a check before it is used."
   },
   {
     "objectID": "methods.html",
@@ -224,41 +294,6 @@
     "text": "Full Documentation\nEvery choice on this page — the bandwidth rule, the neighbor distance, the model sets, the resistance weights and their sources, and the sensitivity checks that tested them — is recorded as a numbered decision in docs/methodology.md, with the data sources in docs/data-sources.md and the layer schemas in docs/data-dictionary.md."
   },
   {
-    "objectID": "landscape.html",
-    "href": "landscape.html",
-    "title": "Protected Land",
-    "section": "",
-    "text": "How much protected open space is there in the ten-county Bay Area, how is it managed, and how does it break apart when you look at it the way a wide-ranging carnivore would — as a set of patches large enough to anchor a home range, or not?"
-  },
-  {
-    "objectID": "landscape.html#forms-of-protected-land",
-    "href": "landscape.html#forms-of-protected-land",
-    "title": "Protected Land",
-    "section": "Forms of Protected Land",
-    "text": "Forms of Protected Land\nProtected land here comes in two forms. Fee land is owned outright for conservation: the parks, watershed lands, and open-space preserves that most people picture. Easement land is private land — often working ranchland — where the owner has sold or donated the right to develop it, so it stays open. To a puma crossing it, an easement grazing parcel next to a fee preserve is one continuous piece of habitat.\nThe project uses both. The connectivity track uses a union of the two sources: CPAD fee land and CCED conservation easements, merged into one protected-land layer, with fee taking precedence wherever the two overlap the same area."
-  },
-  {
-    "objectID": "landscape.html#protected-land-area",
-    "href": "landscape.html#protected-land-area",
-    "title": "Protected Land",
-    "section": "Protected Land Area",
-    "text": "Protected Land Area\nThe union of the two holds 5,996.5 km² of protected land across the ten counties. Fee land accounts for 4,720.8 km² of that, spread over 1,129 CPAD units. The easements add 1,275.7 km² of new protected land — a roughly 27% increase over the fee footprint — after removing 498.2 km² of overlapped areas.\nAbout a fifth of the connectivity land — much of it working ranchland along the inner Coast Ranges — exists only because of easements. Leave them out and the protected-land picture looks substantially more fragmented than it is.\nNote: Not every easement is recorded in the data. Land with no mapped easement is not necessarily unprotected, and the actual easement area is probably larger than the total shown here."
-  },
-  {
-    "objectID": "landscape.html#habitat-patches",
-    "href": "landscape.html#habitat-patches",
-    "title": "Protected Land",
-    "section": "Habitat Patches",
-    "text": "Habitat Patches\nA wide-ranging carnivore experiences protected land as patches — connected pieces of open ground it can settle in or move through. So the next step dissolves the union: fee and easement land merge wherever they touch, and each connected piece becomes one patch.\nMost of those patches are small. The patch-area distribution is a smooth size continuum, from thousands of tiny fragments up to a handful of very large blocks, with no natural break to filter on. The cutoff was instead chosen based on typical puma home ranges.\nA puma home range spans tens to hundreds of square kilometers. A protected patch smaller than about 5 km² cannot hold a meaningful part of a puma home range. It can only be a stepping-stone between larger patches. Setting that 5 km² cutoff leaves 164 core patches large enough to anchor a home range. Together, these patches hold 82.5% of all protected area.\nThe map below shows the whole dataset in three layers: the fee-owned CPAD land and the CCED easements underneath (each toggleable), and the 164 core patches drawn prominently on top. Hover any core patch for its name and area. Toggle the two tenure layers to see how much of the connectivity land — much of it inner-Coast-Range ranchland — exists only because of easements.\n\n\n\n\n\n\n\n\nFigure 1: The ten-county protected-land dataset in three layers. Fee-owned CPAD land (green) and CCED conservation easements (gold) form the protected base; toggle each with the control at top-right. The 164 core patches — protected blocks of at least 5 km² — are drawn in dark outline on top; hover any one for its name and area. The two named corridor endpoints (Santa Cruz Mountains, southern Diablo Range) are called out.\n\n\n\n\nThe two named cores, the Santa Cruz Mountains and the southern Diablo Range, are the endpoints the puma connectivity section links.\n\n\n\n\n\n\n\n\nFigure 2: Patch count against the minimum-area cutoff. Each candidate cutoff is plotted with the number of patches that survive it; the amber point marks the chosen 5 km² cutoff, which keeps 164 patches and 82.5% of all protected area. The curve is a smooth continuum with no natural break, so the cutoff is set by the puma home-range scale.\n\n\n\n\n\nThis plot shows how many patches survive each candidate threshold, and the 5 km² cutoff is not severe. The cutoff removes about 3,500 patches, which together hold 17.5% of the protected area. Most of them are smaller than 1 km².\nThis is the structural shape of the problem. Of nearly 3,700 protected patches, only 164 are large enough to anchor a wide-ranging carnivore, and the habitat value concentrates in a small number of very large cores — the Santa Cruz Mountains block at 177 km², the southern Diablo Range at 500 km², and a short list of others. The rest of the protected land is stepping-stones and fragments between them."
-  },
-  {
-    "objectID": "landscape.html#connectivity",
-    "href": "landscape.html#connectivity",
-    "title": "Protected Land",
-    "section": "Connectivity",
-    "text": "Connectivity\nThe map above does not show whether an animal can move between the 164 cores. Two cores can sit a few kilometers apart on the map and be effectively cut off from each other by a freeway, a reservoir, or the developed bayshore. The puma section looks at that question."
-  },
-  {
     "objectID": "data.html",
     "href": "data.html",
     "title": "Data & references",
@@ -299,40 +334,5 @@
     "title": "Data & references",
     "section": "Sensitive Data",
     "text": "Sensitive Data\n\n\n\n\n\n\nImportantNo precise puma locations are published\n\n\n\niNaturalist does not obscure mountain lions in California, so this project holds precise puma records that could expose real animals if published as points. Published puma outputs are therefore always generalized — continuous surfaces at a 1 km grain, or summaries at the open-space-unit level. Bobcat data, lower-sensitivity, is published at finer resolution but reviewed under the same process. The full policy is in docs/sensitive-data-policy.md.\n\n\nThe complete data provenance, including every version, access date, DOI, and known issues, is in docs/data-sources.md; the full literature bibliography is in docs/references.md."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Wild Cats at the Urban Edge",
-    "section": "",
-    "text": "Pumas and bobcats have lived in California for thousands of years. Both were hunted heavily after European settlement. California paid a bounty on pumas from 1907 to 1963, and more than 12,000 animals were killed under it. Bobcats were trapped for their fur. The state changed course in the 1960s and 1970s: the puma bounty ended in 1963, sport hunting of pumas stopped in 1972, and a 1990 ballot measure made the puma a specially protected species. Bobcat trapping for fur continued longer; California banned commercial bobcat trapping in 2015 and closed bobcat hunting in 2020. Today neither species is recovering from near-extinction. The conservation question in the Bay Area is different — how they keep moving and coexisting at the edge of a large city.\nThe two wild cats share the same ecosystem in the San Francisco Bay Area, and they present opposite analysis challenges. Bobcats are common and occurrence data are plentiful. Pumas are rare, wide-ranging, and their precise locations are a risk to publish. One landscape has two data situations that point in different directions. This project analyzes them separately."
-  },
-  {
-    "objectID": "index.html#what-is-studied",
-    "href": "index.html#what-is-studied",
-    "title": "Wild Cats at the Urban Edge",
-    "section": "What is studied?",
-    "text": "What is studied?\nIdentifying Conservation Success Stories studied tiger recovery in select reserves in India. That study had a national census: five repeated survey rounds that made “population change over time” the question to ask.\nThe Bay Area has no equivalent for either species. There is one recent statewide abundance estimate for mountain lions and one for bobcats, but no repeated survey of the region.\nWhat the region does have is dense, well-kept open-source data on land protection, road mortality, and landscape structure. This project studies distribution and coexistence at the urban–wildland edge — where the animals are, how they move, and where their movement meets the roads."
-  },
-  {
-    "objectID": "index.html#study-area",
-    "href": "index.html#study-area",
-    "title": "Wild Cats at the Urban Edge",
-    "section": "Study Area",
-    "text": "Study Area\nThe study area is the ten-county San Francisco Bay Area: Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Santa Cruz, Solano, and Sonoma. Roughly eight million people live inside this frame, next to a patchwork of parks, watershed lands, ranch easements, and open-space preserves.\nPumas and bobcats persist here at the urban edge. The relevant questions are about movement, permeability, and coexistence."
-  },
-  {
-    "objectID": "index.html#two-species-two-analyses",
-    "href": "index.html#two-species-two-analyses",
-    "title": "Wild Cats at the Urban Edge",
-    "section": "Two species, two analyses",
-    "text": "Two species, two analyses\nThe two species are analyzed in parallel.\n\n\n\n\n\n\n\n\n\nPuma\nBobcat\n\n\n\n\nOccurrence records\nSparse\nAbundant\n\n\nLocation sensitivity\nHigh — coarsened on publish\nLow\n\n\nHome range\nVery large (100s of km²)\nSmall (typically &lt; 10 km²)\n\n\nPrimary story\nIsolation and connectivity\nOccupancy and distribution\n\n\nPrimary method\nLeast-cost paths and corridors\nOccupancy models, KDE, Gi*\n\n\n\nThe puma data has 1,028 precise, publicly shared occurrence points inside the study frame. That number is small for an animal that ranges over hundreds of square kilometers, so the puma work is built around connectivity: where the core habitat patches are, and how an animal could move between them. The precise points are never published — every puma map is generalized first.\nThe bobcat track is the opposite. Records are abundant, so the work is about distribution: which open-space units bobcats occupy, and which landscape characteristics best explain that pattern."
-  },
-  {
-    "objectID": "index.html#five-questions",
-    "href": "index.html#five-questions",
-    "title": "Wild Cats at the Urban Edge",
-    "section": "Five questions",
-    "text": "Five questions\nThe analysis is organized around five questions:\n\nLandscape. How is protected open space distributed across the ten counties, and how connected or fragmented is it from the view of a wide-ranging carnivore?\nBobcat. Where are bobcats present across open-space units, and which landscape characteristics best explain that pattern?\nPuma. Where are the likely movement corridors between core habitat patches, and where do those corridors cross major roads and high-traffic barriers?\nBoth. Where does wildlife–vehicle road mortality concentrate for each species, and does it coincide with modeled corridors and crossing points? Direct mortality records are pending, so puma corridor road crossings serve as the interim risk proxy.\nCross-cutting. How much of the apparent spatial pattern reflects true distribution, and how much reflects observer and detection effort?\n\nDetection effort shapes every descriptive layer in the project, and the analyses for the two species handle it in different ways: the bobcat occupancy model corrects for effort, while the puma corridors do not depend on it."
   }
 ]
