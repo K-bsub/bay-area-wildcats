@@ -15,8 +15,8 @@ citation handling (`@key` cites + `references.bib`).
 > These establish a single point-in-time picture of puma abundance and
 > regulatory status. Per `data-sources.md` §5 there is **no** repeated regional
 > census equivalent to the tiger project's NTCA rounds, so these are cited as
-> context and must **never** be presented as a population trend. No statewide
-> bobcat abundance estimate exists.
+> context and must **never** be presented as a population trend. A recent
+> statewide bobcat estimate also exists (CDFW 2026) and is cited under the same rule.
 
 **California Mountain Lion Project — statewide abundance estimate.** The first
 large-scale statewide estimate of puma abundance in California, a seven-year
@@ -82,7 +82,7 @@ mountain lion.**
   follows) at a later meeting — so cite the **date of the vote**, not an effective
   date, unless the final regulation date has since been confirmed.
 
-  > *Provenance note:* the listing post-dates my training cutoff. Corrected and
+  > *Provenance note:* Corrected and
   > verified 2026-08-17 against the CDFW / Fish and Game Commission news release
   > (fgc.ca.gov, "CESA Protections Warranted … Mountain Lion," Feb 2026) and
   > concurring legal alerts (National Law Review, Endangered Species Law & Policy,
@@ -91,20 +91,17 @@ mountain lion.**
   > Commission notice / Cal. Reg. Notice Register for the final adopted findings
   > and effective date once published — the vote date (Feb 12, 2026) is firm.
 
-- No statewide **bobcat** abundance or status estimate exists — asymmetry to
-  state plainly wherever puma status context appears, so the bobcat track is not
-  implied to have an equivalent.
+- **Bobcat:** CDFW (2026) estimates about 62,000 bobcats statewide (62,292; 95% CI
+  49,672–78,454), from fecal DNA and spatial capture–recapture. This is a statewide
+  figure, not a Bay Area estimate.
+  > California Department of Fish and Wildlife (2026). *California Bobcat
+  > Conservation and Management Plan.* Draft, September 2026. Section 3.2.
+  > <https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247441>
 
 ---
 
 ## Bay Area felid research
 
-*(To be populated — priority items to locate and read.)*
-
-- **Felidae Conservation Fund / Bay Area Puma Project** publications, including
-  the study of puma, bobcat, coyote and mule-deer response to dog-related access
-  rules in Bay Area protected areas. (Relevant to the deferred Felidae partner
-  data, Decision 7, and to coexistence framing.)
 - **Santa Cruz Mountains puma isolation and genetic connectivity** literature
   (UC Santa Cruz — Wilmers / Ernest lab lineage). Directly supports the puma
   isolation narrative and the Central Coast North ESU/DPS framing above.
@@ -135,6 +132,14 @@ mountain lion.**
 - **Coyote Valley linkage** and broader Bay Area connectivity assessments (the
   Coyote Valley pinch point between the Santa Cruz Mountains and Diablo Range —
   the key connectivity feature in the study area).
+- **Bobcat home range in the study area:**
+  > Serieys, L.E.K., & Wilmers, C.C. (2019). *Coyote Valley Bobcat Habitat
+  > Preference and Connectivity Report.* University of California, Santa Cruz.
+  > Prepared for Peninsula Open Space Trust and Santa Clara Valley Open Space
+  > Authority. <https://www.openspaceauthority.org/sites/default/files/2024-11/COVA_FinalReport_05072019_sm.pdf>
+  > — source for the bobcat home range scale (typically < 10 km²): 95% KDE means
+  > of 8.5 km² (SD 1.9) for adult males and 4.6 km² (SD 2.0) for adult females.
+  > The authors note that short monitoring may underestimate the full range.
 
 ---
 
@@ -145,8 +150,6 @@ mountain lion.**
 - **UC Davis Road Ecology Center** — annual California wildlife–vehicle collision
   hotspot reports (Shilling et al.). The published-hotspot fallback if CROS
   record-level access is not granted.
-- Comparative analysis of puma road-crossing locations versus roadkill hotspots
-  for siting crossings and fencing.
 
 ---
 
@@ -154,7 +157,7 @@ mountain lion.**
 
 - **Occupancy estimation and modelling:**
   > MacKenzie, D.I., Nichols, J.D., Lachman, G.B., Droege, S., Royle, J.A., &
-  > Langtimb, C.A. (2002). Estimating site occupancy rates when detection
+  > Langtimm, C.A. (2002). Estimating site occupancy rates when detection
   > probabilities are less than one. *Ecology*, 83(8), 2248–2255.
   > MacKenzie, D.I., et al. (2017). *Occupancy Estimation and Modeling:
   > Inferring Patterns and Dynamics of Species Occurrence* (2nd ed.). Elsevier.

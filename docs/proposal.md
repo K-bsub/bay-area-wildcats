@@ -5,14 +5,12 @@ and Bobcats in San Francisco Bay Area Open Spaces
 
 **Author:** Kiran Balasubramanian
 **Date:** July 23, 2026
-**Last updated:** August 9, 2026
+**Last updated:** December 25, 2026
 **Project type:** Reproducible R analysis with a published story site
 
 ---
 
 ## 1. Introduction and statement of problem
-
-*(Draft — expand in Week 1)*
 
 The San Francisco Bay Area supports two wild felids across a fragmented
 patchwork of parks, watershed lands, ranch easements and open space preserves,
@@ -68,8 +66,6 @@ organisation-specific or size-based subsetting.
 ## 4. Data
 
 Summarised in `docs/data-sources.md`. Phase 1 uses public open data only.
-Partner data from Felidae Conservation Fund is **deferred to a future phase**
-(`docs/methodology.md` Decision 7) and is not a Phase-1 dependency.
 
 ## 5. Methods
 

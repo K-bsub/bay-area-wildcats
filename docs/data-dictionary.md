@@ -998,13 +998,13 @@ history
 
 ### `lcp_puma_core_patches_3310.gpkg`  — puma corridor endpoints (core habitat patches)
 
-**Source:** `protected_union_bayarea_3310.gpkg` (Decision 19), dissolved across tenure (fork A) and floored at 5 km²
+**Source:** `protected_union_bayarea_3310.gpkg` (Decision 19), dissolved across tenure (fork A) and with a 5 km² cutoff applied
 **Geometry:** polygon (MULTIPOLYGON), one row per core patch
 **CRS:** EPSG:3310
 **Records:** 164 core patches (≥ 5 km²)
 **Created by:** `scripts/07_connectivity.R` (Part 1 + Part 2)
 **Storage:** `data/processed/` (T0 open — protected-area boundaries, not puma detections)
-**Decision:** 32 (dissolve rule, 5 km² home-range floor, named endpoints)
+**Decision:** 32 (dissolve rule, 5 km² home-range cutoff, named endpoints)
 
 | Field | Type | Units | Description | Source | Nulls allowed |
 |---|---|---|---|---|---|
@@ -1017,7 +1017,7 @@ history
 | `linkage_role` | character | — | `primary_west` (SC Mtns, 1727), `primary_east` (southern Diablo, 3972); `NA` otherwise | derived | Yes |
 
 **Notes:**
-- **These are corridor ENDPOINTS, not the resistance frame.** The floor drops
+- **These are corridor ENDPOINTS, not the resistance frame.** The cutoff drops
   patches from the endpoint set only; it does not alter
   `resist_puma_baseline_3310.tif` — least-cost movement still crosses
   stepping-stones and matrix.
@@ -1034,11 +1034,11 @@ history
   second-largest core.
 - Derived from the union built by `02d`; the 3,773 union features dissolve to
   4,267 raw patches, of which 591 sub-100 m² `st_difference` dust are excluded and
-  164 clear the 5 km² floor.
+  164 clear the 5 km² cutoff.
 
 ---
 
-### `lcp_puma_stepping_stones_3310.gpkg`  — retained sub-floor patches (not endpoints)
+### `lcp_puma_stepping_stones_3310.gpkg`  — retained below-cutoff patches (not endpoints)
 
 **Source:** same dissolve as the core layer; patches in `[1e-4 km², 5 km²)`
 **Geometry:** polygon (MULTIPOLYGON), one row per patch
@@ -1055,11 +1055,11 @@ history
 | `area_fee` | numeric | km² | Fee-tenure area within the patch | derived | No |
 | `area_easement` | numeric | km² | Easement-tenure area within the patch | derived | No |
 | `patch_class` | character | — | Always `stepping_stone` in this layer | derived | No |
-| `range_name` | character | — | Always `NA` (no named range is below the 5 km² floor) | derived | Yes |
+| `range_name` | character | — | Always `NA` (no named range is below the 5 km² cutoff) | derived | Yes |
 | `linkage_role` | character | — | Always `NA` | derived | Yes |
 
 **Notes:**
-- **Retained, not discarded.** Sub-floor patches are kept for a possible
+- **Retained, not discarded.** Below-cutoff patches are kept for a possible
   stepping-stone connectivity variant and the story-site narrative — consistent
   with the project's matrix-retention pattern (matrix occurrence layers, Q5).
   They are **not** corridor endpoints in the baseline run.
@@ -1071,7 +1071,7 @@ history
 ---
 
 ### `lcp_puma_core_patches_3310.gpkg`  — puma corridor endpoints (core habitat patches)
-**Source:** `protected_union_bayarea_3310.gpkg` (Decision 19), dissolved across tenure (fork A), floored at 5 km² · **Geometry:** MULTIPOLYGON, one row per core · **CRS:** EPSG:3310 · **Records:** 164 · **By:** `07_connectivity.R` Parts 1–2 · **Storage:** `data/processed/` (T0) · **Decision:** 32
+**Source:** `protected_union_bayarea_3310.gpkg` (Decision 19), dissolved across tenure (fork A), with a 5 km² cutoff applied · **Geometry:** MULTIPOLYGON, one row per core · **CRS:** EPSG:3310 · **Records:** 164 · **By:** `07_connectivity.R` Parts 1–2 · **Storage:** `data/processed/` (T0) · **Decision:** 32
 
 | Field | Type | Units | Description | Source | Nulls |
 |---|---|---|---|---|---|
@@ -1083,11 +1083,11 @@ history
 | `range_name` | character | — | Named range for the two endpoints only: `Santa Cruz Mountains` (1727), `Diablo Range (southern)` (3972); else NA | derived | Yes |
 | `linkage_role` | character | — | `primary_west` (1727) / `primary_east` (3972); else NA | derived | Yes |
 
-Notes: endpoints, NOT the resistance frame (floor drops from the endpoint set only; the raster is unchanged). `area_fee + area_easement ≈ area_km2` (sub-cell rounding). SC Mtns split into ~8 cores by highways; 1727 is the dominant core (west linkage seed, Decision 32 option a). Endpoint labels VERIFIED (county + west→east scan); two seeds corrected; `patch_id 220` (Marin/Mt Tam, 438 km²) is NOT an endpoint despite being second-largest.
+Notes: endpoints, NOT the resistance frame (cutoff drops from the endpoint set only; the raster is unchanged). `area_fee + area_easement ≈ area_km2` (sub-cell rounding). SC Mtns split into ~8 cores by highways; 1727 is the dominant core (west linkage seed, Decision 32 option a). Endpoint labels VERIFIED (county + west→east scan); two seeds corrected; `patch_id 220` (Marin/Mt Tam, 438 km²) is NOT an endpoint despite being second-largest.
 
 ---
 
-### `lcp_puma_stepping_stones_3310.gpkg`  — retained sub-floor patches (not endpoints)
+### `lcp_puma_stepping_stones_3310.gpkg`  — retained below-cutoff patches (not endpoints)
 **Source:** same dissolve; patches in `[1e-4, 5) km²` · **Geometry:** MULTIPOLYGON · **CRS:** EPSG:3310 · **Records:** 3,512 · **By:** `07_connectivity.R` Parts 1–2 · **Storage:** `data/processed/` (T0) · **Decision:** 32
 
 | Field | Type | Units | Description | Source | Nulls |
@@ -1211,64 +1211,3 @@ Notes: swath = q5% context band (Decision 33 convention). The top cross-bay swat
 | `cost_distance` | numeric | Accumulated least-cost distance |
 | `length_km` | numeric | Edge LCP length |
 | `cost_per_km` | numeric | Resistance intensity |
-
----
-
-## Deferred layers (future phase — Decision 7)
-
-> **Not built in Phase 1.** The Felidae Wildpod dataset is deferred to a future
-> phase (see `docs/methodology.md` Decision 7); no Felidae data is held in this
-> repository. These specs are retained for whoever resumes it and re-enter under
-> `docs/sensitive-data-policy.md` §4 (written agreement first).
-
-### `occ_both_felidae_stations_3310.gpkg`  — **T3 RESTRICTED, never committed**
-
-**Source:** Felidae Conservation Fund Wildpod maps
-**Geometry:** point
-**CRS:** EPSG:3310
-**Records:** 218 raw → clipped to study area (final count TBD; drops ≥13)
-**Created by:** `scripts/NN_prepare_felidae_stations.R`
-**Storage:** `data/restricted/` only. Coordinates are sensitive (see
-`docs/sensitive-data-policy.md` §2, tier T2/T3). Do not publish points.
-
-| Field | Type | Units | Description | Source | Nulls allowed |
-|---|---|---|---|---|---|
-| `station_uid` | integer | — | Stable unique key (from raw `ID`) | felidae | No |
-| `felidae_station` | character | — | Wildpod station name (**not** unique) | felidae | No |
-| `felidae_park_name` | character | — | Wildpod "Park" label — **untrusted** | felidae | No |
-| `felidae_subregion` | character | — | Wildpod region: Peninsula/East Bay/South Bay | felidae | No |
-| `elev_felidae_m` | numeric | m | Elevation as supplied by Felidae | felidae | Yes (22 raw) |
-| `source` | character | — | Constant `felidae` | derived | No |
-
-**Notes:**
-- Raw CSV is Latin-1 encoded; read with `encoding = "latin1"`.
-- `Los Angeles` sub-region excluded before this layer is built (Decision 4).
-- Geometry holds the precise coordinate; the coordinate is never written to any
-  committed or published file.
-
----
-
-### `stats_felidae_station_unit_3310`  — publishable (unit-level only)
-
-**Source:** derived from the restricted station layer + CPAD/CCED units
-**Geometry:** none (table) or polygon (joined to units); no station points
-**CRS:** EPSG:3310
-**Records:** one row per station (kept restricted) / one row per unit (publishable summary)
-**Created by:** `scripts/NN_associate_felidae_stations.R`
-
-| Field | Type | Units | Description | Source | Nulls allowed |
-|---|---|---|---|---|---|
-| `station_uid` | integer | — | Join key to station layer (restricted rows only) | derived | No |
-| `unit_id` | integer | — | CPAD/CCED unit assigned (join key) | derived | Yes (if none) |
-| `unit_name_std` | character | — | Standardised open-space unit name | cpad | Yes (if none) |
-| `assoc_method` | character | — | `within` / `nearest` / `none` (see §5.7) | derived | No |
-| `assoc_dist_m` | numeric | m | Distance to assigned unit (0 if within) | derived | Yes (if none) |
-| `n_stations` | integer | — | Stations associated to the unit (summary rows) | derived | No |
-
-**Notes:**
-- Only the **unit-level** summary (`unit_id`, `unit_name_std`, `n_stations`)
-  may leave `data/restricted/`, and only after `docs/sensitive-data-policy.md`
-  §3 review. Watch small-n units — a unit with one station in one sub-region
-  can narrow a camera location.
-- `assoc_method = "none"` (private/suburban stations) is a valid, reported
-  outcome, not a data gap.

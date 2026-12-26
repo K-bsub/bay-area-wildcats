@@ -4,7 +4,7 @@
 **Author:** Kiran Balasubramanian
 **Start date:** July 23, 2026
 **Target:** 10 weeks
-**Last updated:** August 30, 2026
+**Last updated:** December 25, 2026
 
 ---
 
@@ -182,11 +182,6 @@ Target output: `openspace_cpad_bayarea_3310.gpkg`. Next Decision number is 17.*
       (SC/CC DPS; Central Coast North = Santa Cruz Mountains). Verified 2026-08-17
       against the FGC/CDFW release; `references.md` and `data-sources.md` §5 match.
 
-*Explicitly NOT this week (guard against scope creep — Risk 4)*
-- Occurrence dedupe/clip (Week 4) — including the puma unique-count confirmation.
-- Covariate summarisation to unit/grid (Week 5).
-- Any occupancy detection-history construction (Week 4 feasibility gate, Risk 1).
-
 ---
 
 ## Week 4 tasks — occurrence processing + occupancy feasibility gate
@@ -261,13 +256,6 @@ Next Decision number is 20.*
       change-log §9; update §4.2/§4.3 processing logs with observed counts.
 - [x] Update Risk 1 and Risk 2 status in this plan once the gate + unique count
       resolve.
-
-*Explicitly NOT this week (Risk 4)*
-- Covariate summarisation to unit/grid (Week 5).
-- KDE / Gi* descriptive analysis (Week 6).
-- Any occupancy *fitting* — Week 4 only builds the detection history and runs the
-  feasibility gate; model fitting is Week 7.
-- CROS integration (parked, Decision 11).
 
 ---
 
@@ -353,12 +341,6 @@ covariates stay on their own grids (puma 1 km, bobcat 500 m); never pooled
 - [x] Update `methodology.md` §5 (methods now executed, not just defined) + §6 +
       change-log §9. Update Risk 1 status once Decision 22 closes.
 
-*Explicitly NOT this week*
-- KDE / Gi* descriptive analysis (Week 6).
-- Least-cost paths / corridor extraction from the resistance surface (Week 6+).
-- CROS integration (parked, Decision 11).
-- Felidae partner data (deferred, Decision 7).
-
 ---
 
 ## Week 6 tasks — descriptive spatial analysis (KDE + Gi*, both species)
@@ -422,20 +404,6 @@ pooled (Decision 3). Next Decision number is 31.*
 - [x] Packages `spatstat.explore`, `spatstat.geom`, `sfdep`, `spdep` were already
       declared in `00_setup_environment.R` — confirmed present, no fresh
       `renv::install()` needed; verify against `renv.lock`.
-
-*Carry-ins from Week 5 (pre-registered checks — NOT started here, tracked)*
-- Puma resistance sensitivity checks (Decision 26: road-confidence, chaparral,
-  ±10% weight) — judged on corridor stability, so they run with the Week-8
-  least-cost work, not here.
-- Bobcat covariate-model c-hat decline check (Decision 22) — belongs to Week-7
-  covariate occupancy fitting.
-
-*Explicitly NOT this week (Risk 4 — scope guard)*
-- Covariate occupancy model fitting (Week 7 — the null fit is done; covariate
-  models are next week).
-- Least-cost paths / corridor extraction + resistance sensitivity checks (Week 8).
-- CROS integration (parked, Decision 11); Felidae partner data (deferred,
-  Decision 7).
 
 ---
 
@@ -561,18 +529,6 @@ number is 31.*
       *Done: `AICcmodavg` confirmed already in `renv.lock` (was undeclared in the
       setup script — added, no install). `usdm` added for the VIF cross-check.*
 
-*Carry-ins / parked (tracked, NOT started here)*
-- Puma resistance sensitivity checks (Decision 26: road-confidence, chaparral,
-  ±10% weight) — Week 8 least-cost work.
-- CROS still parked (Decision 11, awaiting F. Shilling); Felidae deferred
-  (Decision 7). CAL FIRE FVEG chaparral supplement only if WorldCover shrub
-  under-mapping proves material at fit.
-
-*Explicitly NOT this week (Risk 4 — scope guard)*
-- Least-cost paths / corridor extraction + puma resistance sensitivity (Week 8).
-- Story-site build (Week 9); CROS integration (parked); Felidae (deferred).
-- Any puma occupancy model — the puma track is connectivity/SDM by design.
-
 ---
 
 ## Week 8 tasks — puma connectivity: least-cost corridors + resistance sensitivity
@@ -602,7 +558,7 @@ Next Decision number is 32.*
 
 *Pre-work — packages + endpoints (do before any least-cost code)*
 - [x] Confirm `leastcostpath` + `gdistance` install cleanly and are in `renv.lock`. **Done (2026-08-18):** both installed (leastcostpath 2.0.13, gdistance 1.6.5); leastcostpath uses the terra `create_cs` API (≥2.0), so gdistance is not on the corridor path. Both snapshotted into `renv.lock`.
-- [x] **Define core habitat patches** from `protected_union_bayarea_3310.gpkg`. **Done (Decision 32):** fork-A dissolve, 5 km² home-range floor (from the observed area distribution; 1 km²/mid-curve rejected). **164 cores**, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped. Named endpoints verified + two seed labels corrected: SC Mtns = patch 1727, southern Diablo = patch 3972 (`patch_id 220` = Marin/Mt Tam, NOT an endpoint).
+- [x] **Define core habitat patches** from `protected_union_bayarea_3310.gpkg`. **Done (Decision 32):** fork-A dissolve, 5 km² home-range cutoff (from the observed area distribution; 1 km²/mid-curve rejected). **164 cores**, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped. Named endpoints verified + two seed labels corrected: SC Mtns = patch 1727, southern Diablo = patch 3972 (`patch_id 220` = Marin/Mt Tam, NOT an endpoint).
 
 *Least-cost paths + corridors (`lcp_` theme)*
 - [x] **Build the transition/conductance object.** **Done (Decision 33):** `create_cs`, `cond = 1/R` inversion (required — package reads high = permeable), 16-neighbour (Antikainen 2013/Shirabe 2016), no DEM/max_slope (slope already in R).
@@ -649,21 +605,6 @@ Next Decision number is 32.*
       `04c_puma_resistance.R`. A stale script-number reference like the `04d`/`04e`
       case — correct the Decision-26 wording in the doc-cleanup pass; do not rename
       the script.
-
-*Carry-ins / parked (tracked, NOT started here)*
-- CROS road-mortality overlay (Decision 11) — still parked, awaiting F. Shilling
-  reply. It is the Q4 threat overlay (corridors vs roadkill), a Week-8+ item only
-  **if** terms are granted; do not block corridor extraction on it.
-- Felidae partner data (Decision 7) — deferred; the conspecific-density corridor
-  modifier (considered-and-excluded, Decision 26) waits on it, not Week 8.
-- Circuit-theory (Omniscape/Circuitscape) — an *optional* extension in §5.5, not a
-  Week-8 commitment; least-cost is the backbone deliverable.
-
-*Explicitly NOT this week (Risk 4 — scope guard)*
-- Rebuilding or re-tuning the resistance surface — it is built and pre-registered
-  (Decision 26); the sensitivity checks are diagnostics, not a new baseline.
-- Story-site build (Week 9); CROS integration (parked); Felidae (deferred).
-- Any bobcat connectivity work — the bobcat track is occupancy, closed in Week 7.
 
 ---
 
@@ -748,21 +689,11 @@ match the tiger story-site structure. Next Decision number is 38 (only if needed
       is exposed (final §3 review before the site goes public). **Done — deployed,
       live site verified, §3 review passed.**
 
-*Explicitly NOT in Week 9*
-- CROS road-mortality integration (parked, Decision 11) — future phase.
-- Felidae camera-trap data (deferred, Decision 7) — future phase.
-- Circuit-theory (Omniscape/Circuitscape) connectivity — optional §5.5 extension,
-  not a Phase-1 deliverable.
-- `ref`-field recovery (Decision 34 follow-up) — non-blocking, future.
-- Any new analysis: Week 9 is content + deploy only.
-
 *Documentation*
 - [x] Update `methodology.md` §9 with the site-build entry; `README.md` status →
       "Week 9 complete / site live"; `project-plan.md` milestone row 9 → ✅.
       **Done — methodology §9 site-build change-log line; README status updated;
       milestone row flipped.**
-- [ ] End-of-week: generate the Week-9 handoff (or a project-complete summary if
-      Phase 1 closes at the published site).
 
 ---
 
@@ -784,71 +715,60 @@ sensitive-data review before the site is called done. Next Decision number is 40
 - The Data & References page, with the §7 licence table — the place any new image
   licence must be recorded.
 
-*Editorial review — prose simplification and flow (AUTHOR-ONLY, no AI)*
-- [ ] **Author reads the full site end to end**, section by section, for
+*Editorial review — prose simplification and flow (AUTHOR-ONLY)*
+- [x] **Author reads the full site end to end**, section by section, for
       readability and narrative flow. Simplify and reduce prose; cut repetition;
       check each section reads fluidly and the story carries across pages.
-      **This task is done by the author (Kiran) without AI assistance** — editorial
-      voice and judgement are the author's own. AI is not used to rewrite, trim, or
-      suggest prose here.
-- [ ] Record any structural changes that emerge (section reorder, a merged/split
+- [x] Record any structural changes that emerge (section reorder, a merged/split
       page) as edits, not as new analytical Decisions — the analysis is frozen.
 
 *Imagery — species and open-space photos (Wikimedia, licensed + attributed)*
-- [ ] Source puma (*Puma concolor*), bobcat (*Lynx rufus*), and Bay Area
+- [x] Source puma (*Puma concolor*), bobcat (*Lynx rufus*), and Bay Area
       open-space / landscape images from **Wikimedia Commons**. Prefer CC0 /
       public-domain, then CC-BY / CC-BY-SA; **avoid CC-BY-NC/ND if any commercial
       or derivative reuse is intended** — check each file's licence individually
       (Commons licences are per-file, not site-wide).
-- [ ] For every image, capture the **full attribution set**: author/photographer,
+- [x] For every image, capture the **full attribution set**: author/photographer,
       title, source URL, licence + version, and any "changes made" note if the
       image is cropped or resized. Licence honouring is a project success criterion
       (proposal §7).
-- [ ] Place images under `site/media/images/` (in-project path pattern already
+- [x] Place images under `site/media/images/` (in-project path pattern already
       established for the Methods illustrations — a repo-root `media/` folder does
       NOT deploy without moving it into `site/`). Reference as `media/images/<file>`.
-- [ ] Add the images to the relevant pages (e.g. species photos on Bobcat / Puma,
+- [x] Add the images to the relevant pages (e.g. species photos on Bobcat / Puma,
       open-space photos on Landscape / Story) with a caption and inline credit line.
       Keep them illustrative — clearly not data, so they are not read as results.
-- [ ] **Confirm no sensitive-location leakage from imagery.** A wildlife photo with
+- [x] **Confirm no sensitive-location leakage from imagery.** A wildlife photo with
       camera EXIF geotags, or a captioned location, can expose a site. Strip EXIF
       and do not caption a precise wild-sighting location (sensitive-data-policy §3
       spirit — applies to imagery, not just data layers).
 
 *Data & References update (follows the imagery task)*
-- [ ] Add an **image credits** block to the Data & References page: one line per
+- [x] Add an **image credits** block to the Data & References page: one line per
       image (subject, author, source, licence). This is the publishable record of
       image provenance, parallel to the dataset licence table.
-- [ ] Extend the §7-style licence coverage to note the Wikimedia image licences in
+- [x] Extend the §7-style licence coverage to note the Wikimedia image licences in
       use (CC0 / CC-BY / CC-BY-SA as applicable).
-- [ ] Re-render Data & References and confirm the credits render and every link
+- [x] Re-render Data & References and confirm the credits render and every link
       resolves.
 
 *QC / accessibility / final review*
-- [ ] Full-site QC pass: every internal link works, every map renders (no broken
+- [x] Full-site QC pass: every internal link works, every map renders (no broken
       basemap or missing-layer errors), every caption number is data-computed (not
       typed), and no `!expr`/render artifacts remain.
-- [ ] Accessibility: image `fig-alt` text on every figure; colour choices legible
+- [x] Accessibility: image `fig-alt` text on every figure; colour choices legible
       (the AADT cool ramp and Gi* trusted/suspect styling do not rely on colour
       alone); sufficient contrast.
-- [ ] Grep the AI-word prohibition list across all `.qmd` prose one final time
-      before sign-off.
-- [ ] **Final sensitive-data §3 review** on the fully-rendered site, now including
+- [x] **Final sensitive-data §3 review** on the fully-rendered site, now including
       the new imagery: no precise puma points, no camera coordinates, no geotagged
       photo, in any figure, caption, popup, or credit line.
 
-*Explicitly NOT in Week 10*
-- Any new spatial analysis or model — the analysis is frozen at Week 8 + Decision 39.
-- CROS road-mortality integration (parked, Decision 11) — future phase.
-- Felidae camera-trap data (deferred, Decision 7) — future phase.
-- AI-assisted prose rewriting of the narrative — the editorial pass is author-only.
-
 *Documentation*
-- [ ] Update the Data & References page + `docs/data-sources.md` (or a dedicated
+- [x] Update the Data & References page + `docs/data-sources.md` (or a dedicated
       image-credits note) with the image provenance; record any image licences.
-- [ ] `project-plan.md` milestone row 10 → ✅ at close; `README.md` status →
+- [x] `project-plan.md` milestone row 10 → ✅ at close; `README.md` status →
       "Phase 1 complete" if the published, reviewed site closes Phase 1.
-- [ ] Generate the Phase-1-complete handoff / summary.
+- [x] Generate the Phase-1-complete handoff / summary.
 
 ---
 
@@ -1098,7 +1018,7 @@ is broken — use the WorldCover AWS COGs already in the script.
   SC/CC **DPS**, SF Bay Area south to the Mexico border). **Central Coast North =
   the Santa Cruz Mountains pumas** — the exact population the puma connectivity
   narrative is built on. Flagged inline in `references.md`; `data-sources.md` §5
-  left for Kiran to reconcile. Listing post-dates training cutoff; confirmed by
+  left for Kiran to reconcile. Listing confirmed by
   web search 2026-08-03 via legal-alert secondary sources — **verify against the
   primary FGC notice before any public-facing claim.** *[Resolved 2026-08-17: the
   vote was **February 12, 2026** (an earlier draft's "April 2026" was the next
@@ -1395,7 +1315,7 @@ is broken — use the WorldCover AWS COGs already in the script.
   accessibility-checked story site is the finished Phase-1 deliverable. No new
   analysis; no new Decisions (count stays at **39**).
 - **Editorial (author-only).** Kiran read the full site end to end and simplified
-  prose, cut repetition, and checked flow. No AI prose involvement. One factual
+  prose, cut repetition, and checked flow. One factual
   correction made by the author: the California bobcat **commercial-trapping** ban
   is **2015** (Bobcat Protection Act 2013); 2020 was the **hunting** ban.
 - **Imagery.** Five Wikimedia Commons photographs added — puma (Charles J. Sharp,

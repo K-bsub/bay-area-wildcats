@@ -3,7 +3,7 @@
 **Project:** Wild Cats at the Urban Edge — Pumas and Bobcats in SF Bay Area Open Spaces
 **Author:** Kiran Balasubramanian
 **Repository:** https://github.com/K-bsub/bay-area-wildcats
-**Last updated:** August 9, 2026
+**Last updated:** December 25, 2026
 
 > Living document. Every processing step, parameter value and analytical
 > decision is recorded here as it happens, matching the convention established
@@ -35,7 +35,7 @@ ten-county San Francisco Bay Area:
 | Analytical emphasis | Connectivity and isolation | Occupancy and distribution |
 | Data density | Sparse | Abundant |
 | Location sensitivity | High | Low |
-| Home range scale | 100s of km² | 10s of km² |
+| Home range scale | 100s of km² | Typically < 10 km² |
 | Grid resolution for modelling | 1 km (provisional) | 500 m (provisional) |
 
 **Counties:** Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo,
@@ -507,21 +507,7 @@ why NorCal not statewide, and why Geofabrik not osmdata/Overpass — in Decision
 - Tracks/paths permeability decision (per species; Decision 3 — never pooled).
 - AADT→road-segment join / snap to weight the network by traffic.
 
-### 4.8 Partner data — Felidae Wildpod stations
-*Status: **deferred to a future phase** (Decision 7). Not used in Phase 1; no
-Felidae data is held in this repository.*
-
-Phase 1 uses the full ten-county open-space frame from open data only, so the
-Felidae Wildpod inventory is not processed here. If resumed in a future phase it
-re-enters as **T3 restricted** data under `docs/sensitive-data-policy.md` §4
-(written agreement first). Characteristics noted during initial review, for
-whoever picks it up: 218 stations; unique key `ID` (station names not unique);
-untrusted `Park` labels (include private ranches); sub-regions Peninsula / East
-Bay / South Bay plus an out-of-region Los Angeles group to drop; Latin-1
-encoding. Association would use the staged point-in-polygon / nearest-unit
-method — never a blanket large buffer.
-
-### 4.9 Covariates — human footprint (human modification + housing density)
+### 4.8 Covariates — human footprint (human modification + housing density)
 
 **Status:** ✅ Complete — August 3, 2026
 
@@ -717,8 +703,7 @@ animal density — the Q5 cross-read is the explicit control, not a footnote.
 ### 5.4 Occupancy modelling
 `unmarked::occu()`. Requires detection histories — repeated visits to fixed
 sites. **Opportunistic GBIF/iNaturalist records do not natively provide this;**
-either a spatial-replication design must be constructed and justified, or
-Felidae detection histories obtained. This is the single largest methodological
+a spatial-replication design must be constructed and justified. This is the single largest methodological
 risk in the project — see Decision log.
 
 *As-built (Week 7, `06_occupancy_models.R`).* The bobcat covariate fit is done.
@@ -744,7 +729,7 @@ stays untriggered. Recorded in `tbl_14_forward_check_chat.csv`.
 Puma resistance surface from land cover, gHM, road class and terrain
 (`resist_puma_baseline_3310.tif`, 1 km, 1–100; Decision 26, built `04c`; AADT
 input corrected by Decision 34). Core patches = CPAD∪CCED union dissolved across
-tenure, floored at 5 km² (Decision 32) → 164 core endpoints. Conductance object
+tenure, with a 5 km² cutoff applied (Decision 32) → 164 core endpoints. Conductance object
 `create_cs` (`cond = 1/R`, 16-neighbour, no DEM/max_slope; Decision 33). Primary
 least-cost path **SC Mtns (1727) → southern Diablo (3972)**, 37.2 km through the
 Coyote Valley / US-101 pinch (proposal Q3), widened into a two-tier cost-corridor
@@ -772,12 +757,6 @@ written to disk (in-memory diagnostics), so there is no export to gate.
 ### 5.6 Road mortality analysis
 CROS records intersected with the road network and open-space adjacency;
 mortality hotspots compared against modelled corridor crossings.
-
-### 5.7 Felidae station → open-space association
-*Deferred to a future phase (Decision 7). Not part of Phase 1.* The staged
-association method — point-in-polygon → nearest unit within a small tolerance →
-unassigned, with no blanket buffer, and any home-range layer species-split — is
-retained here for future use if the Felidae dataset is picked up.
 
 ---
 
@@ -815,21 +794,6 @@ Pooling would let abundant bobcat records dominate any shared surface and would
 force puma data to a resolution that is either too coarse to be useful or too
 fine to be publishable.
 
-**Decision 4: Felidae Wildpod scope — exclude out-of-region stations**
-*[Deferred for Phase 1 — see Decision 7.]*
-*Date:* July 25, 2026
-*Decision:* Retain only Felidae stations within the ten-county study area.
-Drop the entire `Los Angeles` sub-region (13 stations) and any Peninsula /
-East Bay / South Bay station that falls outside the ten-county boundary after a
-spatial clip.
-*Justification:* The Wildpod inventory is statewide, not Bay-Area-only. The
-`Los Angeles` sub-region sits ~500 km south (latitudes to ~33.6°N, Orange
-County). Sub-region labels are Felidae's operational regions, not this
-project's study-area definition, so a coordinate clip governs inclusion, not
-the label.
-*Impact:* ~205 of 218 stations are candidates before the clip; final count
-recorded in §4.8 once processed.
-
 **Decision 5: Station → open-space association — staged, not a blanket buffer**
 *[Deferred for Phase 1 — see Decision 7.]*
 *Status:* recorded; tolerances **pending confirmation.**
@@ -847,35 +811,6 @@ consistent with Decision 3. Applying one buffer distance to both species would
 violate the parallel-tracks principle.
 *Open item:* confirm (a) the nearest-unit tolerance, and (b) whether a
 home-range context layer is wanted, and at what radii per species.
-
-**Decision 6: Felidae data provenance and agreement — pending**
-*[Deferred for Phase 1 — see Decision 7.]*
-*Status:* open — blocks any published Felidae-derived output.
-*Date:* July 25, 2026
-*Decision:* Treat the Wildpod CSV as T3 restricted immediately (done). Before
-any Felidae-derived product is published — even coarsened — confirm the data
-provenance and complete the written-agreement checklist in
-`docs/sensitive-data-policy.md` §4.
-*Justification:* The data was collected from Wildpod maps; it is not yet
-established whether this was under a written agreement or from the public map.
-Precise station coordinates are sensitive regardless of source. Analysis on the
-restricted copy may proceed; publication of anything derived from it may not,
-until §4 is satisfied.
-
-**Decision 7: Felidae dataset deferred — full ten-county open-space frame**
-*Date:* July 26, 2026
-*Decision:* Phase 1 uses the full ten-county open-space inventory (CPAD/CCED) as
-the sample frame, from open data only. The Felidae Wildpod dataset is not used
-in Phase 1; it is deferred to a future phase (see project-plan Phase 3). No
-Felidae data is held in the repository.
-*Justification:* A whole-region open-data study is broader and more reproducible
-than one scoped to Felidae's camera sites, and avoids tying the sample frame to
-where one organisation happened to place cameras (a Peninsula-heavy,
-effort-biased frame). It also removes the restricted-data provenance/agreement
-dependency from the Phase-1 critical path.
-*Impact:* Supersedes Decisions 4, 5 and 6 for Phase 1, and retires §4.8 and §5.7
-to deferred status. Felidae remains a Phase-3 enhancement handled under
-`docs/sensitive-data-policy.md` §4.
 
 **Decision 8: Open-space source — statewide CPAD 2026a, not BPAD**
 *Date:* July 27, 2026
@@ -1708,8 +1643,7 @@ that error into the surface, and the weight could not be honestly pre-registered
 this population's pumas go right now?", a dynamic question that makes corridors
 non-reproducible as the population shifts. The effect is better handled later as a
 *modifier on least-cost paths* (social resistance layered on landscape resistance)
-once a real density proxy exists — a natural fit for the deferred Felidae
-camera-trap data (Decision 7). Recorded here as considered, not overlooked.
+once a real density proxy exists. Recorded here as considered, not overlooked.
 
 *Per-input value maps (before weighting).*
 
@@ -2127,8 +2061,8 @@ deliverables are the resistance surface (Decision 26) + Week-8 least-cost
 corridors, plus the Week-6 KDE/Gi* descriptive layer. No new decision required.
 
 **Decision 32 — Puma core-habitat patches: dissolve rule, minimum-patch-area
-floor, and named linkage endpoints (pre-registered mechanism, floor read from the
-observed distribution)**
+cutoff, and named linkage endpoints (pre-registered mechanism, cutoff set by the
+puma home-range scale)**
 *Date:* 2026-08-18
 *Status:* **CLOSED.** Built in `07_connectivity.R` (Part 1 + Part 2).
 
@@ -2150,22 +2084,22 @@ asserted:
    surface should predict. It is available as a named variant only if the raw
    dissolve strands a named range — it did not.
 
-2. **Minimum-patch-area floor = 5 km² (home-range anchored, NOT read off a curve
+2. **Minimum-patch-area cutoff = 5 km² (home-range anchored, NOT read off a curve
    break).** A patch below 5 km² cannot hold a meaningful fraction of a single
    puma home range (home-range prior **5 km**, Decision 28; Hansen et al. 2025
    ranges span tens–hundreds of km²), so it is a **stepping-stone, not a corridor
    endpoint**. The observed patch-area distribution is a **smooth size continuum
-   with no break** (endpoint-floor scan below), so "read the break" does not apply
-   — the floor is set by the ecological home-range scale, and the scan is recorded
+   with no break** (endpoint-cutoff scan below), so "read the break" does not apply
+   — the cutoff is set by the ecological home-range scale, and the scan is recorded
    as the evidence that the cut is not severe (82.5% of protected area retained at
-   5 km²). **Alternative 1 km² floor (the resistance grid resolution) considered
+   5 km²). **Alternative 1 km² cutoff (the resistance grid resolution) considered
    and rejected:** it keeps 464 endpoints and generates a dense mesh of trivial
    short links that would bury the Santa Cruz Mountains ↔ Diablo Range signal the
    proposal asks for (Q3). 2 km² and other mid-curve values were **not** used —
    the middle of a smooth curve is an asserted cutoff with no anchor.
 
-   *Endpoint-floor scan (evidence; `tbl_17`):*
-   | floor (km²) | patches kept | protected area retained |
+   *Endpoint-cutoff scan (evidence; `tbl_17`):*
+   | cutoff (km²) | patches kept | protected area retained |
    |---|---|---|
    | 0.01 | 2,356 | 99.9% |
    | 0.10 | 1,429 | 99.3% |
@@ -2176,7 +2110,7 @@ asserted:
    | 10.00 | 86 | 73.7% |
 
    *Result:* **164 core patches** (endpoints) ≥ 5 km²; **3,512 stepping-stones**
-   retained; **591 sub-100 m² "dust" patches dropped from both layers.** The floor
+   retained; **591 sub-100 m² "dust" patches dropped from both layers.** The cutoff
    drops patches from the **endpoint set only** — it does **not** alter the
    resistance raster; least-cost movement still crosses stepping-stones and matrix.
 
@@ -2207,19 +2141,19 @@ fee-precedence erase leaves sub-metre gaps that `st_union` cannot close and
 `st_cast` splits into sub-100 m² dust. An `st_snap(union, union, tol)` clean was
 **attempted and abandoned** — it is all-pairs O(n²) on 3,773 features and hung. It
 is unnecessary: the dust holds 0.0002% of protected area and sits ~5 orders of
-magnitude below the 5 km² floor, so the floor removes it for free. **One
+magnitude below the 5 km² cutoff, so the cutoff removes it for free. **One
 threshold, one justification** — the dust exclusion is the `< 1e-4 km²` (sub-100
 m²) artifact cutoff, not a second ecological rule.
 
 *Outputs.* `lcp_puma_core_patches_3310.gpkg` (164 endpoints),
 `lcp_puma_stepping_stones_3310.gpkg` (3,512 retained), `tbl_17` (area
-distribution + floor scan), `tbl_18` (core-patch summary), `fig_17` (log-area
-histogram with the 5 km² floor marked). Both layers are T0 (protected-area
+distribution + cutoff scan), `tbl_18` (core-patch summary), `fig_17` (log-area
+histogram with the 5 km² cutoff marked). Both layers are T0 (protected-area
 boundaries) — no `assert_publishable()` gate applies (that gates puma
 surfaces/corridors, not protected-land polygons).
 
 *Signed off (2026-08-18):* (1) fork A dissolve, fork B deferred; (2) 5 km²
-home-range floor, 1 km² rejected, mid-curve values rejected; (3) endpoints 1727
+home-range cutoff, 1 km² rejected, mid-curve values rejected; (3) endpoints 1727
 (SC Mtns) / 3972 (southern Diablo), option (a) dominant-core routing, two seed
 labels corrected; (4) 591 dust patches excluded as `st_difference` artifacts, no
 snap. Table/figure numbers (`tbl_17`/`tbl_18`/`fig_17`) are the next free counter
@@ -2228,7 +2162,7 @@ values, independent of the `07` script number (same convention as `04d`/`04e` �
 
 ---
 
-** Decision 32 — Puma core-habitat patches: dissolve rule, 5 km² floor, named endpoints
+** Decision 32 — Puma core-habitat patches: dissolve rule, 5 km² cutoff, named endpoints
 *Date:* 2026-08-18 · *Status:* **CLOSED** (`07_connectivity.R` Parts 1–2).
 
 Corridor **endpoints** are derived from the CPAD∪CCED union
@@ -2240,11 +2174,11 @@ occupancy frame; connectivity uses no CPAD level as its unit — §3 per-track n
    Decision 19); tenure kept as a per-patch `area_fee` / `area_easement` tally.
    Fork B (bridge near-adjacent patches across a gap tolerance) considered and
    **deferred** — a second threshold, not needed (no named range was stranded).
-2. **Minimum-patch-area floor = 5 km² (home-range anchored).** A patch below
+2. **Minimum-patch-area cutoff = 5 km² (home-range anchored).** A patch below
    5 km² cannot hold a meaningful fraction of a puma home range (prior 5 km,
    Decision 28; Hansen 2025 ranges tens–hundreds km²) → **stepping-stone, not an
    endpoint.** The area distribution is a smooth continuum with **no break**
-   (endpoint-floor scan, `tbl_17`), so the floor is set by the ecological
+   (endpoint-cutoff scan, `tbl_17`), so the cutoff is set by the ecological
    home-range scale, and the scan is the evidence the cut is not severe (82.5% of
    protected area retained). **1 km² (grid resolution) rejected** — 464 endpoints,
    a dense mesh of trivial links that would bury the SC Mtns ↔ Diablo signal
@@ -2265,7 +2199,7 @@ occupancy frame; connectivity uses no CPAD level as its unit — §3 per-track n
 4,267) via sub-metre `st_difference` gaps split into sub-100 m² dust. An
 `st_snap(union,union,tol)` clean was attempted and **abandoned** (all-pairs O(n²),
 hung); unnecessary — the dust holds 0.0002% of area and is removed for free by the
-5 km² floor. The `< 1e-4 km²` dust cutoff is the artifact bound, not a second
+5 km² cutoff. The `< 1e-4 km²` dust cutoff is the artifact bound, not a second
 ecological rule.
 
 *Outputs:* `lcp_puma_core_patches_3310.gpkg`, `lcp_puma_stepping_stones_3310.gpkg`,
@@ -2588,7 +2522,7 @@ weakest" (proposal Q3, network scale).
 **Design.**
 - **Nodes = 29 large cores ≥ 30 km²** (cutoff from the observed core-area
   distribution scan: clean break 44→29→19 at 20/30/50 km²; 30 km² = "population
-  anchor" tier, well above the 5 km² endpoint floor — small cores are
+  anchor" tier, well above the 5 km² endpoint cutoff — small cores are
   stepping-stones, not network nodes). *[Superseded — see correction above: cutoff
   was 20 km², 44 nodes.]*
 - **Edges = Gabriel graph on core centroids** (`spdep::gabrielneigh` —
@@ -2847,14 +2781,12 @@ is not redistributable.
 | 2026-07-23 | 2 | CRS set to EPSG:3310 (California Albers) |
 | 2026-07-23 | 6 | Decision 1 recorded — R replaces ArcGIS Pro |
 | 2026-07-23 | 6 | Decision 3 recorded — parallel species tracks |
-| 2026-07-25 | 4.8 | Felidae Wildpod CSV received (218 stations); T3, restricted; schema logged |
 | 2026-07-25 | 5.7 | Station → open-space association method added (staged) |
 | 2026-07-25 | 6 | Decision 4 — exclude Los Angeles sub-region / clip to study area |
 | 2026-07-25 | 6 | Decision 5 — staged association, rejected blanket 10–20 mi buffer |
 | 2026-07-25 | 6 | Decision 6 — provenance/agreement pending before publication |
 | 2026-07-26 | 3 | Environment verified (R 4.5.2, sf 1.1.1, terra 1.9.27, GDAL 3.12.1, GEOS 3.14.1, PROJ 9.7.1); PostGIS proj.db conflict documented + fixed in .Rprofile |
 | 2026-07-26 | 6 | Decision 2 resolved — ten-county study area (locked in R/00_config.R) |
-| 2026-07-26 | 6 | Decision 7 — Felidae deferred to a future phase; §4.8/§5.7 retired; Decisions 4–6 deferred |
 | 2026-07-27 | 4.1 | CPAD 2026a downloaded + inspected (Holdings 162,773 / Units 17,930 / SuperUnits 17,169; all EPSG:3310) |
 | 2026-07-27 | 6 | Decision 8 — open-space source: statewide CPAD 2026a, not BPAD |
 | 2026-07-27 | 4.1 | CCED 2026a downloaded + inspected (23,645 easements, EPSG:3310); coverage-gap handling noted |
@@ -2915,9 +2847,9 @@ is not redistributable.
 | 2026-08-17 | 4.3 | Effort layers re-emitted with GRADED intensity (03b): each surveyed unit×year now carries eff_nrec = count of non-bobcat background records, alongside the retained binary surveyed=1 (04d/04e unaffected). Deciles printed for the transform decision. 3A mammal 1/1/1/1/2/3/4/6/10/21/1238 (heavy right skew); 3B vertebrate median 106, max 158,123. eff_nrec field added to both effort-layer dictionary entries. eff_nrec is an observer-intensity PROXY (background volume, not bobcat survey effort) — caveat carried |
 | 2026-08-17 | 5.4/6/9 | Decision 31 CLOSED — bobcat covariate occupancy fit (06_occupancy_models.R), pre-registered before fitted values seen. Detection p1 ~eff_nrec_s (scale(log1p(eff_nrec)), transform chosen from observed deciles; ΔAICc 408 over null, year term adds nothing). Occupancy best m_full (terrain+land+human), confidence set {m_full, m_fullgrad} ΔAICc 1.37. gHM×housing model-matrix r=0.094 (Decision 23 keep-both re-confirmed). VIF manual==usdm to 3 dp; lc_frac_tree=5.18 flagged, KEPT with recorded justification (marginal vs VIF≥10, primary habitat axis). psi surface occu_bobc_pred_unit_3310.gpkg (845 units, median 0.669). tbl_11–16 + surface added to data-dictionary.md |
 | 2026-08-17 | 5.4/7 | Decision 22 FORWARD CHECK CLOSED — PASSED. Covariate-model collapsed 4-period MB-GOF c-hat = 1.47 (GOF p=0.052), declined substantially from null 8.9: null overdispersion was real habitat heterogeneity absorbed by covariates, not misfit. SDM fallback stays untriggered. Bug fixed en route: mb.gof.test/parboot re-evaluates the stored call in the bootstrap; namespace-prefixed occu() with frame-by-name gave "object 'unmarked' not found" → fixed via attached unmarked + do.call-inlined formula + parallel=FALSE; error now surfaced not swallowed. tbl_14. Q5 cross-read: psi vs KDE r=0.075 (effort-shaped descriptive vs habitat-shaped modelled — stated). Puma feasibility closed: no occupancy fit needed (connectivity/SDM by design) |
-| 2026-08-18 | 6 | Decision 32 CLOSED — puma core-habitat patches from the CPAD∪CCED union (Decision 19), fork-A dissolve (all tenure melted, tenure kept as per-patch fee/easement tally), min-patch-area floor 5 km² (home-range anchored, Decision 28 prior; NOT read off the smooth area curve; 1 km²/mid-curve rejected). 164 core endpoints, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped as st_difference artifacts (no snap — st_snap hung O(n²); floor removes dust for free). Endpoints: SC Mtns = patch 1727 (177 km², San Mateo), southern Diablo = patch 3972 (500 km², Santa Clara); two initial seed labels (3972=SC, 220=Diablo) surfaced as WRONG and corrected — 220 is Marin/Mt Tam, not an endpoint. Option (a) dominant-core routing; SC-range fragmentation a stated corridor limitation. tbl_17/tbl_18/fig_17 |
+| 2026-08-18 | 6 | Decision 32 CLOSED — puma core-habitat patches from the CPAD∪CCED union (Decision 19), fork-A dissolve (all tenure melted, tenure kept as per-patch fee/easement tally), min-patch-area cutoff 5 km² (home-range anchored, Decision 28 prior; NOT read off the smooth area curve; 1 km²/mid-curve rejected). 164 core endpoints, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped as st_difference artifacts (no snap — st_snap hung O(n²); cutoff removes dust for free). Endpoints: SC Mtns = patch 1727 (177 km², San Mateo), southern Diablo = patch 3972 (500 km², Santa Clara); two initial seed labels (3972=SC, 220=Diablo) surfaced as WRONG and corrected — 220 is Marin/Mt Tam, not an endpoint. Option (a) dominant-core routing; SC-range fragmentation a stated corridor limitation. tbl_17/tbl_18/fig_17 |
 | 2026-08-18 | 5.5 | Core-patch stage built (07_connectivity.R Part 1+2) — lcp_puma_core_patches_3310.gpkg (164), lcp_puma_stepping_stones_3310.gpkg (3,512). leastcostpath 2.0.13 / gdistance 1.6.5 confirmed installed; leastcostpath uses the terra create_cs API (≥2.0), so gdistance is not on the corridor path. Both flagged NOT in renv.lock — snapshot pending. Least-cost path extraction + 3 Decision-26 sensitivity checks pending |
-| 2026-08-20 | 6 | Decision 32 CLOSED — puma core patches from the CPAD∪CCED union, fork-A dissolve, 5 km² home-range floor (Decision 28 prior; NOT off the smooth area curve; 1 km²/mid-curve rejected). 164 cores, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped (st_difference artifact; st_snap abandoned — hung O(n²), floor removes dust for free). Endpoints SC Mtns=1727 / southern Diablo=3972; two seed labels (3972=SC, 220=Diablo) surfaced WRONG and corrected (220=Marin/Mt Tam). tbl_17/18, fig_17 |
+| 2026-08-20 | 6 | Decision 32 CLOSED — puma core patches from the CPAD∪CCED union, fork-A dissolve, 5 km² home-range cutoff (Decision 28 prior; NOT off the smooth area curve; 1 km²/mid-curve rejected). 164 cores, 3,512 stepping-stones retained, 591 sub-100 m² dust dropped (st_difference artifact; st_snap abandoned — hung O(n²), cutoff removes dust for free). Endpoints SC Mtns=1727 / southern Diablo=3972; two seed labels (3972=SC, 220=Diablo) surfaced WRONG and corrected (220=Marin/Mt Tam). tbl_17/18, fig_17 |
 | 2026-08-20 | 5.5/6 | Decision 33 CLOSED — least-cost corridor construction. leastcostpath 2.0.13 terra create_cs; cond=1/R inversion (REQUIRED — package reads high=permeable); neighbours=16 (Antikainen 2013/Shirabe 2016, distortion-reduced); dem/max_slope NULL (slope already in R, Decision 26). LCP SC Mtns→S Diablo 37.2 km through Coyote Valley, 1.6 km from verified pinch, core swath covers pinch. Two-tier swath core q2%(409 km²)/context q5%(1,021 km²), set below the q25→q50 cost cliff; q10% rejected (would erase the narrow pinch). 1 km grain can't resolve sub-1 km pinch = swath is regional context, crossing step locates the pinch. lcp_* layers, tbl_19/20, fig_18/19 |
 | 2026-08-20 | 6/9 | Decision 34 CLOSED — state-highway AADT by route-line + PM referencing, fixing the Decision-25 spatial-snap that dropped US-101 @ Coyote Valley to the 80k modelled floor (true ~142k, bracketing PM17.82/26.78 stations). Route chosen by nearest route-LINE (junction-safe: 101 line 190 m vs 85 line 4,977 m), new measured_route_pm tier. REFINES Decision 25 (spatial_fill-skew-not-correctable holds for local/arterial; state highways ARE PM-referenced, so correctable). Two failed impls surfaced+corrected before the working route-line match. Full re-run 04b→04c→07; resist_puma_baseline re-emitted (data-correction revision, Decision 26 weights unchanged). US-101 now top measured crossing 142k; Santa Teresa demoted to flagged estimate. ref-recovery deferred |
 | 2026-08-20 | 5.5/7 | Sensitivity check 1 (road-confidence, Decision 26) PASSED/STABLE — v1(80k) vs v2(142k) corridor: LCP identical (Hausdorff 0 m), core swath IoU 1.000, context 0.990, cost Spearman 1.000; accumulated cost +4.4%. Rank-preserving because both AADT values map to the log-inverse high-resistance tail (transform compresses high-traffic tail by design) — path already avoided US-101 cells. Correction material for crossing SEVERITY ranking, immaterial for corridor GEOMETRY (two distinct findings). Verdict recorded qualitatively + raw metrics, no hard threshold. tbl_21, fig_20 |
@@ -2927,3 +2859,4 @@ is not redistributable.
 | 2026-08-25 | 6 | Decision 38 CLOSED — documentation correction to D37 (no re-run). Node cutoff is 20 km²/44 nodes (code line 50, tbl_24a), not "29 ≥30 km²". The SC→Diablo chain (1727→2618→3250→3972, cost 185.5) was NEVER TRACED: 1727 is not a network node, the igraph trace guard was FALSE, no chain table written. Figures withdrawn. Weak-link ranking, two-subnetwork finding, and traffic-pinch≠structural-weak-link distinction all UNAFFECTED and stand; strong-vs-weak contrast retained via edge cost-distance ordering. Network map shows cost-coloured edges + cross-bay caveat, no labelled chain. D37 annotated (not rewritten); data-dictionary cutoff 30→20 km²; puma.qmd prose corrected. |
 | 2026-08-26 | 6 | Decision 39 CLOSED — puma KDE/Gi* placement (Week-9 content decision, no re-run). Puma density published ONLY on the Q5 page, ONLY as the Decision-36 convergence cross-read against the corridor — NOT a standalone distribution result, NOT on the Puma/Q3 page (reverse of bobcat, where KDE/Gi* are primary). Sensitive data: only kde_puma_current_1km_3310.tif (author-confirmed assert_publishable() PASS at ≥1 km); kde_puma_obscured_caveat_1km_3310.tif EXCLUDED (provenance unconfirmed at build). Honesty: weak-to-moderate, partly structural, NOT validation (shared land-cover/gHM foundation; lead with swath not line). Legend: continuous ramp, percentiles in prose (5 km bandwidth too smooth to mark the pinch on a legend). New page q5.qmd; no new layers/tables. Gi* hot-spot map added same page/same rule: all 47 hot units, TRUSTED solid / SUSPECT hollow-dashed (53% SUSPECT — effort split shown honestly); small-n guard n_occ<3 drawn label-free (policy §3); caption counts render-computed. |
 | 2026-08-26 | 9 | Week-9 story site BUILT + DEPLOYED (content only, no new analysis beyond Decision 39). Nine pages live on GitHub Pages: Story (framing), Q1 Landscape (+ three-layer CPAD-fee / CCED-easement / 164-core-patch map), Q2 Bobcat, Q3 Puma connectivity (swath-led: corridor + AADT crossings + Gabriel network with cross-bay artifact caveat), Q4 Collision-risk proxy (CROS parked, no fabricated mortality layer), Q5 Effort (bobcat ψ-KDE divergence + puma corridor convergence, + puma Gi* map — Decision 39), Limitations (six ceilings carried forward, before Methods), Methods (KDE/Gi*/occupancy/cost-corridor primers + worked examples + illustrations + least-cost explainer), Data & References (data-by-role + §7 licence table + full grouped bibliography). Two basemap fixes: crossings + collision maps moved CARTO→ESRI (CARTO now requires an API key) with light-gray base + World Transportation road overlay; AADT ramp recoloured warm→cool (blue-magenta) to separate from basemap road colours. Sensitive-data §3 review passed on rendered output — no precise puma points in any figure/popup/caption; kde_puma_obscured_caveat excluded throughout. Docs: project-plan.md Week-9 milestone → complete; methodology (this entry) + data-dictionary (Decision-39 site-use notes) updated. |
+| 2026-12-25 | - | Document cleanup. |

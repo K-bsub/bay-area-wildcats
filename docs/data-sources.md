@@ -1,7 +1,7 @@
 # Data Sources
 
 **Project:** Wild Cats at the Urban Edge
-**Last updated:** August 30, 2026
+**Last updated:** December 25, 2026
 
 > Skeleton. Each entry is completed at download time with: access date, exact
 > version, file path, record count, CRS, licence and known issues — matching the
@@ -541,40 +541,14 @@ Available context:
   alerts. Cite the **vote date**, not an effective date: the Commission adopts
   formal findings at a later meeting; use the primary Commission notice / Cal.
   Reg. Notice Register for the final regulation once published.)
-- No statewide bobcat abundance estimate exists.
+- CDFW California Bobcat Project statewide abundance estimate (2026): about 62,000
+  bobcats (95% CI 49,672–78,454). A single estimate, not a trend.
 
 Cite these as context only. Do not present them as a trend.
 
 ---
 
-## 6. Partner data (restricted)
-
-### 6.1 Felidae Conservation Fund
-Long-running Bay Area camera network across the East Bay, North Bay and
-Peninsula, plus a public sightings map and published occupancy analyses.
-
-- **Status:** **deferred to a future phase** (see `docs/methodology.md`
-  Decision 7). Not used in Phase 1; no Felidae data is held in this repository.
-- **Terms:** requires a written agreement before any use — see
-  `docs/sensitive-data-policy.md` §4. Precise station / camera coordinates are
-  T3 (restricted): never committed, never published at native precision.
-- **Preferred products (if resumed):** derived occupancy surfaces, unit-level
-  detection summaries, or published results — **not** raw camera coordinates.
-- **Storage (if resumed):** `data/restricted/` only; never committed.
-
-**Noted during initial review, for a future phase:** a Wildpod station
-inventory (218 stations; `ID`, `Park`, `Station`, `Area`, coordinates,
-elevation) was examined and set aside when Phase 1 moved to a full ten-county
-open-data frame. Characteristics for whoever resumes it: `ID` unique, `Station`
-not unique; `Park` labels untrusted (include private ranches); sub-regions
-Peninsula / East Bay / South Bay plus an out-of-region Los Angeles group to
-drop; Latin-1 encoding; 22 null elevations. Open-space identity would be
-resolved spatially (staged point-in-polygon / nearest-unit, no blanket buffer),
-not from the `Park` label.
-
----
-
-## 7. Licence summary
+## 6. Licence summary
 
 | Dataset | Licence | Attribution | Redistribution |
 |---|---|---|---|
@@ -592,7 +566,7 @@ not from the `Park` label.
 
 ---
 
-## 8. Site imagery (illustrative photographs)
+## 7. Site imagery (illustrative photographs)
 
 The story site carries a small set of illustrative photographs (species and
 open-space landscape) sourced from Wikimedia Commons. They are **not study data**

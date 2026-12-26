@@ -302,14 +302,6 @@ everything after it.
   Map (publishable/citable without a raw-data request). CROS is a **threat
   overlay, not a Phase-1 backbone** — Week 2 can close with it explicitly parked.
 
-### Felidae Conservation Fund — Wildpod camera stations
-- **Status:** **deferred to a future phase** (Decision 7). No Felidae data is
-  held in this repository.
-- **Terms:** requires a written agreement first (`docs/sensitive-data-policy.md`
-  §4). Precise station coordinates are **T3 restricted** — never committed, never
-  published at native precision. If resumed, lands in `data/restricted/` only.
-- Full characteristics for whoever resumes it: `data-sources.md` §6.1.
-
 ---
 
 ## Population context (reports, not spatial layers)

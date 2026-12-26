@@ -59,32 +59,7 @@ the story site is permanently public. Treat every commit as irreversible.
 
 ---
 
-## 4. If partner data is used
-
-> **Status (July 27, 2026):** Felidae is deferred to a future phase (Decision 7);
-> no Felidae / Wildpod data is held in this repository. This section applies if
-> and when any partner data is taken up in a future phase.
-
-Before any Felidae Conservation Fund data enters this project, a written
-agreement must exist covering, at minimum:
-
-- [ ] Which data products are shared (raw detections vs. derived surfaces)
-- [ ] Required location generalisation for any published output
-- [ ] Attribution and any co-authorship expectations
-- [ ] Publication embargo terms (unpublished data may be under journal embargo)
-- [ ] Whether the agreement permits public web display at all
-- [ ] Named point of contact for pre-publication review
-
-**Preferred ask:** derived products, not raw points — occupancy probability
-rasters, detection summaries by open-space unit, or published model outputs.
-These support the narrative without ever exposing a camera location.
-
-Record the agreement date and terms summary in `docs/methodology.md` as a
-numbered decision.
-
----
-
-## 5. Accidental disclosure
+## 4. Accidental disclosure
 
 If sensitive data is committed:
 
