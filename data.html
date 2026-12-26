@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e3adbaa939bcd423dddc8c8a834270b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,19 +79,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Wild Cats at the Urban Edge</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -135,6 +135,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -143,21 +144,21 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The data</a>
+  <li><a href="#datasets" id="toc-datasets" class="nav-link active" data-scroll-target="#datasets">Datasets</a>
   <ul class="collapse">
-  <li><a href="#where-animals-were-recorded" id="toc-where-animals-were-recorded" class="nav-link" data-scroll-target="#where-animals-were-recorded">Where animals were recorded</a></li>
-  <li><a href="#where-habitat-is-protected" id="toc-where-habitat-is-protected" class="nav-link" data-scroll-target="#where-habitat-is-protected">Where habitat is protected</a></li>
-  <li><a href="#what-the-landscape-is-made-of" id="toc-what-the-landscape-is-made-of" class="nav-link" data-scroll-target="#what-the-landscape-is-made-of">What the landscape is made of?</a></li>
-  <li><a href="#roads-and-traffic" id="toc-roads-and-traffic" class="nav-link" data-scroll-target="#roads-and-traffic">Roads and traffic</a></li>
-  <li><a href="#road-mortality-pending" id="toc-road-mortality-pending" class="nav-link" data-scroll-target="#road-mortality-pending">Road mortality (pending)</a></li>
-  <li><a href="#population-context" id="toc-population-context" class="nav-link" data-scroll-target="#population-context">Population context</a></li>
+  <li><a href="#animal-records" id="toc-animal-records" class="nav-link" data-scroll-target="#animal-records">Animal Records</a></li>
+  <li><a href="#protected-land" id="toc-protected-land" class="nav-link" data-scroll-target="#protected-land">Protected Land</a></li>
+  <li><a href="#landscape" id="toc-landscape" class="nav-link" data-scroll-target="#landscape">Landscape</a></li>
+  <li><a href="#roads-and-traffic" id="toc-roads-and-traffic" class="nav-link" data-scroll-target="#roads-and-traffic">Roads and Traffic</a></li>
+  <li><a href="#road-mortality-pending" id="toc-road-mortality-pending" class="nav-link" data-scroll-target="#road-mortality-pending">Road Mortality (Pending)</a></li>
+  <li><a href="#population-context" id="toc-population-context" class="nav-link" data-scroll-target="#population-context">Population Context</a></li>
   </ul></li>
-  <li><a href="#licences" id="toc-licences" class="nav-link" data-scroll-target="#licences">Licences</a></li>
-  <li><a href="#image-credits" id="toc-image-credits" class="nav-link" data-scroll-target="#image-credits">Image credits</a></li>
+  <li><a href="#licenses" id="toc-licenses" class="nav-link" data-scroll-target="#licenses">Licenses</a></li>
+  <li><a href="#image-credits" id="toc-image-credits" class="nav-link" data-scroll-target="#image-credits">Image Credits</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a>
   <ul class="collapse">
   <li><a href="#population-and-status" id="toc-population-and-status" class="nav-link" data-scroll-target="#population-and-status">Population and status</a></li>
@@ -168,14 +169,14 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#methods-hot-spots-getis-ord-gi" id="toc-methods-hot-spots-getis-ord-gi" class="nav-link" data-scroll-target="#methods-hot-spots-getis-ord-gi">Methods — hot spots (Getis-Ord Gi*)</a></li>
   <li><a href="#methods-point-to-unit-assignment" id="toc-methods-point-to-unit-assignment" class="nav-link" data-scroll-target="#methods-point-to-unit-assignment">Methods — point-to-unit assignment</a></li>
   <li><a href="#methods-connectivity-and-least-cost" id="toc-methods-connectivity-and-least-cost" class="nav-link" data-scroll-target="#methods-connectivity-and-least-cost">Methods — connectivity and least-cost</a></li>
-  <li><a href="#corridor-corroboration-grey-literature" id="toc-corridor-corroboration-grey-literature" class="nav-link" data-scroll-target="#corridor-corroboration-grey-literature">Corridor corroboration (grey literature)</a></li>
+  <li><a href="#corridor-corroboration-gray-literature" id="toc-corridor-corroboration-gray-literature" class="nav-link" data-scroll-target="#corridor-corroboration-gray-literature">Corridor corroboration (gray literature)</a></li>
   </ul></li>
-  <li><a href="#sensitive-data" id="toc-sensitive-data" class="nav-link" data-scroll-target="#sensitive-data">Sensitive data</a></li>
+  <li><a href="#sensitive-data" id="toc-sensitive-data" class="nav-link" data-scroll-target="#sensitive-data">Sensitive Data</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -196,57 +197,57 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Every map on this site is built from public, open-source data. This page describes what those datasets are, where they come from, and how they are licensed, and then lists the literature the analysis and narrative rest on. The full version — version strings, file paths, record counts, access dates, and known issues — is in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md"><code>docs/data-sources.md</code></a>.</p>
-<p>Two principles govern the data on this project. First, <strong>Phase 1 uses open data only</strong> — no partner or restricted data is used or published. Second, <strong>no precise puma location is ever published</strong> (see the note at the foot of this page).</p>
+<p>Every map on this site is built from public, open-source data. This page describes what those datasets are, where they come from, and how they are licensed. It then lists the literature that supports the analysis. Versions, file paths, record counts, access dates, and known issues are in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md"><code>docs/data-sources.md</code></a>.</p>
+<p>This project follows two data rules. First, <strong>Phase 1 uses open data only</strong>. Second, <strong>no precise puma location is ever published</strong> (see the note at the foot of this page).</p>
 <p>All associated files — code, analysis scripts, documentation, and data-acquisition steps — are in the project repository at <a href="https://github.com/K-bsub/bay-area-wildcats">github.com/K-bsub/bay-area-wildcats</a>.</p>
-<section id="the-data" class="level2">
-<h2 class="anchored" data-anchor-id="the-data">The data</h2>
-<section id="where-animals-were-recorded" class="level3">
-<h3 class="anchored" data-anchor-id="where-animals-were-recorded">Where animals were recorded</h3>
+<section id="datasets" class="level2">
+<h2 class="anchored" data-anchor-id="datasets">Datasets</h2>
+<section id="animal-records" class="level3">
+<h3 class="anchored" data-anchor-id="animal-records">Animal Records</h3>
 <ul>
-<li><strong>GBIF</strong> (Global Biodiversity Information Facility) — the main occurrence source, pulled as a citable, DOI-stamped download, so the exact record set is reproducible. Records carry a coordinate-uncertainty value that the analysis respects when snapping points to units.</li>
-<li><strong>iNaturalist</strong> — community wildlife observations. iNaturalist obscures many sensitive species by default, but <strong>not</strong> mountain lions in California, which is exactly why the sensitive-data handling on this project is strict.</li>
-<li><strong>GBIF target-group background</strong> — for the bobcat occupancy model, a second, much larger GBIF pull of <em>all</em> vertebrate records across the region stands in for “where did people look at all,” which is what lets the model separate effort from presence.</li>
+<li><strong>GBIF</strong> (Global Biodiversity Information Facility) — the main occurrence source, downloaded with a DOI, so the exact record set can be reproduced. Each record has a coordinate-uncertainty value, which is used when points are assigned to units.</li>
+<li><strong>iNaturalist</strong> — community wildlife observations. iNaturalist obscures many sensitive species by default, but <strong>not</strong> mountain lions in California, so this project has strict rules for sensitive data.</li>
+<li><strong>GBIF background records</strong> — a second GBIF download of vertebrate records across the region. The bobcat occupancy model uses the <em>mammal</em> records from it, without bobcats, to measure recording effort.</li>
 </ul>
 </section>
-<section id="where-habitat-is-protected" class="level3">
-<h3 class="anchored" data-anchor-id="where-habitat-is-protected">Where habitat is protected</h3>
+<section id="protected-land" class="level3">
+<h3 class="anchored" data-anchor-id="protected-land">Protected Land</h3>
 <ul>
-<li><strong>CPAD</strong> (California Protected Areas Database) — parks, preserves, watershed lands and other fee-owned open space, with the unit hierarchy the occupancy site definition needs.</li>
+<li><strong>CPAD</strong> (California Protected Areas Database) — parks, preserves, watershed lands and other fee-owned open space, with the units that the occupancy model uses as sites.</li>
 <li><strong>CCED</strong> (California Conservation Easement Database) — conservation easements on otherwise private land, held as a separate layer and combined with CPAD for total protected coverage.</li>
 <li><strong>TIGER/Line county boundaries</strong> (US Census, via <code>tigris</code>) — the ten-county study frame.</li>
 </ul>
 </section>
-<section id="what-the-landscape-is-made-of" class="level3">
-<h3 class="anchored" data-anchor-id="what-the-landscape-is-made-of">What the landscape is made of?</h3>
+<section id="landscape" class="level3">
+<h3 class="anchored" data-anchor-id="landscape">Landscape</h3>
 <ul>
-<li><strong>ESA WorldCover 2021</strong> — 10 m land cover (trees, shrub, built-up, cropland, and so on), the base habitat layer. A known trade-off: WorldCover under-maps California chaparral badly compared with older US products, which is why urban-intensity comes from human modification instead.</li>
-<li><strong>Global Human Modification (gHM) v3, 2022</strong> (Theobald et al.&nbsp;2024) — a 0–1 index of how heavily each area is modified by people; the dominant term in the puma resistance surface.</li>
+<li><strong>ESA WorldCover 2021</strong> — 10 m land cover (trees, shrub, built-up, cropland, and so on), the base habitat layer. It misses much of California’s chaparral compared with older US products.</li>
+<li><strong>Global Human Modification (gHM) v3, 2022</strong> (Theobald et al.&nbsp;2024) — a 0–1 index of how much people have modified each area. It has the largest weight in the puma resistance surface.</li>
 <li><strong>SILVIS housing density</strong> — block-level housing as a second human-footprint source.</li>
 <li><strong>AWS Terrain Tiles</strong> (via <code>elevatr</code>) — elevation, from which slope is derived. The tiles blend several public elevation sources at roughly 30 m effective resolution here.</li>
 </ul>
 </section>
 <section id="roads-and-traffic" class="level3">
-<h3 class="anchored" data-anchor-id="roads-and-traffic">Roads and traffic</h3>
+<h3 class="anchored" data-anchor-id="roads-and-traffic">Roads and Traffic</h3>
 <ul>
-<li><strong>OpenStreetMap roads</strong> (Geofabrik NorCal extract) — the road network, classified by type. Because roads are a barrier only when busy, road presence alone is not enough.</li>
-<li><strong>Caltrans AADT</strong> — annual average daily traffic counts, which turn “a road is here” into “how much traffic crosses here.” A structural caveat: traffic count stations cluster on busy roads, so any spatial fill of the gaps has a built-in upward bias, handled with a source flag.</li>
+<li><strong>OpenStreetMap roads</strong> (Geofabrik NorCal extract) — the road network, classified by type. Busy roads are a stronger barrier than quiet roads, so traffic data is also necessary.</li>
+<li><strong>Caltrans AADT</strong> — annual average daily traffic counts. Count stations are mostly on busy roads, so estimates for other roads are often too high. Each road segment is marked with its data source.</li>
 </ul>
 </section>
 <section id="road-mortality-pending" class="level3">
-<h3 class="anchored" data-anchor-id="road-mortality-pending">Road mortality (pending)</h3>
+<h3 class="anchored" data-anchor-id="road-mortality-pending">Road Mortality (Pending)</h3>
 <ul>
-<li><strong>CROS</strong> (California Roadkill Observation System) / <strong>UC Davis Road Ecology Center</strong> — the intended wildlife–vehicle collision source. Record-level access is still pending, so the collision-risk question is currently answered as a risk-overlap proxy, not as a mortality point layer.</li>
+<li><strong>CROS</strong> (California Roadkill Observation System) / <strong>UC Davis Road Ecology Center</strong> — the intended wildlife–vehicle collision source. Record-level access is still pending, so the collision-risk page uses a substitute: busy roads inside the core corridor.</li>
 </ul>
 </section>
 <section id="population-context" class="level3">
-<h3 class="anchored" data-anchor-id="population-context">Population context</h3>
-<p>There is <strong>no</strong> repeated regional census of Bay Area pumas or bobcats — nothing like the national tiger census that anchors the sister project. A single statewide puma abundance estimate exists (the California Mountain Lion Project, roughly 3,200–4,500 statewide) and is cited only as one-time context. <strong>No statewide bobcat abundance estimate exists at all</strong>.</p>
+<h3 class="anchored" data-anchor-id="population-context">Population Context</h3>
+<p>There is <strong>no</strong> repeated regional census of Bay Area pumas or bobcats, unlike the national tiger census in the sister project. A single statewide puma abundance estimate exists (the California Mountain Lion Project, roughly 3,200–4,500 statewide) and is cited only as one-time context. A single recent statewide bobcat estimate also exists (CDFW, 2026: about 62,000 animals; 95% CI 49,672–78,454), and it is also cited only as one-time context.</p>
 </section>
 </section>
-<section id="licences" class="level2">
-<h2 class="anchored" data-anchor-id="licences">Licences</h2>
-<p>Every dataset is used within its licence, with attribution where required. <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md"><code>docs/data-sources.md</code></a> §7, holds the full terms.</p>
+<section id="licenses" class="level2">
+<h2 class="anchored" data-anchor-id="licenses">Licenses</h2>
+<p>Every dataset is used within its license, with attribution where required. <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md"><code>docs/data-sources.md</code></a> §7, holds the full terms.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -257,7 +258,7 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th>Dataset</th>
-<th>Licence</th>
+<th>License</th>
 <th>Attribution</th>
 <th>Redistribution</th>
 </tr>
@@ -307,7 +308,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>SILVIS housing</td>
-<td>USDA FS / SILVIS (acknowledgement requested)</td>
+<td>USDA FS / SILVIS (acknowledgment requested)</td>
 <td>Yes</td>
 <td>Allowed</td>
 </tr>
@@ -328,8 +329,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Dataset citations (the datasets themselves, with DOIs and access dates) are in <code>docs/data-sources.md</code>. The literature the analysis and narrative reference is below.</p>
 </section>
 <section id="image-credits" class="level2">
-<h2 class="anchored" data-anchor-id="image-credits">Image credits</h2>
-<p>The photographs on this site are illustrative. They are not study data and show no analysis result. Each is used within its Wikimedia Commons licence, with attribution. EXIF metadata was removed from every file before publication.</p>
+<h2 class="anchored" data-anchor-id="image-credits">Image Credits</h2>
+<p>The photographs on this site are illustrative. They are not study data and show no analysis result. Each is used within its Wikimedia Commons license, with attribution. EXIF metadata was removed from every file before publication.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -337,7 +338,7 @@ ul.task-list li input[type="checkbox"] {
 <th>Page</th>
 <th>Author</th>
 <th>Source</th>
-<th>Licence</th>
+<th>License</th>
 </tr>
 </thead>
 <tbody>
@@ -371,20 +372,21 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>No image was cropped or altered. Under CC BY-SA, any future crop or edit must be noted here and keep the same licence.</p>
+<p>No image was cropped or altered. Under CC BY-SA, any future crop or edit must be noted here and keep the same license.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>The list is grouped by role. It is author–date; a <code>.bib</code> conversion is planned if the site moves to Quarto citation handling.</p>
+<p>The list is grouped by role.</p>
 <section id="population-and-status" class="level3">
 <h3 class="anchored" data-anchor-id="population-and-status">Population and status</h3>
 <ul>
 <li>Dellinger, J.A., Gustafson, K.D., Gammons, D.J., Ernest, H.B., &amp; Torres, S.G. (2020). Minimum habitat thresholds required for conserving mountain lion genetic diversity. <em>Ecology and Evolution</em>, 10(19), 10687–10696. — method paper behind the statewide abundance estimate.</li>
 <li>Dellinger, J.A., et al.&nbsp;(2019). Using mountain lion habitat selection in management. <em>The Journal of Wildlife Management</em>, 84(2). DOI: 10.1002/jwmg.21798.</li>
 <li>California Department of Fish and Wildlife (2025). <em>Status Review of the Petitioned Southern California / Central Coast ESU of Mountain Lion in California.</em> December 2025 (CDFW document portal, DocumentID 239679 / 239696) — the review the Fish and Game Commission relied on.</li>
-<li>California Fish and Game Commission (2026). Vote to list the Southern California / Central Coast Distinct Population Segment of mountain lion (<em>Puma concolor</em>) as <strong>threatened</strong> under CESA, February 12, 2026. Cite the date of the vote; the formal findings and regulatory effective date follow at a later meeting.</li>
+<li>California Department of Fish and Wildlife (2026). <em>California Bobcat Conservation and Management Plan.</em> Draft, September 2026. <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247441">CDFW document portal, DocumentID 247441</a>. — source for the statewide bobcat abundance estimate.</li>
+<li>California Fish and Game Commission (2026). Vote to list the Southern California / Central Coast Distinct Population Segment of mountain lion (<em>Puma concolor</em>) as <strong>threatened</strong> under CESA, February 12, 2026.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled" title="On the puma listing">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -394,7 +396,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The Santa Cruz Mountains population — the one anchoring this project’s connectivity story — falls within the listed DPS. The listing is recent and post-dates the project’s model training; it was verified against the primary Commission notice. Because the formal effective date follows the vote, this site cites the <strong>February 12, 2026 vote</strong>, not an effective date, and points to the primary Commission notice for the adopted findings.</p>
+<p>The Santa Cruz Mountains population — the one anchoring this project’s connectivity story — falls within the listed DPS. The listing is recent; it was verified against the primary Commission notice. Because the formal effective date follows the vote, this site cites the <strong>February 12, 2026 vote</strong>, and points to the primary Commission notice for the adopted findings.</p>
 </div>
 </div>
 </section>
@@ -404,14 +406,13 @@ ul.task-list li input[type="checkbox"] {
 <li>Hansen, K.W., Morgan, J.J., De Alfaro, L., Wilmers, C.C., &amp; Ocampo-Peñuela, N. (2025). <em>Variation in anthropogenic tolerance alters dispersal capacity of a large carnivore.</em> bioRxiv 2025.09.29.677867 (preprint). Step-selection models for 84 GPS-collared Santa Cruz Mountains pumas (2009–2024). <strong>The local calibration source for the puma resistance surface</strong> — covariate choice, effect directions, and the log-inverse traffic transform. Data/code: Dryad 10.5061/dryad.44j0zpctn.</li>
 <li>Wilmers, C.C., Wang, Y., Nickel, B., et al.&nbsp;(2013). Scale-dependent behavioral responses to human development by a large predator, the puma. <em>PLoS ONE</em>, 8(4), e60590. — housing-density-as-covariate precedent for Santa Cruz pumas.</li>
 <li>Nisi, A.C., Benson, J.F., King, R., &amp; Wilmers, C.C. (2023). Habitat fragmentation reduces survival and drives source–sink dynamics for a large carnivore. <em>Ecological Applications</em>, 33(4), e2822. — basis for weighting roads and traffic as a barrier.</li>
-<li>Felidae Conservation Fund / Bay Area Puma Project publications — relevant to the deferred partner data and the coexistence framing.</li>
+<li>Serieys, L.E.K., &amp; Wilmers, C.C. (2019). <em>Coyote Valley Bobcat Habitat Preference and Connectivity Report.</em> University of California, Santa Cruz. Prepared for Peninsula Open Space Trust and Santa Clara Valley Open Space Authority. <a href="https://www.openspaceauthority.org/sites/default/files/2024-11/COVA_FinalReport_05072019_sm.pdf">PDF</a>. — source for the bobcat home range scale.</li>
 </ul>
 </section>
 <section id="road-ecology" class="level3">
 <h3 class="anchored" data-anchor-id="road-ecology">Road ecology</h3>
 <ul>
-<li>UC Davis Road Ecology Center (Shilling et al.) — annual California wildlife–vehicle collision hotspot reports; the published-hotspot fallback if record-level CROS access is not granted.</li>
-<li>Comparative analysis of puma road-crossing locations versus roadkill hotspots for siting crossings and fencing.</li>
+<li>UC Davis Road Ecology Center (Shilling et al.) — annual California wildlife–vehicle collision hotspot reports.</li>
 </ul>
 </section>
 <section id="methods-occupancy" class="level3">
@@ -438,7 +439,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Getis, A., &amp; Ord, J.K. (1992). The analysis of spatial association by use of distance statistics. <em>Geographical Analysis</em>, 24(3), 189–206.</li>
 <li>Ord, J.K., &amp; Getis, A. (1995). Local spatial autocorrelation statistics: distributional issues and an application. <em>Geographical Analysis</em>, 27(4), 286–306.</li>
-<li>Parry, J. <em>sfdep: Spatial Dependence for Simple Features</em> [R package]. CRAN. — <code>local_gstar_perm</code> and neighbour construction.</li>
+<li>Parry, J. <em>sfdep: Spatial Dependence for Simple Features</em> [R package]. CRAN. — <code>local_gstar_perm</code> and neighbor construction.</li>
 <li>Bivand, R.S., &amp; Wong, D.W.S. (2018). Comparing implementations of global and local indicators of spatial association. <em>TEST</em>, 27(3), 716–748. DOI: 10.1007/s11749-018-0599-x.</li>
 </ul>
 </section>
@@ -463,16 +464,16 @@ ul.task-list li input[type="checkbox"] {
 <li>Csárdi, G., &amp; Nepusz, T. (2006). The igraph software package for complex network research. <em>InterJournal Complex Systems</em>, 1695.</li>
 </ul>
 </section>
-<section id="corridor-corroboration-grey-literature" class="level3">
-<h3 class="anchored" data-anchor-id="corridor-corroboration-grey-literature">Corridor corroboration (grey literature)</h3>
+<section id="corridor-corroboration-gray-literature" class="level3">
+<h3 class="anchored" data-anchor-id="corridor-corroboration-gray-literature">Corridor corroboration (gray literature)</h3>
 <ul>
-<li>Bay Area Critical Linkages / Conservation Lands Network — Santa Cruz Mountains and Coyote Valley linkage assessments. Open Space Authority of Santa Clara Valley, <em>Coyote Valley Landscape Linkage</em>; Santa Cruz Mountains Linkage <em>Conceptual Area Protection Plan</em>. Cited as field corroboration of the modelled corridor, not as method.</li>
+<li>Bay Area Critical Linkages / Conservation Lands Network — Santa Cruz Mountains and Coyote Valley linkage assessments. Open Space Authority of Santa Clara Valley, <em>Coyote Valley Landscape Linkage</em>; Santa Cruz Mountains Linkage <em>Conceptual Area Protection Plan</em>. Cited as field corroboration of the modeled corridor, not as method.</li>
 </ul>
 </section>
 </section>
 <section id="sensitive-data" class="level2">
-<h2 class="anchored" data-anchor-id="sensitive-data">Sensitive data</h2>
-<div class="callout callout-style-default callout-important callout-titled" title="No precise puma locations are published">
+<h2 class="anchored" data-anchor-id="sensitive-data">Sensitive Data</h2>
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -482,7 +483,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>iNaturalist does not obscure mountain lions in California, so this project holds precise puma records that could expose real animals if published as points. Published puma outputs are therefore always generalised — continuous surfaces at a 1 km grain, or summaries at the open-space-unit level — never point maps, camera locations, den sites, or kill sites. Bobcat data, lower-sensitivity, is published at finer resolution but reviewed under the same process. The full policy is in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/sensitive-data-policy.md"><code>docs/sensitive-data-policy.md</code></a>.</p>
+<p>iNaturalist does not obscure mountain lions in California, so this project holds precise puma records that could expose real animals if published as points. Published puma outputs are therefore always generalized — continuous surfaces at a 1 km grain, or summaries at the open-space-unit level. Bobcat data, lower-sensitivity, is published at finer resolution but reviewed under the same process. The full policy is in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/sensitive-data-policy.md"><code>docs/sensitive-data-policy.md</code></a>.</p>
 </div>
 </div>
 <p>The complete data provenance, including every version, access date, DOI, and known issues, is in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/data-sources.md"><code>docs/data-sources.md</code></a>; the full literature bibliography is in <a href="https://github.com/K-bsub/bay-area-wildcats/blob/main/docs/references.md"><code>docs/references.md</code></a>.</p>
@@ -569,7 +570,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -578,8 +580,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -593,6 +656,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -755,44 +819,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -890,6 +964,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
